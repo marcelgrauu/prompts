@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F0">
+<title>A GTA 6 ad with your product | marcelgrau</title>
+<meta name="description" content="My refs and prompts for the GTA 6 heist ad: swap in your product and generate it with Seedance 2.5.">
+<meta property="og:title" content="A GTA 6 ad with your product">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F2F0;--ink:#0B0B0C;--grey:#E1E1DE;--mute:#6E6E73;--blue:#0000FF;--hair:rgba(0,0,0,.09);
+--sans:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--serif:"Apple Garamond","EB Garamond",Garamond,Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.11;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+animation:grain .9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px rgba(0,0,0,.07)}
+i.serif,h1 i,h2 i,.big i{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--blue);letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 18px;border-radius:999px;white-space:nowrap}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:17px;text-decoration:none}.logo i{font-size:19px}
+.pill{background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;padding:96px 0 40px;overflow:hidden}
+.giant{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--grey);
+font-size:clamp(150px,30vw,420px);pointer-events:none;z-index:0;will-change:transform}
+.hero .giant{top:70px}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(46px,8.4vw,112px);line-height:.92;letter-spacing:-.055em;font-weight:900;margin:34px 0 18px}
+h1 i{font-size:1.08em}
+.lede{font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--mute);max-width:560px;margin:0 0 26px;font-weight:500}
+.lede b{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.b-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(0,0,255,.28)}
+.b-ink{background:var(--ink);color:#fff}
+.b-glass{background:rgba(255,255,255,.6);border:1px solid #fff;color:var(--ink)}
+.soon{opacity:.45;pointer-events:none}.soon em{font-style:normal;font-weight:500;font-size:12px;opacity:.8}
+
+/* viewfinder */
+.vf{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#d8d8d4;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.vf video,.vf img{display:block;width:100%;height:auto}
+.vf .c{position:absolute;width:22px;height:22px;border:2px solid #fff;opacity:.9;z-index:3;pointer-events:none}
+.vf .tl{top:14px;left:14px;border-right:0;border-bottom:0}.vf .tr{top:14px;right:14px;border-left:0;border-bottom:0}
+.vf .bl{bottom:14px;left:14px;border-right:0;border-top:0}.vf .br{bottom:14px;right:14px;border-left:0;border-top:0}
+.rec,.tc,.vf-tag{position:absolute;z-index:3;font:600 11px/1 var(--mono);color:#fff;letter-spacing:.08em;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.rec{top:21px;left:46px;display:flex;align-items:center;gap:6px}.rec b{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff;animation:blink 1.2s steps(2) infinite}
+.tc{top:21px;right:46px}.vf-tag{bottom:21px;left:46px;opacity:.85}
+@keyframes blink{50%{opacity:.2}}
+.hero .vf{margin-top:8px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.chip b{color:var(--blue);font-weight:900}.chip em{font-style:normal;color:var(--mute);font-weight:600}
+
+/* files */
+.files{position:relative;padding:70px 0 20px}
+.files h2,.slate h2,.tips h2,.outro .big{font-size:clamp(38px,6vw,76px);line-height:.95;letter-spacing:-.05em;font-weight:900;margin:16px 0 14px}
+.files .sub{color:var(--mute);font-size:17px;line-height:1.55;max-width:520px;margin:0 0 30px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.card .k{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.card h3{margin:0;font-size:30px;letter-spacing:-.04em;font-weight:900;line-height:1}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;flex:1;font-weight:500}
+.card .btn{align-self:flex-start;padding:12px 16px;font-size:14px}
+
+/* scenes */
+.scene,.tips,.files{overflow-x:clip}
+.scene{position:relative;max-width:1120px;margin:0 auto;padding:110px 20px 40px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px 48px;align-items:start}
+.scene .giant{top:40px;left:-2vw}
+.slate{position:relative;z-index:1;grid-column:1;grid-row:1}
+.slate p{color:var(--mute);font-size:17px;line-height:1.6;margin:0;font-weight:500;max-width:480px}
+.smedia{position:relative;z-index:1;grid-column:2;grid-row:1 / span 2;display:grid;gap:14px}
+.sprompts{position:relative;z-index:1;grid-column:1;grid-row:2}
+.sheet{margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(0,0,0,.3)}
+.sheet img{width:100%;display:block}
+.refs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.refs li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.refs li span{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex-shrink:0}
+.pr{border-radius:20px;margin-bottom:10px;overflow:hidden}
+.pr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.pr summary::-webkit-details-marker{display:none}
+.pl::before{content:"+";display:inline-block;width:18px;color:var(--blue);font-weight:900;transition:transform .3s}
+.pr[open] .pl::before{transform:rotate(45deg)}
+.copy{border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 13px var(--sans);padding:9px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
+.copy svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2}
+.pr pre{margin:0;padding:4px 18px 18px;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);color:#2a2a2e;max-height:400px;overflow:auto}
+
+/* compare */
+.compare{position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none;--p:50%}
+.compare img{display:block;width:100%;pointer-events:none}
+.compare .b{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
+.compare .knob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(0,0,255,.4)}
+.compare .knob svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
+
+/* tips */
+.tips{position:relative;padding:110px 0 40px}
+.tips ol{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tips li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.tn{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:44px;line-height:1}
+.tips li p{margin:0;font-size:clamp(19px,2.4vw,26px);line-height:1.3;letter-spacing:-.025em;font-weight:700}
+
+/* outro */
+.outro{position:relative;padding:120px 0 150px;text-align:center;overflow:hidden}
+.outro .giant{left:50%;top:60px;transform:translateX(-50%)}
+.outro .wrap{position:relative;z-index:1}
+.outro p{color:var(--mute);font-size:17px;font-weight:500;margin:0 auto 26px;max-width:420px;line-height:1.5}
+.outro .row{justify-content:center}
+footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font-weight:500}
+
+/* keyframe timeline */
+.tl-bar{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:60;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.tl-bar.on{transform:translate(-50%,0)}
+.track{position:relative;display:flex;align-items:center;gap:clamp(22px,6vw,46px)}
+.track::before,.track .fill{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:rgba(0,0,0,.12);border-radius:2px}
+.track .fill{right:auto;width:0;background:var(--blue);transition:width .2s linear}
+.key{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.key i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#fff;border:2px solid rgba(0,0,0,.25);transition:all .3s}
+.key span{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.key.done i{background:var(--blue);border-color:var(--blue)}
+.key.now i{box-shadow:0 0 0 5px rgba(0,0,255,.18)}.key.now span{color:var(--blue)}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;transition:all .35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:900px){
+.hero{padding-top:84px}
+.hero-grid{grid-template-columns:1fr;gap:6px}
+.cards{grid-template-columns:1fr}.card{min-height:0}
+.scene{grid-template-columns:1fr;padding:84px 20px 20px;gap:22px}
+.slate,.smedia,.sprompts{grid-column:1;grid-row:auto}
+.tips li{grid-template-columns:54px 1fr;gap:12px}.tn{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
+</style>
+<style>
+.b-yel{background:#FFE500;color:#0B0B0C;box-shadow:0 10px 30px rgba(255,229,0,.35)}
+.b-yel svg{stroke:#0B0B0C}
+.hero .vf{max-width:250px;margin-left:auto;margin-right:auto}
+.vid{max-width:300px;margin-left:auto;margin-right:auto}
+.sheet img{width:100%;height:auto;display:block}
+.cast{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ref{position:relative;display:block;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.12);text-decoration:none}
+.ref img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ref span{position:absolute;left:10px;bottom:10px;font:700 12px/1 var(--mono);color:#0B0B0C;background:#FFE500;padding:6px 8px;border-radius:8px}
+.ref i{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center}
+.ref i svg{width:16px;height:16px;fill:none;stroke:#0B0B0C;stroke-width:2}
+.k8{color:#0B0B0C;background:#FFE500;padding:0 .12em;border-radius:.12em}
+</style>
+</head>
+<body>
+<nav class="nav glass"><a class="logo" href="#top">marcel<i>grau</i></a><span class="pill">Your GTA 6 ad kit</span></nav>
+
+<header class="hero" id="top">
+  <div class="giant" data-par="-0.25" aria-hidden="true">HEIST</div>
+  <div class="wrap">
+    <figure class="vf"><video src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></figure>
+    <div class="hero-grid">
+      <div><h1 class="rv">A GTA 6 ad. <i>Your product.</i></h1></div>
+      <div class="rv">
+        <p class="lede">5 images and 1 prompt in Seedance 2.5. <b>Take my refs, <span class="k8">swap the product</span>, done.</b></p>
+        <div class="row"><a class="btn b-yel" href="assets/refs/gta6_heist_refs.zip" download>Download my refs <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a><a class="btn b-glass" href="#s3">Get the prompt</a></div>
+      </div>
+    </div>
+    <div class="meta rv"><span class="chip glass"><b>5</b><em>refs</em></span><span class="chip glass"><b>1</b><em>prompt</em></span><span class="chip glass"><b>18 s</b><em>Seedance 2.5</em></span></div>
+  </div>
+</header>
+
+  <section class="scene" id="s1" data-i="0">
+    <div class="giant" aria-hidden="true">SHEET</div>
+    <header class="slate"><span class="chip glass"><b>01</b><em>Nano Banana</em></span><h2>Your product <i>sheet.</i></h2><p>Upload a photo of your product. Swap the Subject line for it.</p></header>
+    <div class="smedia"><figure class="sheet"><img src="assets/product_sheet_p.jpg" alt="Product sheet" loading="lazy" decoding="async"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>A photo of your product</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">Generate a clean product angle sheet for cross-shot continuity: five studio views of the same product.
+Subject: an 18k yellow gold day-date dress watch with a fluted bezel and a three-piece semicircular link bracelet. A 40 mm round case in high-polish yellow gold with a sharply ridged fluted gold bezel; a slightly domed sapphire crystal with a small magnifying cyclops lens over the date at 3 o&#x27;clock; a deep emerald green sunburst dial with applied polished gold baton hour markers, slim polished gold baton hour and minute hands and a thin gold seconds hand, set to 10:10; an arched day window at 12 o&#x27;clock showing the word &quot;FRIDAY&quot; in black capitals on white; a date window at 3 o&#x27;clock showing &quot;13&quot; in black on white, magnified by the cyclops; a fluted screw-down winding crown at 3 o&#x27;clock; and a fully polished yellow gold bracelet of rounded three-piece semicircular links running into a concealed folding clasp, so the bracelet reads as one unbroken gold band. Apart from the day and date windows, the watch carries no text at all: no brand name, logo, crown emblem, model name or wording on the dial, bezel, winding crown, clasp or caseback. All 5 views depict the exact same single product instance with identical colors, proportions, materials and details, rendered at consistent relative scale and consistent lighting.
+Format: a single horizontal layout with 5 equal-width product views in one evenly spaced row, each isolated on a solid black #000000. Product only in every view: no human hands, props, packaging or stray reflections.
+The 5 views, left to right:
+1. Three-quarter view from the front left
+2. The product&#x27;s most iconic straight-on hero angle
+3. Clean lateral profile
+4. Direct rear view showing the smooth solid yellow gold screw-down caseback with its finely notched outer edge, plain with no engraving, and the inner side of the bracelet links
+5. Extreme close-up of the fluted bezel&#x27;s sharp gold ridges catching the light, with the cyclops lens magnifying the date
+No text or graphics anywhere in the image other than the day and date on the dial: no labels, headers, captions, view names, watermarks, callouts, arrows, measurement lines, colour swatches, material swatches or data blocks. Product photography only, nothing printed over or around it.
+Aesthetic and render quality: photorealistic high-end studio product photography, three-point softbox lighting for even illumination across all angles, gentle rim light separating the silhouette from the backdrop, soft grounding shadows where the backdrop tone allows, 100mm macro lens sharpness, ultra-high resolution, clean composition and frame purity.</pre></details></div>
+  </section>
+  <section class="scene" id="s2" data-i="1">
+    <div class="giant" aria-hidden="true">CAST</div>
+    <header class="slate"><span class="chip glass"><b>02</b><em>My refs</em></span><h2>The <i>cast.</i></h2><p>Use mine as they are. Tap to download.</p></header>
+    <div class="smedia"><div class="cast"><a class="ref" href="assets/refs/man.jpg" download><img src="assets/man_p.jpg" alt="@man" loading="lazy" decoding="async"><span>@man</span><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i></a><a class="ref" href="assets/refs/woman.jpg" download><img src="assets/woman_p.jpg" alt="@woman" loading="lazy" decoding="async"><span>@woman</span><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i></a><a class="ref" href="assets/refs/clerk.jpg" download><img src="assets/clerk_p.jpg" alt="@clerk" loading="lazy" decoding="async"><span>@clerk</span><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i></a><a class="ref" href="assets/refs/style.jpg" download><img src="assets/style_p.jpg" alt="@style" loading="lazy" decoding="async"><span>@style</span><i><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></i></a></div></div>
+    <div class="sprompts"><a class="btn b-yel" href="assets/refs/gta6_heist_refs.zip" download>Download all 5 refs <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
+  </section>
+  <section class="scene" id="s3" data-i="2">
+    <div class="giant" aria-hidden="true">VIDEO</div>
+    <header class="slate"><span class="chip glass"><b>03</b><em>Seedance 2.5</em></span><h2>The <i>video.</i></h2><p>18 s, 9:16. Change the watch lines to your product.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/hero.mp4" poster="assets/poster.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>@sheet: your product sheet</li><li><span>2</span>@man</li><li><span>3</span>@woman</li><li><span>4</span>@clerk</li><li><span>5</span>@style</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p3').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p3">This is a VIDEO GAME, not live action. Every single frame is real-time rendered in-game footage captured from GTA 6 (Grand Theft Auto VI) running on a PS5, exactly the look of the official GTA 6 gameplay trailers: game-engine graphics, CG character models with smooth slightly waxy game skin, game hair cards, crisp game texture maps on clothes, real-time global illumination, screen-space reflections on marble and glass, crisp game shadows, clean CG surfaces, saturated sunny Vice City palette. Nothing in this video is a real person, a real place or a real camera. A fast daytime jewelry store robbery in nine shots joined by hard cuts, cutting between the third-person gameplay camera, ceiling security cameras and close in-game cutscene cameras. The pace is quick and punchy, with no lingering.
+
+GAME ANIMATION, in every shot: the characters move like game characters driven by a controller and motion-captured animation sets, not like actors: snappy weapon-raise and aim animations that blend in a few frames, locomotion cycles with game-style weight, quick turn-in-place pivots, slightly mechanical transitions between animations, hands and guns snapping into canned poses. The third-person camera behaves like a game camera: it trails behind the player at shoulder height, lags slightly on turns and catches up, bounces with the run cycle.
+
+REFERENCES: @man, @woman and @clerk are the character sheets of the three characters of this video as in-game models: match their faces, hair, body types, outfits and bandanas exactly in every shot. Ignore the labels, words, measurements, grid lines and frames printed on those sheets; they never appear in the video. @style shows the same man and woman without their bandanas: use it as the exact rendering reference, the GTA 6 in-game look, the CG skin shading, the game textures on clothes, the hair and the lighting, and apply that look to every frame, including the street and the store; do not copy its car, its desert or its mountains. @sheet is the visual truth for the watch design; render it as a high-detail in-game asset in the same GTA 6 look as everything else: an 18k yellow gold day-date dress watch with a sharply ridged fluted gold bezel, a deep emerald green sunburst dial with applied gold baton hour markers and gold baton hands, an arched day window at 12 o&#x27;clock reading &quot;FRIDAY&quot;, a date window at 3 o&#x27;clock reading &quot;13&quot; under a small magnifying cyclops lens, a plain fluted winding crown with no emblem, and a polished yellow gold bracelet of rounded three-piece semicircular links. The watch is the most detailed object in every frame it is in.
+
+BRANDING LOCK: the only words in the video are &quot;FRIDAY&quot; and &quot;13&quot; on the dial and the printed graphic on the man&#x27;s tank top exactly as in @man. Never write ROLEX or any brand name, logo, crown emblem or small print on the watch, the dial, the trunk, the cushion, the box lining, the store or anywhere else.
+
+The setting, rendered as GTA 6 game environment art: a sun-drenched Miami-style beachfront boulevard at midday, turquoise sky, tall palm trees, pastel pink, mint and white Art Deco buildings with rounded corners and racing-stripe trim, bright sun-baked pavement. The store: a high-end jewelry and watch boutique in one of those Art Deco buildings, with tall glass doors; inside, white marble floors, pale mint marble counters, brass trim and display cabinets of jewelry, sunlight pouring through the windows. A black leather watch trunk with polished brass corners and a brass clasp, with no lettering at all, sits closed on the marble counter in front of the clerk, with a small brass button set into the counter top beside it.
+
+The cast, the same three people in every shot, exactly as in their sheets: the player, exactly as in @man, a muscular man with a short dark fade haircut, a dark navy paisley bandana tied over his nose and mouth, an off-white tank top with a sunset and palm tree graphic print, olive green camo cargo shorts and worn grey canvas sneakers; his partner, exactly as in @woman, a woman with long dark hair in a high ponytail, gold hoop earrings, a red paisley bandana tied over her nose and mouth, a white cropped racerback tank top, light blue rolled-hem denim shorts, white socks and white sneakers; and the clerk, exactly as in @clerk, a man with short slicked dark hair and thin metal-rimmed glasses in a charcoal grey three-piece suit, white shirt, navy striped tie, white pocket square and brown shoes. The bandanas stay on their faces in every shot. The man and the woman each carry a black pistol and aim it at the clerk; no shots are fired and nobody is hurt. The man always goes first and the woman always follows behind him; nobody passes through a closed door, a wall or any solid object.
+
+[00:00] The film opens mid-kick. Third-person gameplay camera low behind the man on the sunny sidewalk, palm trees and pastel buildings around him: in the very first frame his sneaker is already striking the store&#x27;s glass door, which flies inward and slams against the inside wall, the glass shuddering. The woman waits one step behind him. The camera snaps forward toward the open doorway. Hard cut.
+[00:01.5] High corner ceiling view inside the store, like a hidden security camera looking down at the entrance with a slight wide-angle bend, bright daylight flooding in through the doorway. The man storms in first with his pistol raised in a snappy game aim pose and the woman follows two steps behind him. The security camera holds still. Hard cut.
+[00:03.5] Low side-on angle from the end of the counter. The man and the woman stand on the left with their pistols raised at the clerk on the right, and the clerk throws both hands up in a canned game surrender animation. The man shouts through his bandana: &quot;Open the case. Now!&quot; Quick push in. Hard cut.
+[00:06] Macro on the marble counter top. The clerk&#x27;s finger presses the small brass button. Quick push in on the button. Hard cut.
+[00:07] Close shot at counter height on the black leather trunk. The brass clasp springs open and the lid rises by itself on its hinges, a soft light in the lid glowing on. Fast push in. Hard cut.
+[00:08.5] In-game cutscene macro inside the open trunk, the watch filling most of the frame: the emerald green sunburst dial, the &quot;FRIDAY&quot; day window, the &quot;13&quot; date under the cyclops lens and the sharp ridges of the fluted gold bezel, the watch upright on a plain cream velvet cushion with no lettering, a shaft of sunlight from the window glinting off the gold. The camera glides slowly across the dial from left to right. Hard cut.
+[00:11.5] Over the man&#x27;s right shoulder. His hand snatches the watch out of the trunk with a quick game pickup animation and lifts it close past the lens, the gold flashing in the sunlight, then shoves it into the side pocket of his camo cargo shorts. The camera holds over his shoulder. Hard cut.
+[00:13.5] High corner ceiling view again, looking down across the sunlit store. The alarm goes off and red alarm lights flash across the white marble; the man pivots on the spot and runs for the door, and the woman backs out after him with her pistol still on the clerk. The security camera holds still. Hard cut.
+[00:15.5] Third-person gameplay camera behind the man on the sunny boulevard. He bursts out of the store and sprints away down the sidewalk past palm trees and pastel Art Deco fronts with a game sprint cycle, the camera chasing behind his shoulder, lagging slightly and bouncing with the run. The footage ends at 00:18.
+
+Sound: the door kicked in and slamming against the wall, sneakers squeaking on marble, the man&#x27;s one shouted line muffled by his bandana, the button click, the trunk clasp snapping open and its hinges creaking, the alarm bell ringing, running footsteps on hot pavement, distant traffic and palm fronds in the sea breeze. No music.
+
+No on-screen text, HUD, minimap, captions, security camera overlays, timestamps, signage lettering or logos anywhere.
+
+NOT live action, NOT a film, NOT a commercial shot on a real camera, NOT real actors, NOT photorealistic people, no film grain, no lens imperfections of a real camera. GTA 6 in-game gameplay footage, luxury watch campaign. Palette of bright midday sun, turquoise sky, pastel pink and mint Art Deco, white marble, palm green, warm brass and gold, emerald green, one red accent from her bandana, and flashing red alarm light at the end. No distortion. Maintain product proportions.</pre></details></div>
+  </section>
+
+<section class="tips">
+  <div class="giant" data-par="-0.2" aria-hidden="true">NOTES</div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="chip glass rv"><b>NOTES</b><em>what made it look like the game</em></span>
+    <ol><li><span class="tn">01</span><p>Game style refs, not real photos.</p></li><li><span class="tn">02</span><p>Name every ref in the prompt.</p></li><li><span class="tn">03</span><p>Only change the product parts.</p></li></ol>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="giant" aria-hidden="true">GTA</div>
+  <div class="wrap">
+    <div class="big rv">Swap it. <i>Rob your own.</i></div>
+    <div class="row rv"><a class="btn b-yel" href="assets/refs/gta6_heist_refs.zip" download>Download my refs <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
+  </div>
+</section>
+<footer>Made with Nano Banana and Seedance 2.5. Fan made, not affiliated with Rockstar Games.</footer>
+
+<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>SHEET</span></a><a class="key" href="#s2" data-k="1"><i></i><span>CAST</span></a><a class="key" href="#s3" data-k="2"><i></i><span>VIDEO</span></a></div></nav>
+<div class="toast" id="toast">Prompt copied</div>
+
+<script>
+function copyText(text) {
+  const done = () => { const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1700); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.rv,.slate,.smedia > *,.sprompts').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+// running timecode on every viewfinder (24 fps, like a camera)
+const t0 = performance.now();
+const tcs = [...document.querySelectorAll('.tc')];
+(function tick() {
+  const f = Math.floor((performance.now() - t0) / 1000 * 24), p = n => String(n).padStart(2, '0');
+  const s = p(Math.floor(f / 24) % 60), m = p(Math.floor(f / 1440) % 60), fr = p(f % 24);
+  tcs.forEach(t => t.textContent = '00:' + m + ':' + s + ':' + fr);
+  requestAnimationFrame(tick);
+})();
+
+// giant words drift sideways, the keyframe timeline fills with the scroll
+const giants = [...document.querySelectorAll('.giant')];
+const scenes = [...document.querySelectorAll('.scene')];
+const keys = [...document.querySelectorAll('.key')];
+const bar = document.querySelector('.tl-bar'), fill = document.querySelector('.track .fill');
+function onScroll() {
+  const vh = innerHeight;
+  giants.forEach(g => {
+    const r = g.parentElement.getBoundingClientRect();
+    const k = (r.top + r.height / 2 - vh / 2) / vh;
+    const base = g.closest('.outro') ? 'translateX(-50%) ' : '';
+    g.style.transform = base + 'translateX(' + (k * 18) + 'vw)';
+  });
+  let cur = -1, frac = 0;
+  scenes.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < vh * .55) { cur = i; frac = Math.min(1, Math.max(0, (vh * .55 - r.top) / r.height)); } });
+  bar.classList.toggle('on', cur >= 0 && scenes[scenes.length - 1].getBoundingClientRect().bottom > vh * .3);
+  keys.forEach((k, i) => { k.classList.toggle('done', i <= cur); k.classList.toggle('now', i === cur); });
+  if (keys.length > 1 && cur >= 0) {
+    const a = keys[0].offsetLeft + 7, b = keys[keys.length - 1].offsetLeft + 7;
+    const c0 = keys[cur].offsetLeft + 7, c1 = keys[Math.min(cur + 1, keys.length - 1)].offsetLeft + 7;
+    fill.style.width = (c0 + (c1 - c0) * frac - a) + 'px';
+  }
+}
+addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); onScroll();
+
+document.querySelectorAll('.compare').forEach(cmp => {
+  const setP = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--p', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
+  cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); setP(e.clientX); });
+  cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) setP(e.clientX); });
+});
+</script>
+</body>
+</html>
