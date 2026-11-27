@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F0">
+<title>The alien prompts | marcelgrau</title>
+<meta name="description" content="Every prompt behind the alien videos: the character sheet, the flash look and one Seedance 2.5 prompt per shot.">
+<meta property="og:title" content="The alien prompts">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F2F0;--ink:#0B0B0C;--grey:#E1E1DE;--mute:#6E6E73;--blue:#0000FF;--hair:rgba(0,0,0,.09);
+--sans:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--serif:"Apple Garamond","EB Garamond",Garamond,Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.11;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+animation:grain .9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px rgba(0,0,0,.07)}
+i.serif,h1 i,h2 i,.big i{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--blue);letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 18px;border-radius:999px;white-space:nowrap}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:17px;text-decoration:none}.logo i{font-size:19px}
+.pill{background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;padding:96px 0 40px;overflow:hidden}
+.giant{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--grey);
+font-size:clamp(150px,30vw,420px);pointer-events:none;z-index:0;will-change:transform}
+.hero .giant{top:70px}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(46px,8.4vw,112px);line-height:.92;letter-spacing:-.055em;font-weight:900;margin:34px 0 18px}
+h1 i{font-size:1.08em}
+.lede{font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--mute);max-width:560px;margin:0 0 26px;font-weight:500}
+.lede b{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.b-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(0,0,255,.28)}
+.b-ink{background:var(--ink);color:#fff}
+.b-glass{background:rgba(255,255,255,.6);border:1px solid #fff;color:var(--ink)}
+.soon{opacity:.45;pointer-events:none}.soon em{font-style:normal;font-weight:500;font-size:12px;opacity:.8}
+
+/* viewfinder */
+.vf{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#d8d8d4;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.vf video,.vf img{display:block;width:100%;height:auto}
+.vf .c{position:absolute;width:22px;height:22px;border:2px solid #fff;opacity:.9;z-index:3;pointer-events:none}
+.vf .tl{top:14px;left:14px;border-right:0;border-bottom:0}.vf .tr{top:14px;right:14px;border-left:0;border-bottom:0}
+.vf .bl{bottom:14px;left:14px;border-right:0;border-top:0}.vf .br{bottom:14px;right:14px;border-left:0;border-top:0}
+.rec,.tc,.vf-tag{position:absolute;z-index:3;font:600 11px/1 var(--mono);color:#fff;letter-spacing:.08em;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.rec{top:21px;left:46px;display:flex;align-items:center;gap:6px}.rec b{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff;animation:blink 1.2s steps(2) infinite}
+.tc{top:21px;right:46px}.vf-tag{bottom:21px;left:46px;opacity:.85}
+@keyframes blink{50%{opacity:.2}}
+.hero .vf{margin-top:8px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.chip b{color:var(--blue);font-weight:900}.chip em{font-style:normal;color:var(--mute);font-weight:600}
+
+/* files */
+.files{position:relative;padding:70px 0 20px}
+.files h2,.slate h2,.tips h2,.outro .big{font-size:clamp(38px,6vw,76px);line-height:.95;letter-spacing:-.05em;font-weight:900;margin:16px 0 14px}
+.files .sub{color:var(--mute);font-size:17px;line-height:1.55;max-width:520px;margin:0 0 30px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.card .k{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.card h3{margin:0;font-size:30px;letter-spacing:-.04em;font-weight:900;line-height:1}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;flex:1;font-weight:500}
+.card .btn{align-self:flex-start;padding:12px 16px;font-size:14px}
+
+/* scenes */
+.scene,.tips,.files{overflow-x:clip}
+.scene{position:relative;max-width:1120px;margin:0 auto;padding:110px 20px 40px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px 48px;align-items:start}
+.scene .giant{top:40px;left:-2vw}
+.slate{position:relative;z-index:1;grid-column:1;grid-row:1}
+.slate p{color:var(--mute);font-size:17px;line-height:1.6;margin:0;font-weight:500;max-width:480px}
+.smedia{position:relative;z-index:1;grid-column:2;grid-row:1 / span 2;display:grid;gap:14px}
+.sprompts{position:relative;z-index:1;grid-column:1;grid-row:2}
+.sheet{margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(0,0,0,.3)}
+.sheet img{width:100%;display:block}
+.refs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.refs li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.refs li span{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex-shrink:0}
+.pr{border-radius:20px;margin-bottom:10px;overflow:hidden}
+.pr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.pr summary::-webkit-details-marker{display:none}
+.pl::before{content:"+";display:inline-block;width:18px;color:var(--blue);font-weight:900;transition:transform .3s}
+.pr[open] .pl::before{transform:rotate(45deg)}
+.copy{border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 13px var(--sans);padding:9px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
+.copy svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2}
+.pr pre{margin:0;padding:4px 18px 18px;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);color:#2a2a2e;max-height:400px;overflow:auto}
+
+/* compare */
+.compare{position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none;--p:50%}
+.compare img{display:block;width:100%;pointer-events:none}
+.compare .b{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
+.compare .knob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(0,0,255,.4)}
+.compare .knob svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
+
+/* tips */
+.tips{position:relative;padding:110px 0 40px}
+.tips ol{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tips li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.tn{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:44px;line-height:1}
+.tips li p{margin:0;font-size:clamp(19px,2.4vw,26px);line-height:1.3;letter-spacing:-.025em;font-weight:700}
+
+/* outro */
+.outro{position:relative;padding:120px 0 150px;text-align:center;overflow:hidden}
+.outro .giant{left:50%;top:60px;transform:translateX(-50%)}
+.outro .wrap{position:relative;z-index:1}
+.outro p{color:var(--mute);font-size:17px;font-weight:500;margin:0 auto 26px;max-width:420px;line-height:1.5}
+.outro .row{justify-content:center}
+footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font-weight:500}
+
+/* keyframe timeline */
+.tl-bar{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:60;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.tl-bar.on{transform:translate(-50%,0)}
+.track{position:relative;display:flex;align-items:center;gap:clamp(22px,6vw,46px)}
+.track::before,.track .fill{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:rgba(0,0,0,.12);border-radius:2px}
+.track .fill{right:auto;width:0;background:var(--blue);transition:width .2s linear}
+.key{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.key i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#fff;border:2px solid rgba(0,0,0,.25);transition:all .3s}
+.key span{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.key.done i{background:var(--blue);border-color:var(--blue)}
+.key.now i{box-shadow:0 0 0 5px rgba(0,0,255,.18)}.key.now span{color:var(--blue)}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;transition:all .35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:900px){
+.hero{padding-top:84px}
+.hero-grid{grid-template-columns:1fr;gap:6px}
+.cards{grid-template-columns:1fr}.card{min-height:0}
+.scene{grid-template-columns:1fr;padding:84px 20px 20px;gap:22px}
+.slate,.smedia,.sprompts{grid-column:1;grid-row:auto}
+.tips li{grid-template-columns:54px 1fr;gap:12px}.tn{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
+</style>
+<style>
+.b-yel{background:#FFE500;color:#0B0B0C;box-shadow:0 10px 30px rgba(255,229,0,.35)}
+.hero .vf{max-width:340px;margin-left:auto;margin-right:auto}
+.vid{max-width:340px;margin-left:auto;margin-right:auto}
+.vf video{aspect-ratio:4/3;object-fit:cover}
+.k8{color:#0B0B0C;background:#FFE500;padding:0 .12em;border-radius:.12em}
+</style>
+</head>
+<body>
+<nav class="nav glass"><a class="logo" href="#top">marcel<i>grau</i></a><span class="pill">The alien prompts</span></nav>
+
+<header class="hero" id="top">
+  <div class="giant" data-par="-0.25" aria-hidden="true">ALIEN</div>
+  <div class="wrap">
+    <figure class="vf"><video src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></figure>
+    <div class="hero-grid">
+      <div><h1 class="rv">First night <i>on earth.</i></h1></div>
+      <div class="rv">
+        <p class="lede">2 images, then one prompt per shot in Seedance 2.5. <b>Make the sheet once, <span class="k8">reuse it in every shot</span>.</b></p>
+        <div class="row"><a class="btn b-yel" href="#s1">Get the prompts</a></div>
+      </div>
+    </div>
+    <div class="meta rv"><span class="chip glass"><b>2</b><em>images</em></span><span class="chip glass"><b>5</b><em>shots</em></span><span class="chip glass"><b>5 s</b><em>each</em></span></div>
+  </div>
+</header>
+
+  <section class="scene" id="s1" data-i="0">
+    <div class="giant" aria-hidden="true">ALIEN</div>
+    <header class="slate"><span class="chip glass"><b>01</b><em>GPT Image 2 · High</em></span><h2>The <i>alien.</i></h2><p>One character sheet. Every shot uses it as Image 1.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_V2_primer_noies.mp4" poster="assets/s_V2_primer_noies.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Nothing, just the prompt</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">16:9 horizontal frame. Character reference sheet of a strange skinny alien creature, a real practical creature made for a live action film and photographed today on set, super realistic, plain neutral light grey studio background, soft even natural daylight, true to life neutral colours, no colour grading, no orange or golden tint, real skin texture with pores, wrinkles and slight imperfections, not CGI, not a 3D render, not a toy, not a cartoon, not AI smooth.
+
+The creature: about 1.5 metres tall and very bony, a big bald bulging skull that is a little lopsided, huge glossy jet black almond eyes with no whites, heavy wrinkled eyelids, a tiny flat nose with two small slit nostrils, a wide thin lipped mouth with small uneven yellow teeth, saggy loose skin folds on the long thin neck, visible collarbones and ribs, long thin arms, long bony fingers with knobby knuckles and dirty dark nails, thin legs, long bony feet. Skin: dirty grey with a pinkish tint, deeply wrinkled, dry and cracked on the elbows and knuckles, faint darker blotches and freckles, smudges of dirt on the forehead and the hands, a slight greasy sheen.
+
+Outfit: a white ribbed tank top that is too big for it, stained and slightly yellowed, baggy light grey cotton sweatpants with a drawstring, dirty blue rubber flip flops, one thin gold chain necklace.
+
+Layout on one sheet, clean grid with thin white gutters, no text, no labels:
+Top row: full body front view standing relaxed with arms down, full body three quarter view, full body side profile showing the long lopsided back of the skull, full body back view.
+Bottom row: big close-up of the face looking at the camera with a calm deadpan look, big close-up of the face laughing wildly with the mouth wide open showing the small uneven teeth, close-up of the bony dirty hands with the knobby knuckles, close-up of the bony feet in the blue flip flops.
+
+Same creature, same face, same skin and same clothes in every panel. No text, no letters, no logos, no watermark.</pre></details></div>
+  </section>
+  <section class="scene" id="s2" data-i="1">
+    <div class="giant" aria-hidden="true">LOOK</div>
+    <header class="slate"><span class="chip glass"><b>02</b><em>GPT Image 2 · High</em></span><h2>The <i>look.</i></h2><p>A cheap 2000s camera with direct flash. This photo sets the look of the whole series.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_V3_primer_breakdance.mp4" poster="assets/s_V3_primer_breakdance.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Nothing, just the prompt</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p2').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p2">4:3 horizontal frame. A real snapshot taken at a crowded house party at night with a cheap early 2000s compact digital camera with its built in direct flash firing, held right on the floor.
+
+Camera position: on the floor, lens about 15 centimetres off the ground, at the edge of a circle of people, looking across the bare floor at the empty middle of the circle. In the bottom RIGHT foreground, very close to the lens and slightly out of focus, a dirty scuffed white skate shoe with grey laces and the bottom of a pair of baggy black trousers, of someone standing next to the camera. Wide angle lens with slight barrel distortion, the horizon tilted about 6 degrees.
+
+The place: an old worn wooden floor, scratched and dusty, with a few bottle caps and a crushed can on it. The middle of the circle, about 1.5 metres from the camera, is an empty patch of bare wooden floor where someone will dance. Around it a tight ring of young people standing, seen mostly from the knees up to the chest, in jeans, cargo trousers, hoodies and t shirts, some holding plastic cups and beer bottles, leaning in toward the empty middle, cheering. Their faces are mostly cut off by the top of the frame or turned away.
+
+Light: the direct on camera flash is the main light. It hits the floor, the shoe and the nearest legs hard: bright, slightly blown out, harsh flat frontal light, hard short shadows right behind each leg, the floor glossy where the flash bounces. The light falls off very fast with distance: people at the back are dim, and the room behind them drops into almost black darkness, with only one or two small distant points of light. Neutral to slightly cool white flash colour, not warm, not orange, not yellow.
+
+Colour and image character: punchy and a bit saturated where the flash hits, deep crushed blacks in the background, the cheap compact camera look of 2005: soft detail, strong digital noise and grain in the dark areas, JPEG compression, slight vignette. A real party photo, not a modern sharp photo, not AI, not a render.
+
+No cardboard, no light bulbs in frame, no text, no letters, no logos, no watermark.</pre></details></div>
+  </section>
+  <section class="scene" id="s3" data-i="2">
+    <div class="giant" aria-hidden="true">DANCE</div>
+    <header class="slate"><span class="chip glass"><b>03</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>breakdance.</i></h2><p>He hits the floor in the middle of the party.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_V3_primer_breakdance.mp4" poster="assets/s_V3_primer_breakdance.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the alien sheet</li><li><span>2</span>Image 2: the party photo</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p3').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p3">=== REFERENCE MAP ===
+@Image 1 (character sheet of a skinny wrinkled alien) → THE ALIEN. Take from it: the lopsided bald skull, the huge glossy black eyes, the deeply wrinkled dirty grey pink skin with blotches and dirt smudges, the small uneven yellow teeth, the bony body and very long thin limbs, the stained oversized white ribbed tank top, the baggy grey sweatpants, the blue rubber flip flops, the thin gold chain. Do NOT take from it: the grey studio background, the grid layout, the studio light.
+@Image 2 (house party seen from the floor with direct flash) → ENVIRONMENT, OPENING CAMERA POSITION AND LOOK. Take from it: the worn wooden floor with bottle caps and a crushed can, the empty patch of floor in the middle, the ring of people from the knees up, the dirty white skate shoe in the bottom right foreground, the harsh direct flash look with the background falling to black. Frame 0.0 starts exactly from this position and this light.
+
+=== CHARACTER LOCK ===
+THE ALIEN (@Image 1): bald lopsided bulging skull, huge glossy jet black almond eyes with no whites, tiny slit nostrils, wide thin lipped mouth with small uneven yellow teeth, saggy skin on the long neck, bony arms and legs, long knobby fingers. Skin dirty grey with a pink tint, deeply wrinkled, blotchy, dirt smudges, a sweaty greasy sheen. Stained oversized white ribbed tank top, baggy grey sweatpants, blue rubber flip flops, thin gold chain. A real practical creature filmed at a real party, never clean CGI, never smooth, never a cartoon.
+THE CROWD: young people in jeans, cargo trousers, hoodies and t shirts around the empty middle, mostly seen from the knees up to the chest, holding cups and beer bottles, cheering, jumping, shouting, leaning in. They treat the alien as just another guy at the party.
+
+=== LOOK LOCK ===
+The look of @Image 2 throughout: a cheap early 2000s compact camera with its harsh direct light right next to the lens.
+Light: a hard white light from the camera itself, like a flash that stays on, constant for the whole take. It hits the alien, the floor and the nearest legs hard and flat from the front: bright, slightly blown out, punchy saturated colours, glossy hot spots on the alien&#x27;s sweaty skull and on the floor, hard short shadows right behind each body. It falls off very fast: the people at the back are dim and the room behind them is almost black, with one or two tiny distant points of light. Neutral to slightly cool white, never warm, never orange, never yellow.
+Image character: soft detail, strong digital noise and grain in the dark areas, JPEG compression, slight vignette, barrel distortion near the edges, 30 fps video motion blur. Not a modern sharp digital image.
+No cinematic grade, no teal and orange, no warm tungsten light, no HDR, no beauty smoothing, no slow motion.
+
+=== SHOT SETUP ===
+Single continuous shot, 5.0 seconds, 4:3, no cuts.
+Rig: a small camera with its own harsh light held right on the floor, lens about 15 centimetres off the ground, at the edge of the circle, wide angle, as in @Image 2. The white skate shoe stays in the bottom right foreground, shifting a little as its owner bounces.
+Operator: a friend crouching on the floor, excited and laughing, getting bumped by the crowd. The camera is never still: constant jitter, small bumps when someone knocks into it, the horizon tilted about 6 degrees and rocking, reframing late. Never smooth, never stabilised, never locked.
+Motion blur: very heavy on the spinning alien, its legs and arms smearing into streaks, and on the crowd jumping.
+
+PART 1: SHOT BREAKDOWN (5.0s, one continuous take)
+
+MOMENT 1 (0.0 to 1.0s): already spinning
+EFFECT: handheld jitter + heavy motion blur on the spin
+Frame 0.0 is @Image 2 and the take is already in motion. The alien is already upside down on the bare wooden floor in the middle of the circle, spinning on top of its bald skull, its long thin legs open wide in a V, the baggy sweatpants sliding down its shins, the tank top falling over its chest, the gold chain swinging, its skull shining in the hard light. The crowd is already cheering, cups in the air.
+
+MOMENT 2 (1.0 to 3.2s): faster and faster
+EFFECT: spin speeding up + motion blur + a flip flop flying + camera bumped once
+Without stopping, the spin gets faster and wilder. Its very long legs whip around in big circles, smeared by motion blur, nearly hitting people&#x27;s shins, and the crowd jumps back and forward, shouting. At about 1.8 s one blue flip flop flies off its foot and shoots across the circle past the camera. Someone&#x27;s leg knocks the camera at about 2.5 s and the frame jolts and tilts for a moment.
+
+MOMENT 3 (3.2 to 4.0s): THE FALL. THIS IS THE PEAK
+EFFECT: loss of balance + crash onto the floor + crowd erupts
+At 3.2 s it loses balance in the middle of a spin: its legs flail in different directions, the body tips sideways and crashes flat onto the wooden floor, long limbs tangled, the tank top twisted up, the crushed can skidding away. A beer splashes from a cup at the edge of the frame. The crowd explodes, arms up, jumping.
+
+MOMENT 4 (4.0 to 5.0s): on the floor, hard out
+EFFECT: handheld jitter
+The alien lies sprawled on its back on the floor, chest heaving, laughing with its mouth wide open, and raises both bony arms in the air like a winner while the crowd screams and leans in. The camera keeps bouncing, never still.
+The clip ends at exactly 5.0 s with its arms in the air. Hard out. No hold, no fade.
+
+PART 2: EFFECTS LIST
+CAMERA: constant handheld jitter at floor level; 1 bump from a leg (about 2.5s) that jolts and tilts the frame.
+OPTICAL: very heavy motion blur on the spin, the legs, the flying flip flop and the crowd; harsh direct light with hot spots and fast fall off to black; wide angle barrel distortion; soft noisy compact camera image.
+PRACTICAL: one flip flop flying off at about 1.8s; the crushed can skidding; beer splashing from a cup; the sweatpants and tank top flapping; the gold chain swinging; dust kicked up off the floor.
+NOT USED ANYWHERE: cuts, slow motion, speed ramps, cardboard, any change of light, warm light, digital zoom, stabilisation, cinematic grade, on-screen text, captions, logos, music.
+
+=== HARD RULES ===
+Total duration is exactly 5.0 seconds, 4:3. One continuous take in real time, never slow motion.
+The camera stays on the floor at the edge of the circle for the whole take and never rises.
+The alien keeps its exact look from @Image 1 in every frame. It has exactly two arms and two legs that never multiply, never bend the wrong way and never pass through each other or the floor.
+The light is the harsh white light of the camera for the whole take: never warm, never changing.
+No cardboard, no text, no logos.
+The clip ends the instant it lies with its arms in the air. No beat after.
+
+=== AUDIO ===
+Raw camera microphone sound, unprocessed: the party crowd shouting and cheering right next to the mic, feet stomping on the wooden floor, a slap when the flip flop lands, a loud thud when the alien hits the floor, the can rattling, the operator laughing. No music, no added sound effects, no voice over.</pre></details></div>
+  </section>
+  <section class="scene" id="s4" data-i="3">
+    <div class="giant" aria-hidden="true">KISS</div>
+    <header class="slate"><span class="chip glass"><b>04</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>girls.</i></h2><p>Two girls, one alien, one flash.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_V2_primer_noies.mp4" poster="assets/s_V2_primer_noies.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the alien sheet</li><li><span>2</span>Image 2: the party photo (look only)</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p4').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p4">=== REFERENCE MAP ===
+@Image 1 (character sheet of a skinny wrinkled alien) → THE ALIEN. Take from it: the lopsided bald skull, the huge glossy black eyes, the deeply wrinkled dirty grey pink skin with blotches and dirt smudges, the small uneven yellow teeth, the bony body, the stained oversized white ribbed tank top, the thin gold chain. Do NOT take from it: the grey studio background, the grid layout, the studio light.
+@Image 2 (approved party photo shot with direct flash) → LOOK ONLY: the cheap early 2000s compact camera, the harsh direct flash, the hot spots, the fast fall off to black, the noise, the punchy colours. Do NOT copy its floor, its people, its shoe or its composition. The place is the one described below.
+
+=== THE PLACE ===
+A narrow hallway at a crowded house party at night: off white walls covered in scuffs and a couple of torn party posters, a door frame on one side, a light switch. Behind the three of them the hallway opens into a dark packed room: blurry heads and shoulders, a red plastic cup held up, a few small coloured party lights blinking far away in the darkness.
+
+=== CHARACTER LOCK ===
+THE ALIEN (@Image 1): bald lopsided bulging skull, huge glossy jet black almond eyes with no whites, tiny slit nostrils, wide thin lipped mouth with small uneven yellow teeth, saggy wrinkled skin on the long neck. Skin dirty grey with a pink tint, deeply wrinkled, blotchy, a sweaty sheen that shines hard in the flash. Stained oversized white ribbed tank top, thin gold chain. A real practical creature, never clean CGI, never smooth. It stands in the middle, looking straight into the lens with a cool, smug, half closed eye look and a small crooked smile, chin slightly up: total aura.
+GIRL LEFT: a woman in her mid twenties, long straight dark brown hair, a black thin strap top, small silver hoop earrings, real skin with strong flash shine on the forehead and cheeks, eyes closed, pressing a kiss on the alien&#x27;s left cheek, one hand on its bony shoulder.
+GIRL RIGHT: a woman in her mid twenties, messy short platinum blonde hair, a white tank top, a silver chain necklace, a small tattoo on the upper arm, real skin with strong flash shine, laughing as she kisses the alien&#x27;s right cheek, her arm around its neck.
+
+=== LOOK LOCK ===
+The look of @Image 2, with even more flash.
+Light: a very hard white light from the camera itself, right next to the lens, like a flash that stays on, constant for the whole take. It is strong and close: the three faces are bright and partly blown out, almost white on the foreheads, noses and cheekbones, glossy hot spots on the alien&#x27;s wrinkled skull, skin colours punchy and saturated, hard dark shadows of their three heads on the wall right behind them. It falls off very fast: everything more than one metre behind them is almost pure black, except the small party lights far away. Neutral to slightly cool white, never warm, never orange.
+The flash pops twice, at about 3.0 s and 3.3 s: for one single frame each time the whole image gets brighter, then back. IT IS ONLY LIGHT. It makes no wind, no wave, no blast, no shockwave. Nothing moves because of it: the hair, the clothes and everything in the hallway stay exactly as they were. Nothing flies through the air at any moment: no paper, no confetti, no particles, no dust.
+Image character: crushed blacks, soft detail, strong digital noise in the dark areas, JPEG compression, slight vignette, slight barrel distortion, 30 fps video motion blur. A cheap early 2000s compact camera, not a modern sharp digital image.
+No cinematic grade, no teal and orange, no warm light, no HDR, no beauty smoothing, no slow motion.
+
+=== SHOT SETUP ===
+Single continuous shot, 5.0 seconds, 4:3, no cuts.
+Rig: a small camera with its own harsh light, held at eye level about 60 centimetres from them, close, wide angle, framed tight from the shoulders up: the three heads fill the frame, the girls&#x27; outer shoulders touching the edges.
+Operator: a drunk friend laughing at the party, swaying. The camera is never still: constant jitter, slow sway left and right, a small push in toward them, the horizon tilted about 5 degrees and drifting, reframing late. Never smooth, never stabilised, never locked.
+Motion blur: only on the camera sway and on the hands when they move.
+
+PART 1: SHOT BREAKDOWN (5.0s, one continuous take)
+
+MOMENT 1 (0.0 to 1.5s): posing for the camera
+EFFECT: handheld sway + jitter
+The take is already in motion. The three of them are squeezed together very close to the lens, the alien in the middle looking into the lens with its smug half closed eyes, the two girls already leaning in toward its cheeks, laughing.
+
+MOMENT 2 (1.5 to 3.5s): the kisses. THIS IS THE PEAK
+EFFECT: small push in + the flash popping twice
+Without stopping, both girls press a kiss on its cheeks at the same time, the dark haired one with her eyes closed, the blonde one laughing into its skin. Their hair stays still and natural, resting on their shoulders. The alien does not move its head, only lifts its chin a little more and its crooked smile grows. The camera pushes in a little, swaying. At about 3.0 s and 3.3 s the flash pops twice: two single brighter frames, only light, nothing moves.
+
+MOMENT 3 (3.5 to 5.0s): aura, hard out
+EFFECT: handheld sway
+The girls pull back a few centimetres, laughing, still hanging on its shoulders. The alien keeps staring into the lens and slowly raises one long bony hand next to its face in a lazy peace sign. The camera keeps swaying, never still.
+The clip ends at exactly 5.0 s on the peace sign. Hard out. No hold, no fade.
+
+PART 2: EFFECTS LIST
+CAMERA: constant handheld jitter and drunk sway; a small push in (1.5 to 3.5s).
+OPTICAL: very hard direct light with blown hot spots and fast fall off to black; two flash pops of one frame each (about 3.0s and 3.3s), light only; small coloured party lights far behind; motion blur on the sway and the hands; soft noisy compact camera image.
+PRACTICAL: the shadows of the three heads moving on the wall as they lean.
+NOT USED ANYWHERE: wind, air waves, hair blowing, flying paper, confetti, particles, cuts, slow motion, speed ramps, warm light, any other light change, digital zoom, stabilisation, cinematic grade, on-screen text, captions, logos, music.
+
+=== HARD RULES ===
+Total duration is exactly 5.0 seconds, 4:3. One continuous take in real time, never slow motion.
+Exactly three people in the foreground: the alien in the middle and one girl on each side. They never swap places.
+The camera stays about 60 centimetres from them, framed from the shoulders up.
+The alien keeps its exact look from @Image 1 in every frame and keeps looking into the lens. The girls never look at the camera.
+The flash pops are only light: the hair never blows, nothing flies, nothing moves because of them.
+The light is the very hard white light of the camera for the whole take: never warm.
+Nothing from @Image 2 appears in the scene: no wooden floor, no white shoe, no people from that photo.
+No text, no logos.
+The clip ends the instant it shows the peace sign. No beat after.
+
+=== AUDIO ===
+Raw camera microphone sound, unprocessed: loud muffled party music coming from the room behind, people shouting and laughing, the two girls giggling close to the mic, two small kiss sounds, the operator laughing. No added sound effects, no voice over.</pre></details></div>
+  </section>
+  <section class="scene" id="s5" data-i="4">
+    <div class="giant" aria-hidden="true">DRIVE</div>
+    <header class="slate"><span class="chip glass"><b>05</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>car.</i></h2><p>Camera on the dashboard, facing in.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_V4_primer_cotxe.mp4" poster="assets/s_V4_primer_cotxe.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the alien sheet</li><li><span>2</span>Image 2: any dashboard cam screenshot at night</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p5').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p5">=== REFERENCE MAP ===
+@Image 1 (character sheet of the grey alien) → IDENTITY of the DRIVER only. Take from it: the lopsided bald skull, the huge glossy black eyes, the deep wrinkles, the dirty blotchy grey pink skin, the stained white tank top, the gold chain, the grey sweatpants. Do NOT take from it: the studio background, the grid, the sheet layout.
+@Image 2 (screenshot of a car interior at night filmed from the dashboard) → CAMERA POSITION, LENS AND LOOK ONLY: the low dashboard camera facing back into the cabin, the normal wide angle with no circle, the small white dome light, the black windows, the hot flash skin, the grain and the motion blur. Do NOT copy its beige leather seats, its skeletons, its red sweater, any label or text, or the car itself. This is a different car.
+
+=== THE PLACE ===
+Inside an old beat up 1990s minivan at night, driving fast and badly through a suburban street. Dark grey worn cloth seats with stains and a torn seam, a cracked grey plastic dashboard, pink fluffy dice hanging from the rear view mirror, a green tree air freshener, crushed soda cans, crumpled fast food bags and loose fries on the floor and on the back bench. A small white dome light on the roof is on. Outside, the windows are black, with orange sodium street lamps sliding past at irregular gaps and flaring across the glass and the faces.
+
+=== CHARACTER LOCK ===
+DRIVER, left of frame, closest to the lens (@Image 1): exactly the alien of @Image 1, same skull, same eyes, same skin, same stained white tank top, same gold chain. Both long bony hands on the wheel, seat belt on. Drunk, mouth wide open, laughing and yelling.
+PASSENGER, front right seat: a second alien, clearly a different individual. Longer and narrower skull, paler beige skin with brown spots, slightly bigger eyes set further apart, a thin wrinkled neck. An oversized shiny plain yellow puffer jacket. Seat belt on, but it barely holds him: he slams into his door and then swings back toward the driver.
+BACK SEAT, in the gap between the two front seats: a third alien, shorter and fat, saggy greenish grey wrinkled skin, a red baseball cap worn backwards, a plain loose purple basketball jersey. NO seat belt. He is the one thrown around the most, the whole time. The cap stays on his head, backwards.
+All three: practical creature skin with real wrinkles, pores, dirt and wet glossy eyes. No skulls, no skeletons, no human faces, no masks, no numbers, no letters, no logos on any clothing. Nobody looks at the camera and nobody poses.
+
+=== LOOK LOCK ===
+The look of @Image 2: a cheap 2000s compact camera at night. Light: the white dome light plus a hard light from the camera position on the dashboard, like a direct flash, on continuously for the whole take and never changing. The faces and the hands in front are hot and slightly blown, the back seat alien a stop darker, the windows pure black except the orange lamps passing. Very saturated colours: the yellow puffer, the purple jersey, the red cap and the pink dice really pop. Deep blacks, coarse grain heavier in the shadows, slight compression. Normal wide angle, about 18mm. NOT a fisheye, no circle, no round black vignette. No cinematic grade, no teal and orange, no glow, no smoothing.
+
+=== SHOT SETUP ===
+Single continuous shot, exactly 5.0 seconds, no cuts.
+Camera: a small camera sitting loosely on top of the dashboard, low, at the height of the top of the steering wheel, shifted toward the DRIVER&#x27;S side, near the left corner of the windscreen, facing back into the cabin. Composition: the driver and the steering wheel are huge in the left half of the frame, so close that his shoulder and the wheel rim are cut by the frame edge; the passenger is smaller on the right; the back seat alien sits in the gap between the front seats, center back.
+The camera is not fixed firmly. It slides, tilts, rolls and jolts with every hit of the car and settles back late. The horizon is never level for long, tilting between 5 and 20 degrees.
+Heavy motion blur on every head, arm and the whole frame during each jolt; the street lamps streak across the windows.
+
+PART 1: SHOT BREAKDOWN (5.0 s, one continuous take)
+
+MOMENT 1 (0.0 to 1.1 s): already swerving
+The car is already in a hard turn to the right when the clip starts. All three bodies are already thrown to the left: the driver crushed against his door window, the passenger falling toward the driver until his head nearly hits the driver&#x27;s shoulder, the back seat alien sliding across the bench to the left with his arms flailing. The camera rolls about 12 degrees and drifts.
+
+MOMENT 2 (1.1 to 1.6 s): the pothole
+A sudden big vertical bump. The whole frame jumps up and drops. The back seat alien leaves the seat completely, his head and cap hit the roof lining, he crashes back down and bounces again, smaller. The two in front bounce up against their belts, out of sync. The dice flip up. The camera jolts down and smears.
+
+MOMENT 3 (1.6 to 2.9 s): the double swerve, the other way
+The car jerks left twice, fast and uneven: a small jerk, then a much bigger one. The passenger slams his shoulder and head into his door window, the puffer squashing against the glass. The driver is yanked toward the center, gripping the wheel with one hand, the other hand flying up. The back seat alien rolls across the bench to the right and smashes into the right rear door. Fries, a can and a paper bag fly through the cabin.
+
+MOMENT 4 (2.9 to 3.5 s): two small bumps
+Two quick small bumps of different strength, the second one sharper. The heads bob out of sync, a can bounces off the dashboard toward the lens.
+
+MOMENT 5 (3.5 to 4.3 s): the brake. THIS IS THE PEAK
+A hard brake plus a jerk to the right. The unbelted back seat alien is thrown forward and flies between the two front seats; his upper body lands on the center console, his face pushed toward the lens, close and blurred, and the passenger&#x27;s elbow knocks his head. The driver and the passenger are thrown forward against their belts. The camera is knocked: it slides and tilts about 20 degrees and the frame smears.
+
+MOMENT 6 (4.3 to 5.0 s): back to speed, hard out
+The car accelerates again with a small sideways wobble. The back seat alien is still sprawled half between the seats, wriggling to get back; the other two are laughing and screaming. The clip ends at exactly 5.0 s mid motion. Hard out, no settle, no fade.
+
+PART 2: EFFECTS LIST
+CAMERA: loose dashboard camera jolting with every hit (about 6 hits, each a different strength and direction), rolls of 5 to 20 degrees, late settling.
+OPTICAL: heavy motion blur on every jolt, orange street lamp streaks across the windows and flares on the faces.
+PRACTICAL: dice swinging chaotically, fries, cans and bags flying, the puffer squashing on the glass, the cap squashing on the roof, belts snapping tight.
+NOT USED ANYWHERE: cuts, slow motion, fisheye circle, gimbal smoothness, posing, looking at the lens, humans, skeletons, text, numbers, logos, music.
+
+=== HARD RULES ===
+Total duration is exactly 5.0 seconds, one continuous take, real time.
+The movement is CHAOTIC and NATURAL, never a regular rhythm. Never left, right, left, right at the same tempo. Every hit has its own strength, direction and timing, and the vertical bounces are as violent as the sideways hits.
+The bodies move like ragdolls with inertia: heads lag, bounce and knock against the glass, the roof and each other.
+The back seat alien has no seat belt and moves the most: he leaves the seat, hits the roof and the doors, and ends up between the front seats.
+The camera stays on the dashboard on the driver&#x27;s side the whole time; it shakes and slides but never flies off.
+Exactly three aliens, no humans. The driver is identical to @Image 1 in every frame. No numbers, letters or logos on any clothing.
+Not a fisheye. No light ever changes, except the street lamps passing outside.
+
+=== AUDIO ===
+Raw sound from a small cheap camera mic, distorted and clipping on the hits: the engine roaring, tyres screeching, cans rattling, heavy thumps of bodies on the doors and the roof, the three aliens yelling and laughing in gibberish with no real words, wind noise. No music, no sound effects added, no narrator.</pre></details></div>
+  </section>
+  <section class="scene" id="s6" data-i="5">
+    <div class="giant" aria-hidden="true">HEY</div>
+    <header class="slate"><span class="chip glass"><b>06</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>finger.</i></h2><p>Drunk, right on the lens.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_V5_primer_dit.mp4" poster="assets/s_V5_primer_dit.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the alien sheet</li><li><span>2</span>Image 2: your best frame of him at the party</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p6').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p6">=== REFERENCE MAP ===
+@Image 1 (character sheet of the grey alien) → IDENTITY. Take from it: the lopsided bald skull, the huge glossy black eyes, the deep wrinkles, the dirty blotchy grey pink skin, the stained white tank top, the gold chain. Do NOT take from it: the studio background, the grid, the sheet layout.
+@Image 2 (a frame of the same alien at a party with two girls, filmed with flash) → LOOK AND IDENTITY CHECK: the cheap 2000s compact camera with direct flash, the coarse grain, the saturation, the slight compression, and exactly how the alien&#x27;s skin, eyes, tank top and chain look under flash. Do NOT take its girls, its wall, its posters or its framing.
+
+=== THE PLACE ===
+A packed house party at night, in a dark living room. Behind the alien, people dancing and drinking, soft and blurred, lit only by a magenta and blue party light far in the back and by the flash where it reaches. Red plastic cups, a string of fairy lights, smoke in the air. Everything more than 2 metres behind him falls to near black.
+
+=== CHARACTER LOCK ===
+ALIEN (@Image 1, @Image 2): exactly the alien of @Image 1 and @Image 2, same skull, same eyes, same skin, same stained white tank top, same gold chain. A red plastic cup half full of beer in his left hand. Very drunk: heavy eyelids over the black eyes, swaying, grinning, mouth open, shouting at the camera.
+His right hand: long bony fingers, four fingers and a thumb, real wrinkled skin with dirty nails. When he flips off the camera, the middle finger is clearly raised and straight, the other fingers folded down, the back of the hand toward the lens. The hand stays anatomically correct the whole time: no extra fingers, no melting.
+The people behind are real partygoers, soft and blurred, busy with their own things; nobody looks at the camera.
+
+=== LOOK LOCK ===
+The look of @Image 2. Light: a direct flash on the camera, hard and frontal, as in @Image 2. His face and hand are bright and slightly blown, with a hard shadow on the wall behind him, and the background falls to black. The flash is ONLY light: it makes no wind and no air wave, and nothing moves because of it.
+The flash fires three times in the take, at uneven moments (about 0.8 s, 2.3 s and 3.9 s). Each fire is a sudden bright pop on his face lasting 2 or 3 frames, then the frame falls back to the dim party light, where his face goes dark and grainy, lit only by the magenta and blue from behind.
+Very saturated colours: red cup, magenta and blue lights, warm skin under the flash. Deep blacks, coarse grain heavier in the shadows. A slight wide angle barrel distortion from being so close, so whatever comes near the lens looks bigger, but full frame, no fisheye circle, no round vignette. No cinematic grade, no glow, no smoothing.
+
+=== SHOT SETUP ===
+Single continuous shot, exactly 5.0 seconds, no cuts.
+Camera: a small compact camera held by a drunk friend at arm&#x27;s length, about 40 cm from the alien&#x27;s face, at his eye height. The friend is laughing, so the frame sways, drifts and rolls 5 to 15 degrees, correcting late. Never still, never smooth.
+Heavy motion blur on the hand and the head every time they move fast.
+
+PART 1: SHOT BREAKDOWN (5.0 s, one continuous take)
+
+MOMENT 1 (0.0 to 1.5 s): already shouting
+He is already leaning toward the lens, swaying, shouting gibberish at the camera with the cup raised, beer slopping over the rim. First flash pop at about 0.8 s.
+
+MOMENT 2 (1.5 to 3.0 s): the finger. THIS IS THE PEAK
+He brings his right hand up fast and flips off the camera, the middle finger straight up. He pushes the finger toward the lens until it is about 5 cm away: huge, slightly out of focus, motion blurred, almost touching. Behind it his face grins, eyes half closed. The friend jerks the camera back a little and it rolls. Second flash pop at about 2.3 s, right on the finger.
+
+MOMENT 3 (3.0 to 5.0 s): the stumble, hard out
+Still holding the finger up, he laughs, loses balance, stumbles one step back and to the side and spills beer from the cup across the frame. He steadies himself and gives the finger again, lazier, swaying. Third flash pop at about 3.9 s. The clip ends at exactly 5.0 s mid motion. Hard out, no settle, no fade.
+
+PART 2: EFFECTS LIST
+CAMERA: drunk handheld sway the whole time, one jerk back at the finger, rolls of 5 to 15 degrees, late corrections.
+OPTICAL: three flash pops at uneven moments, the near finger out of focus and enlarged by the wide angle, motion blur on the hand, the head and the spilled beer.
+PRACTICAL: beer slopping and spilling, the chain swinging as he sways, blurred dancers behind.
+NOT USED ANYWHERE: cuts, slow motion, fisheye circle, gimbal smoothness, any wind or air wave from the flash, text, logos, music.
+
+=== HARD RULES ===
+Total duration is exactly 5.0 seconds, one continuous take, real time.
+The flash is light only: three short pops, nothing in the scene moves because of them.
+The right hand always has four fingers and a thumb; the middle finger gesture is clear and correct.
+The alien is identical to @Image 1 and @Image 2 in every frame.
+He performs for the camera, but nobody else looks at it.
+No text, letters, numbers or logos anywhere, including on the cup.
+
+=== AUDIO ===
+Raw sound from a small cheap camera mic, clipping on the loud parts: muffled party bass from the next room, crowd chatter and shouting, the alien shouting and laughing in gibberish with no real words close to the mic, the friend laughing, beer splashing on the floor. No music added, no sound effects, no narrator.</pre></details></div>
+  </section>
+  <section class="scene" id="s7" data-i="6">
+    <div class="giant" aria-hidden="true">BALLS</div>
+    <header class="slate"><span class="chip glass"><b>07</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>ending.</i></h2><p>The ball pit, a slow push in to the eyes.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_V6_primer_boles.mp4" poster="assets/s_V6_primer_boles.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the alien sheet</li><li><span>2</span>Image 2: your best frame of him at the party</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p7').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p7">=== REFERENCE MAP ===
+@Image 1 (character sheet of the grey alien) → IDENTITY. Take from it: the lopsided bald skull, the huge glossy black eyes, the deep wrinkles, the dirty blotchy grey pink skin. Do NOT take from it: the studio background, the grid, the sheet layout.
+@Image 2 (a frame of the same alien at a party with two girls, filmed with flash) → LOOK AND IDENTITY CHECK: the cheap 2000s compact camera, the coarse grain, the saturation, the slight compression, and exactly how the alien&#x27;s skin and eyes look under a hard camera light. Do NOT take its girls, its wall, its posters or its framing.
+
+=== THE PLACE ===
+An indoor kids&#x27; play centre at night, closed, all the main lights off. A big ball pit full of plastic balls in saturated red, yellow, blue and green, surrounded by padded blue and red foam walls and a net. Behind, in the dark, the shape of a yellow plastic slide and padded tubes, barely visible. A red plastic cup floating on top of the balls near him. Everything beyond 2 metres falls to black.
+
+=== CHARACTER LOCK ===
+ALIEN (@Image 1, @Image 2): exactly the alien of @Image 1 and @Image 2, same skull, same eyes, same skin. He is sunk in the ball pit up to just below his eyes: only the top of his lopsided wrinkled skull and his two huge glossy black eyes stick out of the balls. A single yellow ball rests on top of his skull. He is completely calm, with aura, half drunk and very relaxed. His eyes are fixed on the camera the whole time.
+
+=== LOOK LOCK ===
+The look of @Image 2. Light: the camera&#x27;s own small light, hard and frontal like a flash that stays on, constant for the whole take, never firing and never changing. His skull and the balls nearest the lens are bright and slightly blown, the balls further away get darker, and everything behind falls to black. Two hard catchlights from the camera light sit in his black eyes and grow as the camera gets closer.
+Very saturated ball colours. Deep blacks, coarse grain heavier in the shadows, slight compression. Normal wide angle, no fisheye circle, no round vignette. No cinematic grade, no glow, no smoothing.
+
+=== SHOT SETUP ===
+Single continuous shot, exactly 5.0 seconds, no cuts.
+Camera: handheld by a friend kneeling at the edge of the ball pit, low, at the height of the balls, starting about 1.5 metres from him. The friend slowly leans and shuffles in, so the camera pushes in toward his eyes during the whole take and ends about 25 cm from them. The push is slow and steady in speed but handheld: the frame bobs a little and drifts 1 to 2 degrees, never smooth like a gimbal, never a zoom.
+
+PART 1: SHOT BREAKDOWN (5.0 s, one continuous take)
+
+MOMENT 1 (0.0 to 1.8 s): the reveal
+The camera is already moving in. We see the whole ball pit, and in the middle only the top of a wrinkled skull and two black eyes sticking out of the balls, staring at the lens. A few balls near the edge are still rolling and settling.
+
+MOMENT 2 (1.8 to 3.6 s): the stare
+The push continues. His eyes stay locked on the lens; he blinks once, slowly, at an uneven moment. The yellow ball on his head wobbles and rolls off down the side of his skull into the pit.
+
+MOMENT 3 (3.6 to 5.0 s): very close, hard out
+The camera arrives close: the two huge black eyes and the wrinkled skin between them fill most of the frame, balls blurred in the foreground at the bottom edge, the catchlights big in his eyes. He narrows his eyes very slightly, cool and smug. The clip ends at exactly 5.0 s, still pushing in. Hard out, no settle, no fade.
+
+PART 2: EFFECTS LIST
+CAMERA: one slow handheld push in from 1.5 m to 25 cm across the whole take, small bob and drift.
+OPTICAL: catchlights growing in his eyes, out of focus balls in the foreground at the end.
+PRACTICAL: balls settling at the start, the yellow ball rolling off his skull, the floating red cup.
+NOT USED ANYWHERE: cuts, slow motion, zoom, fisheye circle, gimbal smoothness, any light change, flash pops, visible breathing, text, logos, music.
+
+=== HARD RULES ===
+Total duration is exactly 5.0 seconds, one continuous take, real time.
+Only the top of his skull and his eyes are above the balls, the whole time. He never rises out of the pit.
+His eyes look into the lens the whole time.
+The camera light is constant: no light changes at all.
+The balls are real plastic balls that move only when something touches them.
+The alien is identical to @Image 1 and @Image 2.
+No text, letters, numbers or logos anywhere.
+
+=== AUDIO ===
+Raw sound from a small cheap camera mic: the quiet hum of an empty building, the plastic balls clicking and rattling softly as they settle and as the yellow ball rolls off, the friend&#x27;s knees shuffling on the foam mat, a muffled giggle from the friend. No music, no sound effects added, no narrator.</pre></details></div>
+  </section>
+
+<section class="tips">
+  <div class="giant" data-par="-0.2" aria-hidden="true">NOTES</div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="chip glass rv"><b>NOTES</b><em>what made it look real</em></span>
+    <ol><li><span class="tn">01</span><p>Same sheet as Image 1 in every shot.</p></li><li><span class="tn">02</span><p>Enhance off. Draft first, then full quality.</p></li><li><span class="tn">03</span><p>Cut 1 s shots on the beat.</p></li></ol>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="giant" aria-hidden="true">UFO</div>
+  <div class="wrap">
+    <div class="big rv">Your turn. <i>Bring him home.</i></div>
+  </div>
+</section>
+<footer>Made with GPT Image 2 and Seedance 2.5.</footer>
+
+<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>ALIEN</span></a><a class="key" href="#s2" data-k="1"><i></i><span>LOOK</span></a><a class="key" href="#s3" data-k="2"><i></i><span>DANCE</span></a><a class="key" href="#s4" data-k="3"><i></i><span>KISS</span></a><a class="key" href="#s5" data-k="4"><i></i><span>DRIVE</span></a><a class="key" href="#s6" data-k="5"><i></i><span>HEY</span></a><a class="key" href="#s7" data-k="6"><i></i><span>BALLS</span></a></div></nav>
+<div class="toast" id="toast">Prompt copied</div>
+
+<script>
+function copyText(text) {
+  const done = () => { const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1700); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.rv,.slate,.smedia > *,.sprompts').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+// running timecode on every viewfinder (24 fps, like a camera)
+const t0 = performance.now();
+const tcs = [...document.querySelectorAll('.tc')];
+(function tick() {
+  const f = Math.floor((performance.now() - t0) / 1000 * 24), p = n => String(n).padStart(2, '0');
+  const s = p(Math.floor(f / 24) % 60), m = p(Math.floor(f / 1440) % 60), fr = p(f % 24);
+  tcs.forEach(t => t.textContent = '00:' + m + ':' + s + ':' + fr);
+  requestAnimationFrame(tick);
+})();
+
+// giant words drift sideways, the keyframe timeline fills with the scroll
+const giants = [...document.querySelectorAll('.giant')];
+const scenes = [...document.querySelectorAll('.scene')];
+const keys = [...document.querySelectorAll('.key')];
+const bar = document.querySelector('.tl-bar'), fill = document.querySelector('.track .fill');
+function onScroll() {
+  const vh = innerHeight;
+  giants.forEach(g => {
+    const r = g.parentElement.getBoundingClientRect();
+    const k = (r.top + r.height / 2 - vh / 2) / vh;
+    const base = g.closest('.outro') ? 'translateX(-50%) ' : '';
+    g.style.transform = base + 'translateX(' + (k * 18) + 'vw)';
+  });
+  let cur = -1, frac = 0;
+  scenes.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < vh * .55) { cur = i; frac = Math.min(1, Math.max(0, (vh * .55 - r.top) / r.height)); } });
+  bar.classList.toggle('on', cur >= 0 && scenes[scenes.length - 1].getBoundingClientRect().bottom > vh * .3);
+  keys.forEach((k, i) => { k.classList.toggle('done', i <= cur); k.classList.toggle('now', i === cur); });
+  if (keys.length > 1 && cur >= 0) {
+    const a = keys[0].offsetLeft + 7, b = keys[keys.length - 1].offsetLeft + 7;
+    const c0 = keys[cur].offsetLeft + 7, c1 = keys[Math.min(cur + 1, keys.length - 1)].offsetLeft + 7;
+    fill.style.width = (c0 + (c1 - c0) * frac - a) + 'px';
+  }
+}
+addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); onScroll();
+
+document.querySelectorAll('.compare').forEach(cmp => {
+  const setP = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--p', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
+  cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); setP(e.clientX); });
+  cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) setP(e.clientX); });
+});
+</script>
+</body>
+</html>
