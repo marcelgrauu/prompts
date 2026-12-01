@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F2F2F0">
+<meta name="theme-color" content="#F6F1E7">
 <title>The Santa prompts | marcelgrau</title>
-<meta name="description" content="Every prompt behind the Santa video: the character sheet, the living room and one Seedance 2.5 prompt per shot.">
+<meta name="description" content="Two Seedance 2.5 prompts behind the Santa video: the chimney and the escape.">
 <meta property="og:title" content="The Santa prompts">
 <meta property="og:image" content="assets/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F2F2F0;--ink:#0B0B0C;--grey:#E1E1DE;--mute:#6E6E73;--blue:#0000FF;--hair:rgba(0,0,0,.09);
+:root{--bg:#F6F1E7;--ink:#0B0B0C;--grey:#E1E1DE;--mute:#6E6E73;--blue:#B3141B;--hair:rgba(0,0,0,.09);
 --sans:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--serif:"Apple Garamond","EB Garamond",Garamond,Georgia,serif;
 --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ h1 i{font-size:1.08em}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
 .btn:active{transform:scale(.96)}
 .btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
-.b-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(0,0,255,.28)}
+.b-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(179,20,27,.28)}
 .b-ink{background:var(--ink);color:#fff}
 .b-glass{background:rgba(255,255,255,.6);border:1px solid #fff;color:var(--ink)}
 .soon{opacity:.45;pointer-events:none}.soon em{font-style:normal;font-weight:500;font-size:12px;opacity:.8}
@@ -106,7 +106,7 @@ h1 i{font-size:1.08em}
 .compare img{display:block;width:100%;pointer-events:none}
 .compare .b{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .compare .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
-.compare .knob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(0,0,255,.4)}
+.compare .knob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(179,20,27,.4)}
 .compare .knob svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
 
 /* tips */
@@ -134,7 +134,7 @@ footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font
 .key i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#fff;border:2px solid rgba(0,0,0,.25);transition:all .3s}
 .key span{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
 .key.done i{background:var(--blue);border-color:var(--blue)}
-.key.now i{box-shadow:0 0 0 5px rgba(0,0,255,.18)}.key.now span{color:var(--blue)}
+.key.now i{box-shadow:0 0 0 5px rgba(179,20,27,.18)}.key.now span{color:var(--blue)}
 
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;transition:all .35s;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -151,11 +151,14 @@ footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font
 @media(prefers-reduced-motion:reduce){body::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
 </style>
 <style>
-.b-yel{background:#FFE500;color:#0B0B0C;box-shadow:0 10px 30px rgba(255,229,0,.35)}
+.b-yel{background:#1F5C3D;color:#fff;box-shadow:0 10px 30px rgba(31,92,61,.3)}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.snow i{position:absolute;top:-20px;color:#d6cdbd;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(180deg)}}
 .hero .vf{max-width:340px;margin-left:auto;margin-right:auto}
 .vid{max-width:340px;margin-left:auto;margin-right:auto}
 .vf video{aspect-ratio:4/3;object-fit:cover}
-.k8{color:#0B0B0C;background:#FFE500;padding:0 .12em;border-radius:.12em}
+.k8{color:#fff;background:#B3141B;padding:0 .12em;border-radius:.12em}
 </style>
 </head>
 <body>
@@ -168,99 +171,19 @@ footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font
     <div class="hero-grid">
       <div><h1 class="rv">Santa got <i>caught.</i></h1></div>
       <div class="rv">
-        <p class="lede">2 images, then one prompt per shot in Seedance 2.5. <b>Make the sheet once, <span class="k8">reuse it in every shot</span>.</b></p>
+        <p class="lede">The two shots everyone asked about, in Seedance 2.5. <b>Make a Santa character sheet first and <span class="k8">use it as Image 1</span>.</b></p>
         <div class="row"><a class="btn b-yel" href="#s1">Get the prompts</a></div>
       </div>
     </div>
-    <div class="meta rv"><span class="chip glass"><b>2</b><em>images</em></span><span class="chip glass"><b>6</b><em>shots</em></span><span class="chip glass"><b>5 to 10 s</b><em>each</em></span></div>
+    <div class="meta rv"><span class="chip glass"><b>2</b><em>prompts</em></span><span class="chip glass"><b>5 and 8 s</b><em>clips</em></span></div>
   </div>
 </header>
 
   <section class="scene" id="s1" data-i="0">
-    <div class="giant" aria-hidden="true">SANTA</div>
-    <header class="slate"><span class="chip glass"><b>01</b><em>GPT Image 2 · High · 16:9</em></span><h2>The <i>Santa.</i></h2><p>One character sheet. Every shot uses it as Image 1.</p></header>
-    <div class="smedia"><figure class="vf"><img src="assets/sheet.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Nothing, just the prompt</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">16:9 horizontal. Character reference sheet of Santa Claus as a real man photographed today, super realistic, plain neutral light grey studio background, soft even natural daylight, true to life neutral colours, no colour grading, no orange or golden tint, real skin texture with pores and slight imperfections, not painted, not AI smooth.
-
-His face: a man of about 65, round full face, rosy red cheeks and a red nose with small broken veins, small twinkling light blue eyes with deep crow&#x27;s feet, bushy white eyebrows, a few sun spots and wrinkles on the forehead, slightly chapped lips. A real, thick, long white beard and white moustache, a little messy and yellowed near the mouth, real hair, not a costume beard. One gold tooth visible when he smiles.
-Body: tall and heavy with a big round belly, broad shoulders, thick hands with wrinkled knuckles.
-Outfit: a worn deep red velvet coat with thick white faux fur trim, slightly dirty and faded at the cuffs, a wide black leather belt with a big brass buckle, matching red velvet trousers, scuffed black leather boots with fur tops, the classic red hat with a white fur trim and a white pompom, white cotton gloves. A thin gold chain with a small gold star pendant over the coat.
-
-Layout on one sheet, clean grid with thin white gutters, no text, no labels:
-Top row: full body front view standing relaxed with arms down, full body three quarter view, full body side profile showing the belly, full body back view.
-Bottom row: big close-up portrait of the face looking at the camera with a cheeky smile showing the gold tooth, close-up of the face covered in black chimney soot with startled wide eyes, close-up of his gloved hand holding a half eaten chocolate chip cookie, close-up of the belt buckle and the gold chain.
-
-Same man, same face, same beard and same clothes in every panel. No text, no letters, no logos, no watermark.</pre></details></div>
-  </section>
-  <section class="scene" id="s2" data-i="1">
-    <div class="giant" aria-hidden="true">HOME</div>
-    <header class="slate"><span class="chip glass"><b>02</b><em>GPT Image 2 · High · 4:3</em></span><h2>The <i>living room.</i></h2><p>The room for every shot inside the house.</p></header>
-    <div class="smedia"><figure class="vf"><img src="assets/room.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Nothing, just the prompt</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p2').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p2">4:3 horizontal frame. An ordinary, super realistic photograph of a family living room in a suburban American house at night on Christmas Eve, empty of people, as it really looks. Shot from a high corner of the room near the ceiling, looking down across the room, like a home security camera, wide angle, natural perspective.
-
-The place: a brick fireplace on the left wall with a dying fire, four red and white Christmas stockings hanging from the mantel, a small round wooden side table in front of the fireplace with a plate of chocolate chip cookies and a full glass of milk on it. A tall real Christmas tree in the right corner with warm white string lights and red and gold baubles, wrapped presents under it. A beige carpet, a grey fabric sofa with a knitted blanket, a dog bed with a sleeping golden retriever. At the back, a wooden staircase going up to a dark landing, and a large window next to it showing snow falling outside in the dark. The main ceiling light is off.
-
-Light and colour: the only light comes from the tree lights and the low orange glow of the fire, so the room is dim and cosy, with warm pools of light near the tree and the fireplace and the corners falling into shadow. Natural colours, real contrast, slight sensor noise like a real security camera at night. No cinematic glow, no colour grading, no haze. It must look like a real photo taken today, not AI, not a render.
-
-No people, no text, no letters, no logos, no timestamp, no watermark.</pre></details></div>
-  </section>
-  <section class="scene" id="s3" data-i="2">
-    <div class="giant" aria-hidden="true">CRASH</div>
-    <header class="slate"><span class="chip glass"><b>03</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>crash.</i></h2><p>Eight reindeer, one bad landing.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/s_A.mp4" poster="assets/s_A.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the Santa sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p3').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p3">=== REFERENCE MAP ===
-@Image 1 (character sheet of Santa Claus) → IDENTITY of SANTA only. Take from it: his round face, rosy cheeks, long white beard, the red velvet coat with white fur trim, the black belt with the brass buckle, the boots, the red hat, the white gloves, the thin gold chain with the star. Do NOT take from it: the grey studio background, the grid, the sheet layout, the soot on the face, the cookie.
-
-=== THE PLACE ===
-The front yard of an ordinary suburban American house at night on Christmas Eve, deep fresh snow, snow still falling. A big inflatable Santa decoration and two white light up wire reindeer decorations on the lawn, bushes wrapped in coloured string lights, a white picket fence, the house behind with warm windows and coloured lights along the roof.
-
-=== CHARACTER LOCK ===
-SANTA (@Image 1): exactly the man of @Image 1, same face, same beard, same red suit, same gold chain. He is driving a red wooden sleigh with gold trim, full of wrapped presents in a big brown sack, pulled by eight real reindeer with antlers and leather harnesses with small bells. Real animals, real fur, steam from their noses. They come in much too fast and crash.
-
-=== LOOK LOCK ===
-A cheap 2000s camcorder with a fisheye adapter, filmed at night by a friend, with the camera&#x27;s own bright light on top. Strong barrel distortion that bends the edges and makes whatever comes near the lens look huge, but full frame, NO black circle, no round vignette. The camera light is on the whole time and never changes: the snow, the reindeer and the sleigh near the lens are hot and slightly blown, everything further away falls fast into deep black, broken only by the coloured string lights and the warm house windows flaring into soft blobs.
-Saturated party colours: the red suit, the red sleigh and the string lights really pop. Deep blacks, coarse grain heavier in the shadows, slight compression, crisp but not digital. Heavy motion blur on everything fast. No cinematic grade, no teal and orange, no glow, no smoothing.
-
-=== SHOT SETUP ===
-Single continuous shot, exactly 5.0 seconds, no cuts.
-Camera: held by a friend crouching in the snow at the edge of the lawn, very low, at knee height, wide, waiting right at the point where the sleigh will crash, so the sleigh comes toward the lens. The friend is excited and scared: the frame shakes and drifts the whole time, never still, never smooth. When the crash comes, the friend flinches back, the camera jerks and rolls about 20 degrees, then it is hit.
-
-PART 1: SHOT BREAKDOWN (5.0 s, one continuous take)
-
-MOMENT 1 (0.0 to 1.3 s): coming in
-The sleigh and the reindeer are already diving down out of the dark sky in the background, much too fast, straight toward the lens, bells shaking, the reindeer legs running in the air.
-
-MOMENT 2 (1.3 to 2.8 s): the crash. THIS IS THE PEAK
-The reindeer hit the lawn running, stumble and slide through the snow right past the lens, huge and blurred in the fisheye. The sleigh slams down behind them, bounces, skids sideways, flattens the inflatable Santa and knocks both light up reindeer over. A wall of snow sprays toward the lens. The sleigh tips over, presents fly out of the sack toward the camera, and one wrapped box hits the lens: the frame jolts, rolls and fills with snow for a few frames, smeared with motion blur.
-
-MOMENT 3 (2.8 to 4.2 s): the mess
-The camera comes back late and crooked, about 15 degrees off level, snow on the edge of the lens. Santa has been thrown off the sleigh and lands rolling in the snow right in front of the camera, his hat flying off. Reindeer tangled in their harnesses, presents scattered, the inflatable Santa deflating.
-
-MOMENT 4 (4.2 to 5.0 s): hard out
-Santa sits up in the snow very close to the lens, beard full of snow, the gold tooth showing, and laughs straight into the camera. The clip ends at exactly 5.0 s mid motion. Hard out, no settle, no fade.
-
-PART 2: EFFECTS LIST
-CAMERA: handheld shake the whole time, a flinch and a roll of about 20 degrees at the crash, a present knocking the lens, late crooked recovery.
-OPTICAL: fisheye bending, things near the lens enlarged, heavy motion blur on the reindeer, the sleigh and the snow spray, string lights flaring into blobs, snow stuck on the edge of the lens.
-PRACTICAL: snow spray toward the lens, the sleigh tipping, presents flying, the inflatable Santa flattened and deflating, the hat flying off, reindeer steam.
-NOT USED ANYWHERE: cuts, slow motion, a black fisheye circle, a gimbal, a fixed camera, on screen text, timestamps, logos, music.
-
-=== HARD RULES ===
-Total duration is exactly 5.0 seconds, one continuous take, real time.
-The crash is physical and believable: the snow, the sleigh and the presents follow real weight and momentum, and things fly toward the lens.
-The camera light never changes.
-Exactly eight reindeer, all real animals, never merging or multiplying.
-Santa is identical to @Image 1.
-No text, letters, numbers, timestamps or logos anywhere.
-
-=== AUDIO ===
-Raw sound from a cheap camcorder microphone, clipping on the loud parts: wind, sleigh bells getting louder fast, hooves thudding in the snow, a heavy wooden crash, a box thumping into the camera, the inflatable hissing, the friend shouting, Santa groaning and then laughing. No music, no sound effects added, no narrator.</pre></details></div>
-  </section>
-  <section class="scene" id="s4" data-i="3">
     <div class="giant" aria-hidden="true">STUCK</div>
-    <header class="slate"><span class="chip glass"><b>04</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>chimney.</i></h2><p>Stuck at the belly. An elf pushes.</p></header>
+    <header class="slate"><span class="chip glass"><b>01</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>chimney.</i></h2><p>Stuck at the belly. An elf pushes him down.</p></header>
     <div class="smedia"><figure class="vf vid"><video src="assets/s_B.mp4" poster="assets/s_B.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the Santa sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p4').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p4">=== REFERENCE MAP ===
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: your Santa character sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">=== REFERENCE MAP ===
 @Image 1 (character sheet of Santa Claus) → IDENTITY of SANTA only. Take from it: his round face, rosy cheeks, long white beard, the gold tooth, the red velvet coat with white fur trim, the black belt with the brass buckle, the red hat, the white gloves, the thin gold chain with the star. Do NOT take from it: the grey studio background, the grid, the sheet layout, the soot on the face, the cookie.
 
 === THE PLACE ===
@@ -311,125 +234,11 @@ No text, letters, numbers or logos anywhere.
 === AUDIO ===
 Raw sound from a cheap camcorder microphone, clipping on the loud parts: wind on the roof, Santa grunting and laughing his big laugh, the elves giggling close to the mic, the coat scraping on the bricks, a sliding thump and a soft whoomp as the soot puffs up, then Santa&#x27;s muffled laugh from inside the chimney. No music, no sound effects added, no narrator.</pre></details></div>
   </section>
-  <section class="scene" id="s5" data-i="4">
-    <div class="giant" aria-hidden="true">COOKIES</div>
-    <header class="slate"><span class="chip glass"><b>05</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 10 s</em></span><h2>The <i>cookies.</i></h2><p>Soot, milk everywhere, one cookie for the dog.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/s_C.mp4" poster="assets/s_C.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the Santa sheet</li><li><span>2</span>Image 2: the living room</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p5').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p5">=== REFERENCE MAP ===
-@Image 1 (character sheet of Santa Claus) → IDENTITY of SANTA. Take from it: his round face, rosy cheeks, long white beard, the gold tooth, the red velvet coat with white fur trim, the black belt with the brass buckle, the red hat, the white gloves, the thin gold chain with the star. Do NOT take from it: the grey studio background, the grid, the sheet layout.
-@Image 2 (a family living room at night on Christmas Eve) → ENVIRONMENT ONLY: the brick fireplace with the stockings, the small round table with the plate of chocolate chip cookies and the full glass of milk, the Christmas tree with warm lights and presents, the sofa, the golden retriever asleep on its bed, the staircase and the window with snow. Do NOT take its high corner camera angle; the camera is low, in front of the fireplace, as written below.
-
-=== CHARACTER LOCK ===
-SANTA (@Image 1): exactly the man of @Image 1, same face, same beard, same gold tooth, same red suit, same gold chain, red hat on his head. After the fall he has grey soot dust on his face, his beard and his gloves. Hungry and greedy, quiet so nobody wakes up. He never looks at the camera and never makes any gesture to it: he does not know the camera is there.
-DOG: the golden retriever of @Image 2, one real dog, asleep on its bed at the start.
-The elf filming is never seen.
-
-=== LOOK LOCK ===
-A cheap 2000s camcorder with a fisheye adapter, at night, with the camera&#x27;s own bright light on top. Strong barrel distortion, a round black fisheye circle around the image, whatever is near the lens looks huge. The camera light is on the whole time and never changes: Santa, the cookies, the milk and the fireplace bricks near the lens are hot and slightly blown, the rest of the room falls into deep shadow, broken only by the warm tree lights and the orange embers flaring into soft blobs.
-Saturated party colours: the red suit, the golden dog and the tree lights pop. Deep blacks, coarse grain heavier in the shadows, slight compression. Motion blur on every fast move. No cinematic grade, no glow, no smoothing.
-
-=== SHOT SETUP ===
-Single continuous shot, exactly 10.0 seconds, no cuts.
-Camera: handheld by an elf sitting on the carpet in front of the fireplace, very low, about 60 cm off the floor, about 1.2 metres from the fireplace opening, the cookie table close to the lens at the edge of the frame. The elf is giggling quietly: the frame shakes and drifts the whole time, never still, never smooth, and follows Santa late, overshooting a little.
-
-PART 1: SHOT BREAKDOWN (10.0 s, one continuous take)
-
-MOMENT 1 (0.0 to 2.0 s): the fall
-The fire has died down to glowing embers only, no flames. Santa&#x27;s boots appear at the top of the fireplace opening and he drops down the chimney, landing on his backside on the ashes with a thump. A big grey cloud of soot bursts out of the fireplace toward the lens. The camera flinches back.
-
-MOMENT 2 (2.0 to 3.8 s): coughing
-Through the settling soot, Santa sits in the fireplace coughing, waving the soot away from his face with one hand, then crawls out onto the carpet on his hands and knees, still coughing a little, brushing the soot off his beard. Unhurried, natural.
-
-MOMENT 3 (3.8 to 4.8 s): he sees the cookies
-He looks up and sees the plate of cookies and the glass of milk. He stops, his eyes go wide, a slow greedy grin with the gold tooth.
-
-MOMENT 4 (4.8 to 7.0 s): eating. THIS IS THE PEAK
-He grabs two cookies at once and stuffs them into his mouth, cheeks full, crumbs falling into his beard. Then he grabs the glass of milk and gulps it down too fast: milk runs over his beard and drips onto his red coat. He wipes his mouth with the back of his glove. Fast and greedy, but every action clear.
-
-MOMENT 5 (7.0 to 9.0 s): the dog
-The golden retriever has woken up and walks over, sits down right next to Santa and stares at the last cookie on the plate. Santa notices him, stops chewing, looks at the dog for a moment, then picks up the last cookie and holds it out to the dog. The dog sniffs it and takes it gently from his glove.
-
-MOMENT 6 (9.0 to 10.0 s): hard out
-Santa pats the dog on the head with a happy grin, milk still dripping from his beard, looking at the dog, not at the camera. The clip ends at exactly 10.0 s mid motion. Hard out, no settle, no fade.
-
-PART 2: EFFECTS LIST
-CAMERA: handheld shake the whole time, a flinch back from the soot, late follow on his hands and on the dog.
-OPTICAL: fisheye bending with the round black circle, motion blur on the fall and the cookie grab, the soot cloud smearing the image, tree lights and embers flaring into blobs.
-PRACTICAL: the soot cloud, ashes, crumbs in the beard, milk running down the beard and onto the coat, the dog taking the cookie.
-NOT USED ANYWHERE: cuts, slow motion, a gimbal, a fixed camera, any light change, looking at the camera, gestures to the camera, on screen text, logos, music.
-
-=== HARD RULES ===
-Total duration is exactly 10.0 seconds, one continuous take, real time. Every action has time to be seen: nothing is rushed.
-NO MUSIC AT ALL. No soundtrack, no score, no song, no instruments, no beat. Only the real sounds of the room.
-Santa never looks at the camera and never makes any gesture toward it.
-The fire is only glowing embers; Santa is never on fire.
-He eats the real cookies from the plate of @Image 2; the plate empties as he eats; the last cookie goes to the dog. Nothing appears from nowhere.
-The dog is one real golden retriever.
-The camera light never changes.
-Santa is identical to @Image 1.
-No text, letters, numbers or logos anywhere.
-
-=== AUDIO ===
-Raw sound from a cheap camcorder microphone, only the real sounds of the room: a heavy thump and the whoosh of soot as he lands, Santa coughing, crunching cookies, gulping milk, milk dripping, the dog&#x27;s paws on the carpet and its tags jingling, a soft sniff, the elf giggling quietly close to the mic, the crackle of the embers. NO MUSIC AT ALL, no soundtrack, no score, no sound effects added, no narrator.</pre></details></div>
-  </section>
-  <section class="scene" id="s6" data-i="5">
-    <div class="giant" aria-hidden="true">BUSTED</div>
-    <header class="slate"><span class="chip glass"><b>06</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>statue.</i></h2><p>Dad comes down. Santa pretends to be a decoration.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/s_D.mp4" poster="assets/s_D.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the Santa sheet</li><li><span>2</span>Image 2: the living room</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p6').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p6">=== REFERENCE MAP ===
-@Image 1 (character sheet of Santa Claus) → IDENTITY of SANTA. Take from it: his round face, rosy cheeks, long white beard, the gold tooth, the red velvet coat with white fur trim, the black belt with the brass buckle, the red hat, the white gloves, the thin gold chain with the star. Do NOT take from it: the grey studio background, the grid, the sheet layout, the soot panel, the cookie.
-@Image 2 (a family living room at night on Christmas Eve) → ENVIRONMENT ONLY: the brick fireplace with the stockings, the small table with an empty plate and an empty glass, the Christmas tree with warm lights and presents, the sofa, the dog bed, the wooden staircase at the back going up to a dark landing, and the large window next to the tree with snow outside. Do NOT take its high corner camera angle; the camera is low, behind the sofa, as written below.
-
-=== CHARACTER LOCK ===
-SANTA (@Image 1): exactly the man of @Image 1, same clean face, same white beard, same gold tooth, same red suit, same gold chain, red hat on his head. His face is clean, with no soot or dirt at all; only a few cookie crumbs in his beard.
-DAD: an ordinary man of about 40, messy bed hair, thin glasses, a dark red bathrobe, bare legs, bare feet, holding a small flashlight. Sleepy and confused, then shocked.
-The elf filming is never seen.
-
-=== LOOK LOCK ===
-A cheap 2000s camcorder with a fisheye adapter, at night, with its own light switched OFF because the elf is hiding. Strong barrel distortion, a round black fisheye circle around the image. The room is lit only by the warm tree lights, the orange embers in the fireplace, a warm light that switches on at the top of the stairs, and the dad&#x27;s flashlight beam. Night camcorder look: heavy grain and noise, smeared detail in the dark, the tree lights and the flashlight blooming into soft blobs, slightly lifted milky blacks, warm but not orange, the red suit still saturated.
-Heavy motion blur on every fast move. No cinematic grade, no glow, no smoothing.
-
-=== SHOT SETUP ===
-Single continuous shot, exactly 5.0 seconds, no cuts.
-Camera: handheld by an elf crouching behind the sofa, very low, peeking over the top of the sofa back, the grey fabric blurred along the bottom of the frame. The tree, the window and the bottom of the staircase are in view. The elf is trying not to laugh: the frame shakes and drifts the whole time, never still, never smooth.
-
-PART 1: SHOT BREAKDOWN (5.0 s, one continuous take)
-
-MOMENT 1 (0.0 to 1.0 s): busted
-Santa is already bending down next to the Christmas tree putting a present under it. A warm light clicks on at the top of the stairs. Bare feet appear on the steps, a flashlight beam sweeps down across the room.
-
-MOMENT 2 (1.0 to 2.6 s): the statue. THIS IS THE PEAK
-Santa freezes instantly, standing stiff next to the tree with both arms raised and a fixed wide grin, like a plastic Santa decoration, perfectly still. The dad reaches the bottom of the stairs and stops. His flashlight beam lands on Santa&#x27;s face and frozen grin. The dad stares, leans forward, squints. Santa does not move at all, only his eyes slide toward the dad.
-
-MOMENT 3 (2.6 to 4.2 s): the escape
-Santa blinks once. Then he bolts: he spins, runs to the window in three heavy steps and dives through it head first. The glass bursts outward and snow blows in. His boots disappear through the window frame. The camera whips to follow, late, smeared with motion blur.
-
-MOMENT 4 (4.2 to 5.0 s): hard out
-The dad runs to the broken window with the flashlight, bathrobe flapping, and looks out into the snowy night, mouth open. The clip ends at exactly 5.0 s mid motion. Hard out, no settle, no fade.
-
-PART 2: EFFECTS LIST
-CAMERA: handheld shake the whole time, a late whip following Santa to the window.
-OPTICAL: fisheye bending with the round black circle, night grain and noise, the flashlight blooming, motion blur on the run and the dive.
-PRACTICAL: the stair light switching on, the flashlight beam, the window glass bursting outward, snow blowing in, the bathrobe flapping.
-NOT USED ANYWHERE: cuts, slow motion, a gimbal, a fixed camera, the camera&#x27;s own light, soot or dirt on Santa&#x27;s face, gestures to the camera, on screen text, logos, music.
-
-=== HARD RULES ===
-Total duration is exactly 5.0 seconds, one continuous take, real time.
-NO MUSIC AT ALL. No soundtrack, no score, no song, no instruments, no beat. Only the real sounds of the room.
-The only lights that change are the stair light switching on once and the dad&#x27;s flashlight moving. Nothing else changes.
-During the statue moment Santa is completely still except his eyes and one blink.
-Santa dives out through the window next to the tree and never comes back into the room.
-Santa is identical to @Image 1, with a clean face. Nobody looks at the camera.
-No text, letters, numbers or logos anywhere.
-
-=== AUDIO ===
-Raw sound from a cheap camcorder microphone, noisy and boosted in the quiet: the click of the light switch, creaking stairs, bare feet on wood, the elf holding back a giggle close to the mic, the dad&#x27;s sleepy &quot;hello?&quot;, total silence for a second during the statue moment, then heavy running steps, the crash of breaking glass, wind and snow blowing in, the dad shouting &quot;hey!&quot;. NO MUSIC AT ALL, no soundtrack, no sound effects added, no narrator.</pre></details></div>
-  </section>
-  <section class="scene" id="s7" data-i="6">
+  <section class="scene" id="s2" data-i="1">
     <div class="giant" aria-hidden="true">RUN</div>
-    <header class="slate"><span class="chip glass"><b>07</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 8 s</em></span><h2>The <i>escape.</i></h2><p>The sleigh takes off, dad hits the snow.</p></header>
+    <header class="slate"><span class="chip glass"><b>02</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 8 s</em></span><h2>The <i>escape.</i></h2><p>The sleigh takes off, dad hits the snow.</p></header>
     <div class="smedia"><figure class="vf vid"><video src="assets/s_E.mp4" poster="assets/s_E.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the Santa sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p7').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p7">=== REFERENCE MAP ===
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: your Santa character sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p2').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p2">=== REFERENCE MAP ===
 @Image 1 (character sheet of Santa Claus) → IDENTITY of SANTA only. Take from it: his round face, rosy cheeks, long white beard, the gold tooth, the red velvet coat with white fur trim, the black belt with the brass buckle, the red hat, the white gloves, the thin gold chain with the star. Do NOT take from it: the grey studio background, the grid, the sheet layout, the soot panel, the cookie.
 
 === THE PLACE ===
@@ -482,75 +291,26 @@ No text, letters, numbers or logos anywhere.
 === AUDIO ===
 Raw sound from a cheap camcorder microphone, clipping on the loud parts: heavy steps in deep snow, Santa laughing, the crack of the reins, sleigh bells, hooves pounding, the runners scraping and then silence as they lift off, the elf cheering close to the mic, the door banging open, the dad shouting &quot;hey!&quot;, the thump of the dad falling in the snow, the bells fading into the wind. NO MUSIC AT ALL, no soundtrack, no sound effects added, no narrator.</pre></details></div>
   </section>
-  <section class="scene" id="s8" data-i="7">
-    <div class="giant" aria-hidden="true">FLY</div>
-    <header class="slate"><span class="chip glass"><b>08</b><em>Seedance 2.5 · Reference · Enhance off · 4:3 · 5 s</em></span><h2>The <i>ending.</i></h2><p>Cookie in hand, a slow push in to the gold tooth.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/s_F.mp4" poster="assets/s_F.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the Santa sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p8').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p8">=== REFERENCE MAP ===
-@Image 1 (character sheet of Santa Claus) → IDENTITY of SANTA only. Take from it: his round face, rosy cheeks, long white beard, the gold tooth, the red velvet coat with white fur trim, the red hat, the white gloves, the thin gold chain with the star, and the close up of his gloved hand holding a half eaten chocolate chip cookie. Do NOT take from it: the grey studio background, the grid, the sheet layout, the soot panel.
-
-=== THE PLACE ===
-High in the night sky, flying over a small town on Christmas Eve. Far below, the town lights and the coloured Christmas lights of the houses, tiny and soft. Snow falling around the sleigh. A big pale moon low on one side.
-
-=== CHARACTER LOCK ===
-SANTA (@Image 1): exactly the man of @Image 1, same clean face, same white beard, same gold tooth, same red suit, same gold chain, red hat on his head. His face is clean, with no soot or dirt at all; only a few cookie crumbs and a little dried milk in his beard. Sitting in the red wooden sleigh, the reins loose in one hand, a half eaten chocolate chip cookie in the other. Calm, relaxed, pleased with himself: pure aura after a chaotic night. Wind moves his beard.
-The reindeer are only glimpsed ahead, out of focus.
-The elf filming sits next to him in the sleigh and is never seen.
-
-=== LOOK LOCK ===
-A cheap 2000s camcorder with a fisheye adapter, at night, with the camera&#x27;s own bright light on top. Strong barrel distortion, a round black fisheye circle around the image. The camera light is on the whole time and never changes: Santa&#x27;s face, beard and the red coat are hot and slightly blown, the sky behind falls into deep black, the town lights below and the moon flaring into soft blobs.
-Saturated colours: the red suit, the gold chain and the gold tooth pop. Deep blacks, coarse grain heavier in the shadows, slight compression. No cinematic grade, no glow, no smoothing.
-
-=== SHOT SETUP ===
-Single continuous shot, exactly 5.0 seconds, no cuts.
-Camera: handheld by the elf sitting next to Santa in the sleigh, at arm&#x27;s length, starting about 80 cm from his face. During the whole take the elf slowly leans in, so the camera pushes in toward Santa&#x27;s face, steady in speed but handheld, bobbing a little with the sleigh, ending very close, about 25 cm from his face. Never a zoom, never a gimbal.
-
-PART 1: SHOT BREAKDOWN (5.0 s, one continuous take)
-
-MOMENT 1 (0.0 to 2.5 s): aura
-Santa looks ahead into the night, calm, chewing slowly, takes another bite of the cookie, wind in his beard, the town lights drifting past far below.
-
-MOMENT 2 (2.5 to 4.0 s): the turn. THIS IS THE PEAK
-Still chewing, he slowly turns his head toward the camera and gives a slow, cocky smile that shows the gold tooth. No gesture, no wink, no hand to the face, just the smile.
-
-MOMENT 3 (4.0 to 5.0 s): hard out
-The push in arrives very close to his smiling face, the gold tooth and the gold chain catching the camera light. The clip ends at exactly 5.0 s, still pushing in. Hard out, no settle, no fade.
-
-PART 2: EFFECTS LIST
-CAMERA: one slow handheld push in from 80 cm to 25 cm across the whole take, small bob with the sleigh.
-OPTICAL: fisheye bending with the round black circle, the town lights and the moon as soft blobs, catchlights from the camera light in his eyes.
-PRACTICAL: falling snow, wind in the beard, cookie crumbs.
-NOT USED ANYWHERE: cuts, slow motion, zoom, a gimbal, any light change, gestures, winks, soot or dirt on Santa&#x27;s face, on screen text, logos, music.
-
-=== HARD RULES ===
-Total duration is exactly 5.0 seconds, one continuous take, real time.
-NO MUSIC AT ALL. No soundtrack, no score, no song, no instruments, no beat. Only the real sounds of the flight.
-Santa only turns and smiles at the camera; he makes no gesture at all.
-The camera light never changes.
-Santa is identical to @Image 1, with a clean face.
-No text, letters, numbers or logos anywhere.
-
-=== AUDIO ===
-Raw sound from a cheap camcorder microphone: strong wind rushing past the mic, sleigh bells far ahead, the creak of the wooden sleigh, Santa chewing, a quiet satisfied chuckle. NO MUSIC AT ALL, no soundtrack, no sound effects added, no narrator.</pre></details></div>
-  </section>
 
 <section class="tips">
   <div class="giant" data-par="-0.2" aria-hidden="true">NOTES</div>
   <div class="wrap" style="position:relative;z-index:1">
     <span class="chip glass rv"><b>NOTES</b><em>what made it look real</em></span>
-    <ol><li><span class="tn">01</span><p>Same sheet as Image 1 in every shot.</p></li><li><span class="tn">02</span><p>Enhance off. Draft first, then full quality.</p></li><li><span class="tn">03</span><p>Mute the clips and put your own song on top.</p></li><li><span class="tn">04</span><p>Keep the best 1 to 2 s of each shot and cut on the beat.</p></li></ol>
+    <ol><li><span class="tn">01</span><p>Same Santa sheet as Image 1 in every shot.</p></li><li><span class="tn">02</span><p>Enhance off. Draft first, then full quality.</p></li><li><span class="tn">03</span><p>Mute the clips and put your own song on top.</p></li><li><span class="tn">04</span><p>Keep the best 1 to 2 s of each shot and cut on the beat.</p></li></ol>
   </div>
 </section>
 
 <section class="outro">
   <div class="giant" aria-hidden="true">XMAS</div>
   <div class="wrap">
-    <div class="big rv">Your turn. <i>Leave some cookies out.</i></div>
+    <div class="big rv">Follow for <i>more prompts.</i></div>
+    <div class="row" style="justify-content:center;margin-top:28px"><a class="btn b-yel" href="https://www.instagram.com/marcelgrauu/">Follow @marcelgrauu</a></div>
   </div>
 </section>
 <footer>Made with GPT Image 2 and Seedance 2.5.</footer>
+<div class="snow" aria-hidden="true"><i style="left:41%;font-size:10px;animation-duration:20s;animation-delay:-20s">&#10052;</i><i style="left:6%;font-size:9px;animation-duration:27s;animation-delay:-17s">&#10052;</i><i style="left:12%;font-size:13px;animation-duration:23s;animation-delay:-1s">&#10052;</i><i style="left:64%;font-size:11px;animation-duration:14s;animation-delay:-2s">&#10052;</i><i style="left:55%;font-size:14px;animation-duration:15s;animation-delay:-7s">&#10052;</i><i style="left:11%;font-size:16px;animation-duration:20s;animation-delay:-1s">&#10052;</i><i style="left:72%;font-size:9px;animation-duration:17s;animation-delay:-20s">&#10052;</i><i style="left:80%;font-size:8px;animation-duration:23s;animation-delay:-18s">&#10052;</i><i style="left:50%;font-size:8px;animation-duration:17s;animation-delay:-1s">&#10052;</i><i style="left:71%;font-size:10px;animation-duration:18s;animation-delay:-13s">&#10052;</i><i style="left:18%;font-size:16px;animation-duration:15s;animation-delay:-18s">&#10052;</i><i style="left:39%;font-size:16px;animation-duration:27s;animation-delay:-21s">&#10052;</i><i style="left:23%;font-size:9px;animation-duration:23s;animation-delay:-18s">&#10052;</i><i style="left:81%;font-size:11px;animation-duration:19s;animation-delay:-3s">&#10052;</i><i style="left:70%;font-size:9px;animation-duration:23s;animation-delay:-1s">&#10052;</i><i style="left:79%;font-size:11px;animation-duration:21s;animation-delay:-21s">&#10052;</i></div>
 
-<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>SANTA</span></a><a class="key" href="#s2" data-k="1"><i></i><span>HOME</span></a><a class="key" href="#s3" data-k="2"><i></i><span>CRASH</span></a><a class="key" href="#s4" data-k="3"><i></i><span>STUCK</span></a><a class="key" href="#s5" data-k="4"><i></i><span>COOKIES</span></a><a class="key" href="#s6" data-k="5"><i></i><span>BUSTED</span></a><a class="key" href="#s7" data-k="6"><i></i><span>RUN</span></a><a class="key" href="#s8" data-k="7"><i></i><span>FLY</span></a></div></nav>
+<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>STUCK</span></a><a class="key" href="#s2" data-k="1"><i></i><span>RUN</span></a></div></nav>
 <div class="toast" id="toast">Prompt copied</div>
 
 <script>
