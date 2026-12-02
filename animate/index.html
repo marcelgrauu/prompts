@@ -173,85 +173,225 @@ footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font
         <div class="row"><a class="btn b-yel" href="#s1">Get the prompts</a></div>
       </div>
     </div>
-    <div class="meta rv"><span class="chip glass"><b>6</b><em>styles</em></span><span class="chip glass"><b>1</b><em>prompt each</em></span><span class="chip glass"><b>3 s</b><em>Remotion</em></span></div>
+    <div class="meta rv"><span class="chip glass"><b>24</b><em>styles</em></span><span class="chip glass"><b>1</b><em>prompt each</em></span><span class="chip glass"><b>3 s</b><em>Remotion</em></span></div>
   </div>
 </header>
 
   <section class="scene" id="s1" data-i="0">
-    <div class="giant" aria-hidden="true">PAPER</div>
-    <header class="slate"><span class="chip glass"><b>01</b><em>Claude Code · Remotion · 3 s</em></span><h2>/paper-<i>cut</i></h2><p>Layered paper scene that rises.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/paper-cut.mp4" poster="assets/paper-cut.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /paper-cut</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text from the message as the content: $ARGUMENTS. It must look finished from the very first frame and read on a phone at thumbnail size. Render it to out/paper-cut.mp4 when it&#x27;s done.
+    <div class="giant" aria-hidden="true">MAP</div>
+    <header class="slate"><span class="chip glass"><b>01</b><em>Claude Code · Remotion · 3 s</em></span><h2>/map-route</h2><p>3D city, a route that draws itself.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/map-route.mp4" poster="assets/map-route.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /map-route</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/map-route.mp4 when it&#x27;s done.
 
-STYLE: layered paper cut landscape at sunrise.
-- 5 wavy hill layers, back to front: #F6C9A8, #E99E86, #C97B7E, #8E5A78, #4F3A63. Each layer has a soft drop shadow upwards so it looks like cut paper.
-- Sky: vertical gradient #FBE6CF to #F2B79A. A pale sun with a big soft glow rises from behind the hills.
-- 2 rounded paper clouds drift slowly to the right.
-- A tiny house on the 4th layer: its window lights up yellow halfway through.
-- Motion: the layers slide up into place one after another (stagger 5 frames, ease out), then breathe a few px. Slow push in from 106% to 100%.
-- My text sits at the top in an elegant serif: a small spaced caps line and the main line big and italic.</pre></details></div>
+STYLE:
+Light 3D city map seen from above at an angle (three.js, orthographic feel): hundreds of white extruded blocks, a pale blue river, a beige avenue, small green parks with round trees, soft shadows. Small grey district labels. A thick blue route draws itself street by street from a pulsing blue dot to a red pin that drops in at the end, while the camera rises from low and close to a high overview. Take the destination and distance from my text.</pre></details></div>
   </section>
   <section class="scene" id="s2" data-i="1">
-    <div class="giant" aria-hidden="true">FLAP</div>
-    <header class="slate"><span class="chip glass"><b>02</b><em>Claude Code · Remotion · 3 s</em></span><h2>/split-<i>flap</i></h2><p>Airport board that flips into place.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/split-flap.mp4" poster="assets/split-flap.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /split-flap</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p2').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p2">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text from the message as the content: $ARGUMENTS. It must look finished from the very first frame and read on a phone at thumbnail size. Render it to out/split-flap.mp4 when it&#x27;s done.
+    <div class="giant" aria-hidden="true">HEADLI</div>
+    <header class="slate"><span class="chip glass"><b>02</b><em>Claude Code · Remotion · 3 s</em></span><h2>/headline</h2><p>Article push-in, line highlighted.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/headline.mp4" poster="assets/headline.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /headline</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p2').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p2">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/headline.mp4 when it&#x27;s done.
 
-STYLE: airport split flap departure board.
-- Black radial background. Small grey spaced caps label on top: DEPARTURES.
-- 4 rows of split flap tiles (dark tiles, a thin black line across the middle, soft inner highlight): destination, time (yellow #FFC53D, bigger), gate, status (green #3DDC84).
-- Every tile cycles through random letters and numbers, 2 frames per flip, squashing a bit on each flip, then lands on its character. Rows start one after another, letters in pairs.
-- When everything has landed the status row blinks.
-- Take the destination, time and gate from my text.</pre></details></div>
+STYLE:
+A printed newspaper page (cream paper, black serif masthead, thin rules, section tabs, byline with a round avatar, drop cap) tilted in 3D, pushing in slowly over a blurred stack of dark papers. My text is the headline in a heavy serif. Then 3 lines of the body get a lime highlighter stroke one after another.</pre></details></div>
   </section>
   <section class="scene" id="s3" data-i="2">
-    <div class="giant" aria-hidden="true">PARTS</div>
-    <header class="slate"><span class="chip glass"><b>03</b><em>Claude Code · Remotion · 3 s</em></span><h2>/<i>exploded</i></h2><p>Exploded view, every part labeled.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/exploded.mp4" poster="assets/exploded.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /exploded</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p3').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p3">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text from the message as the content: $ARGUMENTS. It must look finished from the very first frame and read on a phone at thumbnail size. Render it to out/exploded.mp4 when it&#x27;s done.
+    <div class="giant" aria-hidden="true">INK</div>
+    <header class="slate"><span class="chip glass"><b>03</b><em>Claude Code · Remotion · 3 s</em></span><h2>/ink-wash</h2><p>Ink-painting title card.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/ink-wash.mp4" poster="assets/ink-wash.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /ink-wash</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p3').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p3">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/ink-wash.mp4 when it&#x27;s done.
 
-STYLE: isometric exploded view teardown.
-- Deep navy radial background (#1a2a4a to #070b16). Small blue spaced caps label TEARDOWN and my text as a big bold title on top.
-- The object (whatever my text is about) is built as 6 flat layers stacked in CSS 3D (rotateX 58deg, rotateZ about -40deg): back, battery or core, circuit board with traces, frame, display, glass.
-- The layers start closed and separate along Z with an ease out, while the whole stack rotates a few degrees.
-- Each layer gets a thin blue leader line and a mono label (01 to 06 + part name) that fades in after it opens.</pre></details></div>
+STYLE:
+Chinese ink wash painting on warm rice paper: soft grey misty mountain ridges fading in layer by layer, a red sun growing, a dark brush stroke cliff with hanging branches sliding in from the right, a tiny boat with a fisherman, thin water lines, a few birds. My text typed vertically in spaced serif caps at the top left, then a small red seal stamp.</pre></details></div>
   </section>
   <section class="scene" id="s4" data-i="3">
-    <div class="giant" aria-hidden="true">CHALK</div>
-    <header class="slate"><span class="chip glass"><b>04</b><em>Claude Code · Remotion · 3 s</em></span><h2>/chalk-<i>talk</i></h2><p>A chalkboard lesson that draws itself.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/chalk-talk.mp4" poster="assets/chalk-talk.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /chalk-talk</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p4').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p4">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text from the message as the content: $ARGUMENTS. It must look finished from the very first frame and read on a phone at thumbnail size. Render it to out/chalk-talk.mp4 when it&#x27;s done.
+    <div class="giant" aria-hidden="true">TEARDO</div>
+    <header class="slate"><span class="chip glass"><b>04</b><em>Claude Code · Remotion · 3 s</em></span><h2>/teardown</h2><p>Exploded view, every part labelled.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/teardown.mp4" poster="assets/teardown.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /teardown</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p4').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p4">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/teardown.mp4 when it&#x27;s done.
 
-STYLE: chalkboard lesson that draws itself.
-- Dark green chalkboard (#35574a to #1d332b) with a faint dust texture.
-- My text written at the top left in a handwritten chalk font, off white.
-- A dashed chalk line draws itself along a curve (mask with stroke-dashoffset) and a small chalk icon of the subject rides the tip of the line.
-- 3 numbered handwritten labels pop in along the way (1, 2, 3 steps of the explanation). The last one in yellow #FFD166.
-- A chalk ground line at the bottom. No other colours.</pre></details></div>
+STYLE:
+Dark studio background. A small mechanical keyboard (three.js) explodes upwards layer by layer: keycaps (light grey, one orange accent key, motion streaks), red switches, a perforated plate, a green PCB with a chip and pads, brass standoffs, the case. Each layer gets a numbered label 01 to 06 with a thin leader line, a white name and a grey mono subline that decodes from scrambled characters. Take the object from my text.</pre></details></div>
   </section>
   <section class="scene" id="s5" data-i="4">
-    <div class="giant" aria-hidden="true">CHART</div>
-    <header class="slate"><span class="chip glass"><b>05</b><em>Claude Code · Remotion · 3 s</em></span><h2>/day-<i>chart</i></h2><p>Bars that count up live.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/day-chart.mp4" poster="assets/day-chart.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /day-chart</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p5').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p5">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text from the message as the content: $ARGUMENTS. It must look finished from the very first frame and read on a phone at thumbnail size. Render it to out/day-chart.mp4 when it&#x27;s done.
+    <div class="giant" aria-hidden="true">PAPER</div>
+    <header class="slate"><span class="chip glass"><b>05</b><em>Claude Code · Remotion · 3 s</em></span><h2>/paper-desk</h2><p>Evidence on the desk, marked up.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/paper-desk.mp4" poster="assets/paper-desk.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /paper-desk</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p5').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p5">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/paper-desk.mp4 when it&#x27;s done.
 
-STYLE: dark editorial bar chart with live counters.
-- Background #0E0E10. Small grey spaced caps label on top, then my title big and bold in 2 lines, the second line in orange #FF6A3D.
-- 5 horizontal rounded bars with a label on the left and the value on the right. Values count up from 0 with tabular numbers while the bars grow (stagger 6 frames, ease out).
-- The bar that matters most is an orange to pink gradient with a glow, the rest grey.
-- Use the numbers from my text; if there are none, invent believable ones.</pre></details></div>
+STYLE:
+Top view of a green cutting mat with a fine grid and ruler numbers. A cream paper card with a chart settles in, a notes card slides in from the right, a white label with heavy black caps slides in from the left, pieces of masking tape pop on. Then a red marker loop is drawn around the key point with an arrow and a handwritten red note, and one sentence on the notes gets a yellow highlight. Take the title, the note and the label from my text.</pre></details></div>
   </section>
   <section class="scene" id="s6" data-i="5">
-    <div class="giant" aria-hidden="true">CITY</div>
-    <header class="slate"><span class="chip glass"><b>06</b><em>Claude Code · Remotion · 3 s</em></span><h2>/iso-<i>city</i></h2><p>An isometric city that builds itself.</p></header>
-    <div class="smedia"><figure class="vf vid"><video src="assets/iso-city.mp4" poster="assets/iso-city.jpg" muted loop playsinline autoplay></video></figure></div>
-    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /iso-city</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p6').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p6">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text from the message as the content: $ARGUMENTS. It must look finished from the very first frame and read on a phone at thumbnail size. Render it to out/iso-city.mp4 when it&#x27;s done.
+    <div class="giant" aria-hidden="true">STAT</div>
+    <header class="slate"><span class="chip glass"><b>06</b><em>Claude Code · Remotion · 3 s</em></span><h2>/stat-chart</h2><p>Big number, chart, one callout.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/stat-chart.mp4" poster="assets/stat-chart.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /stat-chart</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p6').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p6">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/stat-chart.mp4 when it&#x27;s done.
 
-STYLE: isometric city that builds itself.
-- Purple night gradient background. Big counter on top (small spaced caps label + a huge number) that ticks up as it builds.
-- A 5x5 isometric grid of tiles. Buildings (3 faced isometric boxes in violet, blue, pink and green) pop up from the ground with a springy overshoot, from the back corner to the front.
-- The tallest one in the centre. Near the end the sky turns darker and the windows light up yellow at random.
-- Take the counter and the label from my text.</pre></details></div>
+STYLE:
+Dark fintech dashboard: small brand name top left, grey tab labels top right, a giant white number counting up (with a big $ and a smaller unit letter), a thin line chart drawing itself left to right with the month label following the head of the line. One callout appears at the key moment (date in orange, bold title, grey subline) and after it the line turns orange. A small red badge with the growth % and an end tag come in last. Take the numbers and the event from my text.</pre></details></div>
+  </section>
+  <section class="scene" id="s7" data-i="6">
+    <div class="giant" aria-hidden="true">INK</div>
+    <header class="slate"><span class="chip glass"><b>07</b><em>Claude Code · Remotion · 3 s</em></span><h2>/ink-doodle</h2><p>A hand-drawn stick figure story.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/ink-doodle.mp4" poster="assets/ink-doodle.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /ink-doodle</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p7').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p7">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/ink-doodle.mp4 when it&#x27;s done.
+
+STYLE:
+Hand drawn stick figure story, thick black outlines, flat colours: light blue sky with outlined clouds, a tree, a wooden bench at a bus stop, grey pavement and a road with white dashes. A round headed character with messy brown hair sits on the bench, the wind blows his hair, a hat and papers fly past. Then the thing from my text pops in next to him and a red X is drawn over it, he shrugs. My text on a small white sign at the top in a comic hand font.</pre></details></div>
+  </section>
+  <section class="scene" id="s8" data-i="7">
+    <div class="giant" aria-hidden="true">NEON</div>
+    <header class="slate"><span class="chip glass"><b>08</b><em>Claude Code · Remotion · 3 s</em></span><h2>/neon-silhouette</h2><p>A moody silhouette at dusk.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/neon-silhouette.mp4" poster="assets/neon-silhouette.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /neon-silhouette</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p8').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p8">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/neon-silhouette.mp4 when it&#x27;s done.
+
+STYLE:
+Moody dusk interior with letterbox bars: a big window with a purple to orange sunset over a city skyline, a hanging lamp casting a cone of light with dust, a black round headed silhouette in a teal hoodie at a desk with a laptop, a plant in the corner. A white split flap clock flips to the time from my text, the sleepy eyes snap wide open, and the title appears in spaced bold caps at the top.</pre></details></div>
+  </section>
+  <section class="scene" id="s9" data-i="8">
+    <div class="giant" aria-hidden="true">BLUE</div>
+    <header class="slate"><span class="chip glass"><b>09</b><em>Claude Code · Remotion · 3 s</em></span><h2>/blue-grid</h2><p>How a machine works, in 3D.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/blue-grid.mp4" poster="assets/blue-grid.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /blue-grid</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p9').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p9">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/blue-grid.mp4 when it&#x27;s done.
+
+STYLE:
+Blueprint blue background with a fine white grid. A white 3D cut-away model of the machine from my text (three.js), slowly turning, with spinning parts, orange flow lines streaming through it and a red glow where it gets hot. White labels with thin leader lines draw in one by one. Title top left in bold white sans.</pre></details></div>
+  </section>
+  <section class="scene" id="s10" data-i="9">
+    <div class="giant" aria-hidden="true">POV</div>
+    <header class="slate"><span class="chip glass"><b>10</b><em>Claude Code · Remotion · 3 s</em></span><h2>/pov-doodle</h2><p>Your life as, told in doodles.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/pov-doodle.mp4" poster="assets/pov-doodle.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /pov-doodle</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p10').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p10">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/pov-doodle.mp4 when it&#x27;s done.
+
+STYLE:
+Doodle style on a khaki background with a desk and two drawers: a round faced character in a teal hoodie behind a laptop. A wall calendar tears off pages fast while the DAY number races up and turns red, paper coffee cups drop and stack up next to him, then he grins nervously, his eye twitches and a sweat drop appears. My text as a handwritten title at the top.</pre></details></div>
+  </section>
+  <section class="scene" id="s11" data-i="10">
+    <div class="giant" aria-hidden="true">RED</div>
+    <header class="slate"><span class="chip glass"><b>11</b><em>Claude Code · Remotion · 3 s</em></span><h2>/red-relief</h2><p>A dark relief map that floods red.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/red-relief.mp4" poster="assets/red-relief.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /red-relief</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p11').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p11">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/red-relief.mp4 when it&#x27;s done.
+
+STYLE:
+Dark 3D relief map (three.js, grey rocky terrain with strong side light) over a black floor with a thin white grid. The coastline of the place in my text glows red, a dashed border is traced, a label in bold italic caps and a dot appear, then the whole region floods glowing red, a small cream info card flips in and a red route grows across the map.</pre></details></div>
+  </section>
+  <section class="scene" id="s12" data-i="11">
+    <div class="giant" aria-hidden="true">GLOW</div>
+    <header class="slate"><span class="chip glass"><b>12</b><em>Claude Code · Remotion · 3 s</em></span><h2>/glow-world</h2><p>A glowing world that cracks open.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/glow-world.mp4" poster="assets/glow-world.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /glow-world</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p12').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p12">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/glow-world.mp4 when it&#x27;s done.
+
+STYLE:
+Isometric glowing world at night: violet floor with soft light, floating rocks, stars, a cyan glowing pedestal. A big pink and gold crystal hovers above it, cracks appear, it splits open with a flash and a small smiling glowing core is revealed, then a little pill label pops in. Take the label from my text.</pre></details></div>
+  </section>
+  <section class="scene" id="s13" data-i="12">
+    <div class="giant" aria-hidden="true">GLOBE</div>
+    <header class="slate"><span class="chip glass"><b>13</b><em>Claude Code · Remotion · 3 s</em></span><h2>/globe-arcs</h2><p>3D globe, routes arc between cities.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/globe-arcs.mp4" poster="assets/globe-arcs.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /globe-arcs</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p13').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p13">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/globe-arcs.mp4 when it&#x27;s done.
+
+STYLE:
+Dark navy background, a 3D dotted globe slowly turning with a soft blue rim light. Orange arcs fly from one city to many others, each landing with a small ring, city names in small white type. A counter on top (tiny spaced caps label, a huge white number rolling up and a smaller word) counts as the arcs land. Take the numbers from my text.</pre></details></div>
+  </section>
+  <section class="scene" id="s14" data-i="13">
+    <div class="giant" aria-hidden="true">BEFORE</div>
+    <header class="slate"><span class="chip glass"><b>14</b><em>Claude Code · Remotion · 3 s</em></span><h2>/before-after</h2><p>Slider wipes old to new.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/before-after.mp4" poster="assets/before-after.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /before-after</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p14').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p14">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/before-after.mp4 when it&#x27;s done.
+
+STYLE:
+Light grey page with a bold black two line title ending in an orange dot. A browser window shows the old version (a cheesy early 2000s website with Times New Roman, blue links, bevel buttons, a starburst) next to the new version (clean cream site, big bold headline with one orange line, a dark button, product rows). BEFORE and AFTER pills on top, a slider handle sweeps across and settles in the middle.</pre></details></div>
+  </section>
+  <section class="scene" id="s15" data-i="14">
+    <div class="giant" aria-hidden="true">ISO</div>
+    <header class="slate"><span class="chip glass"><b>15</b><em>Claude Code · Remotion · 3 s</em></span><h2>/iso-flow</h2><p>Isometric diagram of how it works.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/iso-flow.mp4" poster="assets/iso-flow.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /iso-flow</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p15').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p15">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/iso-flow.mp4 when it&#x27;s done.
+
+STYLE:
+White isometric diorama on a rounded slab (three.js, orthographic camera, soft shadows): an S shaped road with dashes, a shop, a warehouse, a house, a pond, round trees, a small truck driving along the road. Numbered step labels (blue circle number, bold name, grey time) pop in over each stop. My text as a bold title at the top.</pre></details></div>
+  </section>
+  <section class="scene" id="s16" data-i="15">
+    <div class="giant" aria-hidden="true">NOTIFI</div>
+    <header class="slate"><span class="chip glass"><b>16</b><em>Claude Code · Remotion · 3 s</em></span><h2>/notifications</h2><p>Lock screen, orders pouring in.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/notifications.mp4" poster="assets/notifications.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /notifications</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p16').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p16">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/notifications.mp4 when it&#x27;s done.
+
+STYLE:
+iPhone lock screen: deep blue to teal wallpaper, date and a huge 9:41, flashlight and camera buttons. A &#x27;Today&#x27; summary card with a total counting up, then app notifications (green icon, bold app name, the line from my text, &#x27;now&#x27;) slide in faster and faster, each pushing the stack down with a ghost trail, and a &#x27;+38 more&#x27; pill at the end.</pre></details></div>
+  </section>
+  <section class="scene" id="s17" data-i="16">
+    <div class="giant" aria-hidden="true">DAY</div>
+    <header class="slate"><span class="chip glass"><b>17</b><em>Claude Code · Remotion · 3 s</em></span><h2>/day-counter</h2><p>Day count rolls, calendar fills.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/day-counter.mp4" poster="assets/day-counter.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /day-counter</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p17').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p17">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/day-counter.mp4 when it&#x27;s done.
+
+STYLE:
+White poster with soft shadow: small spaced caps line at the top, a huge red condensed &#x27;DAY&#x27; with the number rolling up like an odometer with motion blur. Below, a month calendar pinned with two clips: a red check mark is drawn into each day as the number passes it, and a hand drawn red circle goes around the last day. Take the label and the number of days from my text.</pre></details></div>
+  </section>
+  <section class="scene" id="s18" data-i="17">
+    <div class="giant" aria-hidden="true">LAPTOP</div>
+    <header class="slate"><span class="chip glass"><b>18</b><em>Claude Code · Remotion · 3 s</em></span><h2>/laptop-reveal</h2><p>3D laptop opens on your website.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/laptop-reveal.mp4" poster="assets/laptop-reveal.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /laptop-reveal</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p18').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p18">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/laptop-reveal.mp4 when it&#x27;s done.
+
+STYLE:
+Light grey studio with a soft floor shadow. A silver laptop starts almost closed at a 3/4 angle, the lid opens while it turns to face the camera, the screen switches on to a clean website with a bold two line headline, a blue button and a small panel, then a slight push in. The website is about my text.</pre></details></div>
+  </section>
+  <section class="scene" id="s19" data-i="18">
+    <div class="giant" aria-hidden="true">SWISS</div>
+    <header class="slate"><span class="chip glass"><b>19</b><em>Claude Code · Remotion · 3 s</em></span><h2>/swiss-grid</h2><p>Strict grid, one red field, one circle.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/swiss-grid.mp4" poster="assets/swiss-grid.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /swiss-grid</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p19').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p19">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/swiss-grid.mp4 when it&#x27;s done.
+
+STYLE:
+Swiss poster: cream paper with a strict thin grey grid. A red rectangle field slides in on the grid, a big black circle moves across with a bit of motion blur and lands, then a huge bold black sans headline (my text) appears line by line at the left. Tiny labels at the bottom: 01 Grid, 02 Field, 03 Type.</pre></details></div>
+  </section>
+  <section class="scene" id="s20" data-i="19">
+    <div class="giant" aria-hidden="true">RETRO</div>
+    <header class="slate"><span class="chip glass"><b>20</b><em>Claude Code · Remotion · 3 s</em></span><h2>/retro-crt</h2><p>An old tube TV switches on with your title.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/retro-crt.mp4" poster="assets/retro-crt.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /retro-crt</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p20').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p20">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/retro-crt.mp4 when it&#x27;s done.
+
+STYLE:
+Old tube TV switching on: black screen, a thin warm glowing horizontal line opens vertically into my text in wide heavy caps with a strong glow, scanlines, a slight flicker and a rolling band. A small red dot and spaced caps status line types in under it.</pre></details></div>
+  </section>
+  <section class="scene" id="s21" data-i="20">
+    <div class="giant" aria-hidden="true">RISOGR</div>
+    <header class="slate"><span class="chip glass"><b>21</b><em>Claude Code · Remotion · 3 s</em></span><h2>/risograph</h2><p>A two-ink print poster that builds itself.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/risograph.mp4" poster="assets/risograph.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /risograph</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p21').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p21">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/risograph.mp4 when it&#x27;s done.
+
+STYLE:
+Two ink risograph print on off white paper: a pink circle and a blue halftone circle overlap (the overlap goes purple), my text in heavy purple caps above, a word inside the pink circle, a pink striped band with the last word dropping in slightly tilted, a row of dots at the bottom. Slight misregistration and grain.</pre></details></div>
+  </section>
+  <section class="scene" id="s22" data-i="21">
+    <div class="giant" aria-hidden="true">BLUE</div>
+    <header class="slate"><span class="chip glass"><b>22</b><em>Claude Code · Remotion · 3 s</em></span><h2>/blue-editorial</h2><p>Magazine cover type, cut and sliced.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/blue-editorial.mp4" poster="assets/blue-editorial.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /blue-editorial</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p22').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p22">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/blue-editorial.mp4 when it&#x27;s done.
+
+STYLE:
+Magazine cover type on electric blue: my text split over 4 lines with thin white rules, small bold sans words mixed with huge light italic serif words, a slanted guide line wipes each word in, one word rises, the last word is sliced horizontally and slides back together.</pre></details></div>
+  </section>
+  <section class="scene" id="s23" data-i="22">
+    <div class="giant" aria-hidden="true">PENCIL</div>
+    <header class="slate"><span class="chip glass"><b>23</b><em>Claude Code · Remotion · 3 s</em></span><h2>/pencil-to-blueprint</h2><p>A pencil sketch floods into a blueprint.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/pencil-to-blueprint.mp4" poster="assets/pencil-to-blueprint.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /pencil-to-blueprint</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p23').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p23">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/pencil-to-blueprint.mp4 when it&#x27;s done.
+
+STYLE:
+A pencil sketch of the object from my text on a light paper grid draws itself, then blue ink floods out from the centre with a lighter rim and turns the page into a blueprint: white lines, a fine grid, dimension lines and numbers counting up, and a white caps title wiping in at the top.</pre></details></div>
+  </section>
+  <section class="scene" id="s24" data-i="23">
+    <div class="giant" aria-hidden="true">OSCILL</div>
+    <header class="slate"><span class="chip glass"><b>24</b><em>Claude Code · Remotion · 3 s</em></span><h2>/oscilloscope</h2><p>One green trace that bends into your words.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/oscilloscope.mp4" poster="assets/oscilloscope.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Paste your line</li><li><span>2</span>Type /oscilloscope</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p24').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p24">Build a 3 second vertical animation, 1080x1920 at 30 fps, with Remotion (React). Use my text as the content: $ARGUMENTS. It must look finished from the first frame, read on a phone, and end on a clean hold. Render it to out/oscilloscope.mp4 when it&#x27;s done.
+
+STYLE:
+Green phosphor oscilloscope on a dark grid: one glowing trace with echoes moves as a sine wave, folds into a Lissajous figure, unfolds, goes flat, and then rises into my text written by the same line, letter by letter. A tiny readout at the bottom counts down and lights LOCK.</pre></details></div>
   </section>
 
 <section class="tips">
@@ -270,7 +410,7 @@ STYLE: isometric city that builds itself.
 </section>
 <footer>Made with Claude Code and Remotion.</footer>
 
-<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>PAPER</span></a><a class="key" href="#s2" data-k="1"><i></i><span>FLAP</span></a><a class="key" href="#s3" data-k="2"><i></i><span>PARTS</span></a><a class="key" href="#s4" data-k="3"><i></i><span>CHALK</span></a><a class="key" href="#s5" data-k="4"><i></i><span>CHART</span></a><a class="key" href="#s6" data-k="5"><i></i><span>CITY</span></a></div></nav>
+<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>MAP</span></a><a class="key" href="#s2" data-k="1"><i></i><span>HEADLI</span></a><a class="key" href="#s3" data-k="2"><i></i><span>INK</span></a><a class="key" href="#s4" data-k="3"><i></i><span>TEARDO</span></a><a class="key" href="#s5" data-k="4"><i></i><span>PAPER</span></a><a class="key" href="#s6" data-k="5"><i></i><span>STAT</span></a><a class="key" href="#s7" data-k="6"><i></i><span>INK</span></a><a class="key" href="#s8" data-k="7"><i></i><span>NEON</span></a><a class="key" href="#s9" data-k="8"><i></i><span>BLUE</span></a><a class="key" href="#s10" data-k="9"><i></i><span>POV</span></a><a class="key" href="#s11" data-k="10"><i></i><span>RED</span></a><a class="key" href="#s12" data-k="11"><i></i><span>GLOW</span></a><a class="key" href="#s13" data-k="12"><i></i><span>GLOBE</span></a><a class="key" href="#s14" data-k="13"><i></i><span>BEFORE</span></a><a class="key" href="#s15" data-k="14"><i></i><span>ISO</span></a><a class="key" href="#s16" data-k="15"><i></i><span>NOTIFI</span></a><a class="key" href="#s17" data-k="16"><i></i><span>DAY</span></a><a class="key" href="#s18" data-k="17"><i></i><span>LAPTOP</span></a><a class="key" href="#s19" data-k="18"><i></i><span>SWISS</span></a><a class="key" href="#s20" data-k="19"><i></i><span>RETRO</span></a><a class="key" href="#s21" data-k="20"><i></i><span>RISOGR</span></a><a class="key" href="#s22" data-k="21"><i></i><span>BLUE</span></a><a class="key" href="#s23" data-k="22"><i></i><span>PENCIL</span></a><a class="key" href="#s24" data-k="23"><i></i><span>OSCILL</span></a></div></nav>
 <div class="toast" id="toast">Prompt copied</div>
 
 <script>
