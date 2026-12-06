@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6F1E7">
+<title>The Grim Reaper prompts, part 2 | marcelgrau</title>
+<meta name="description" content="The prompts behind part 2 of the Grim Reaper and grandma: 7 images and 4 Seedance 2.5 generations.">
+<meta property="og:title" content="The Grim Reaper prompts, part 2">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F1E7;--ink:#0B0B0C;--grey:#E1E1DE;--mute:#6E6E73;--blue:#B3141B;--hair:rgba(0,0,0,.09);
+--sans:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--serif:"Apple Garamond","EB Garamond",Garamond,Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.11;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+animation:grain .9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px rgba(0,0,0,.07)}
+i.serif,h1 i,h2 i,.big i{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--blue);letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 18px;border-radius:999px;white-space:nowrap}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:17px;text-decoration:none}.logo i{font-size:19px}
+.pill{background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;padding:96px 0 40px;overflow:hidden}
+.giant{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--grey);
+font-size:clamp(150px,30vw,420px);pointer-events:none;z-index:0;will-change:transform}
+.hero .giant{top:70px}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(46px,8.4vw,112px);line-height:.92;letter-spacing:-.055em;font-weight:900;margin:34px 0 18px}
+h1 i{font-size:1.08em}
+.lede{font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--mute);max-width:560px;margin:0 0 26px;font-weight:500}
+.lede b{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.b-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(179,20,27,.28)}
+.b-ink{background:var(--ink);color:#fff}
+.b-glass{background:rgba(255,255,255,.6);border:1px solid #fff;color:var(--ink)}
+.soon{opacity:.45;pointer-events:none}.soon em{font-style:normal;font-weight:500;font-size:12px;opacity:.8}
+
+/* viewfinder */
+.vf{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#d8d8d4;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.vf video,.vf img{display:block;width:100%;height:auto}
+.vf .c{position:absolute;width:22px;height:22px;border:2px solid #fff;opacity:.9;z-index:3;pointer-events:none}
+.vf .tl{top:14px;left:14px;border-right:0;border-bottom:0}.vf .tr{top:14px;right:14px;border-left:0;border-bottom:0}
+.vf .bl{bottom:14px;left:14px;border-right:0;border-top:0}.vf .br{bottom:14px;right:14px;border-left:0;border-top:0}
+.rec,.tc,.vf-tag{position:absolute;z-index:3;font:600 11px/1 var(--mono);color:#fff;letter-spacing:.08em;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.rec{top:21px;left:46px;display:flex;align-items:center;gap:6px}.rec b{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff;animation:blink 1.2s steps(2) infinite}
+.tc{top:21px;right:46px}.vf-tag{bottom:21px;left:46px;opacity:.85}
+@keyframes blink{50%{opacity:.2}}
+.hero .vf{margin-top:8px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.chip b{color:var(--blue);font-weight:900}.chip em{font-style:normal;color:var(--mute);font-weight:600}
+
+/* files */
+.files{position:relative;padding:70px 0 20px}
+.files h2,.slate h2,.tips h2,.outro .big{font-size:clamp(38px,6vw,76px);line-height:.95;letter-spacing:-.05em;font-weight:900;margin:16px 0 14px}
+.files .sub{color:var(--mute);font-size:17px;line-height:1.55;max-width:520px;margin:0 0 30px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.card .k{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.card h3{margin:0;font-size:30px;letter-spacing:-.04em;font-weight:900;line-height:1}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;flex:1;font-weight:500}
+.card .btn{align-self:flex-start;padding:12px 16px;font-size:14px}
+
+/* scenes */
+.scene,.tips,.files{overflow-x:clip}
+.scene{position:relative;max-width:1120px;margin:0 auto;padding:110px 20px 40px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px 48px;align-items:start}
+.scene .giant{top:40px;left:-2vw}
+.slate{position:relative;z-index:1;grid-column:1;grid-row:1}
+.slate p{color:var(--mute);font-size:17px;line-height:1.6;margin:0;font-weight:500;max-width:480px}
+.smedia{position:relative;z-index:1;grid-column:2;grid-row:1 / span 2;display:grid;gap:14px}
+.sprompts{position:relative;z-index:1;grid-column:1;grid-row:2}
+.sheet{margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(0,0,0,.3)}
+.sheet img{width:100%;display:block}
+.refs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.refs li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.refs li span{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex-shrink:0}
+.pr{border-radius:20px;margin-bottom:10px;overflow:hidden}
+.pr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.pr summary::-webkit-details-marker{display:none}
+.pl::before{content:"+";display:inline-block;width:18px;color:var(--blue);font-weight:900;transition:transform .3s}
+.pr[open] .pl::before{transform:rotate(45deg)}
+.copy{border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 13px var(--sans);padding:9px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
+.copy svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2}
+.pr pre{margin:0;padding:4px 18px 18px;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);color:#2a2a2e;max-height:400px;overflow:auto}
+
+/* compare */
+.compare{position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none;--p:50%}
+.compare img{display:block;width:100%;pointer-events:none}
+.compare .b{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
+.compare .knob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(179,20,27,.4)}
+.compare .knob svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
+
+/* tips */
+.tips{position:relative;padding:110px 0 40px}
+.tips ol{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tips li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.tn{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:44px;line-height:1}
+.tips li p{margin:0;font-size:clamp(19px,2.4vw,26px);line-height:1.3;letter-spacing:-.025em;font-weight:700}
+
+/* outro */
+.outro{position:relative;padding:120px 0 150px;text-align:center;overflow:hidden}
+.outro .giant{left:50%;top:60px;transform:translateX(-50%)}
+.outro .wrap{position:relative;z-index:1}
+.outro p{color:var(--mute);font-size:17px;font-weight:500;margin:0 auto 26px;max-width:420px;line-height:1.5}
+.outro .row{justify-content:center}
+footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font-weight:500}
+
+/* keyframe timeline */
+.tl-bar{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:60;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.tl-bar.on{transform:translate(-50%,0)}
+.track{position:relative;display:flex;align-items:center;gap:clamp(22px,6vw,46px)}
+.track::before,.track .fill{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:rgba(0,0,0,.12);border-radius:2px}
+.track .fill{right:auto;width:0;background:var(--blue);transition:width .2s linear}
+.key{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.key i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#fff;border:2px solid rgba(0,0,0,.25);transition:all .3s}
+.key span{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.key.done i{background:var(--blue);border-color:var(--blue)}
+.key.now i{box-shadow:0 0 0 5px rgba(179,20,27,.18)}.key.now span{color:var(--blue)}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;transition:all .35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:900px){
+.hero{padding-top:84px}
+.hero-grid{grid-template-columns:1fr;gap:6px}
+.cards{grid-template-columns:1fr}.card{min-height:0}
+.scene{grid-template-columns:1fr;padding:84px 20px 20px;gap:22px}
+.slate,.smedia,.sprompts{grid-column:1;grid-row:auto}
+.tips li{grid-template-columns:54px 1fr;gap:12px}.tn{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
+</style>
+<style>
+.b-yel{background:#B3141B;color:#fff;box-shadow:0 10px 30px rgba(179,20,27,.3)}
+.hero .vf{max-width:300px;margin-left:auto;margin-right:auto}
+.vid{max-width:300px;margin-left:auto;margin-right:auto}
+.vf video{aspect-ratio:9/16;object-fit:cover;width:100%;display:block}
+.k8{color:#fff;background:#B3141B;padding:0 .12em;border-radius:.12em}
+</style>
+</head>
+<body>
+<nav class="nav glass"><a class="logo" href="#top">marcel<i>grau</i></a><span class="pill">The Grim Reaper, part 2</span></nav>
+
+<header class="hero" id="top">
+  <div class="giant" data-par="-0.25" aria-hidden="true">ROBE</div>
+  <div class="wrap">
+    <figure class="vf"><video src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></figure>
+    <div class="hero-grid">
+      <div><h1 class="rv">Grandma fixed <i>his robe.</i></h1></div>
+      <div class="rv">
+        <p class="lede">7 images, then 4 generations in Seedance 2.5. <b>Every prompt is <span class="k8">ready for an agent</span>: paste it as it is.</b></p>
+        <div class="row"><a class="btn b-yel" href="#s1">Get the prompts</a></div>
+      </div>
+    </div>
+    <div class="meta rv"><span class="chip glass"><b>7</b><em>images</em></span><span class="chip glass"><b>4</b><em>generations</em></span><span class="chip glass"><b>15 s</b><em>each clip</em></span></div>
+  </div>
+</header>
+
+  <section class="scene" id="s1" data-i="0">
+    <div class="giant" aria-hidden="true">TORN</div>
+    <header class="slate"><span class="chip glass"><b>01</b><em>Nano Banana Pro · 16:9</em></span><h2>The <i>torn robe.</i></h2><p>Same reaper as part 1, robe in rags.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/torn.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the reaper sheet from part 1</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">Character reference sheet, 16:9, pure light grey seamless backdrop, flat soft studio light from a large softbox, 85mm lens, photographic, no illustration. Four full body views in a row, evenly spaced, all at the same scale: 1) front view, 2) left profile facing frame left, 3) right profile facing frame right, 4) back view. Plus one tight close up of the right sleeve in the top right corner. The two profiles MUST face opposite directions. The same Grim Reaper practical costume as the attached reference sheet: same aged ivory cracked skull with the two upper front teeth missing, same bone hands, same worn wooden scythe with the rusty blade. But the black wool robe is completely ruined after centuries of work: the right sleeve is torn open from the wrist to the elbow, hanging in long frayed strips, with the forearm bones visible through the rip. Holes of different sizes all over the robe, one big hole at the left shoulder, the hem shredded into ragged tatters, burnt edges on one side, dried mud splashes at the bottom, grey dust in the folds, a few cobwebs inside the hood, loose threads everywhere, a dark old stain on the chest. The robe still reaches the floor and covers the feet completely. Matte real textures, real bone, real old wool. No glowing eyes, no smoke, no fantasy effects, no cartoon style, no text, no labels, no numbers.</pre></details></div>
+  </section>
+  <section class="scene" id="s2" data-i="1">
+    <div class="giant" aria-hidden="true">SKULL</div>
+    <header class="slate"><span class="chip glass"><b>02</b><em>Nano Banana Pro · 16:9</em></span><h2>The <i>face.</i></h2><p>One sheet just for the skull. It keeps the face the same in every clip.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/face.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: a close frame of his face</li><li><span>2</span>Image 2: the reaper sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p2').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p2">Face reference sheet of one single skull, a real practical film prop photographed in a studio. The skull must be EXACTLY the skull of the first reference image (the close up frame with the black hood): the same aged ivory bone colour, the same fine cracks on the forehead and the cranium, the same brown staining in the sutures and around the nose hole, the same shape of the eye sockets, the same cheekbones, the same jaw, and above all THE SAME TEETH, copied tooth by tooth: the same missing upper front teeth, the same gaps, the same long canine teeth, the same worn yellowed lower teeth. Do not add teeth, do not remove teeth, do not make the teeth even. The second reference image is the same character: use it only to confirm the skull and the teeth, ignore its full body poses.
+Layout on a plain light grey seamless studio backdrop, soft even studio light, sharp focus, 16:9:
+Top row, the skull inside a deep pointed black wool hood with ragged frayed edges, framed from the top of the hood to the collarbones, the neck vertebrae visible: 1) large front view looking straight at the camera, the biggest panel; 2) three quarter view turned to the left; 3) three quarter view turned to the right; 4) full side profile facing left.
+Bottom row, the same skull WITHOUT the hood, bare bone, with the neck vertebrae: 5) front view; 6) front view with the lower jaw dropped open about 1 cm; 7) full side profile facing right; 8) extreme close up of the teeth and jaw from the front, filling the panel, so every missing tooth and every gap is perfectly clear.
+The eye sockets are deep, dark and empty in every panel: no eyes, no glow. Real bone texture with pores and fine scratches, matte, never plastic, never CGI, never a cartoon. Identical skull in all eight panels. No text, no labels, no numbers, no borders between panels other than thin white gaps.</pre></details></div>
+  </section>
+  <section class="scene" id="s3" data-i="2">
+    <div class="giant" aria-hidden="true">BOXERS</div>
+    <header class="slate"><span class="chip glass"><b>03</b><em>Nano Banana Pro · 16:9</em></span><h2>In his <i>underwear.</i></h2><p>While she washes the robe.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/boxers.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the reaper sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p3').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p3">Character reference sheet, 16:9, pure light grey seamless backdrop, flat soft studio light from a large softbox, 85mm lens, photographic, no illustration. Four full body views in a row, evenly spaced, all at the same scale: 1) front view, 2) left profile facing frame left, 3) right profile facing frame right, 4) back view. Plus one tight close up of the skull in the top right corner. The two profiles MUST face opposite directions. The same Grim Reaper as the attached reference sheet, but without the robe: a full real looking human skeleton, about 1.90 m, the same aged ivory skull with fine cracks and the two upper front teeth missing, the same bone hands, aged ivory bones with brown staining at the joints. He is dressed like an embarrassed old grandpa in his underwear: a white ribbed cotton tank top far too big for him, hanging loose over the ribcage, with a small hole near the hem; baggy light blue cotton boxer shorts printed with small yellow rubber ducks, pulled up very high on the ribcage and held up by a pair of red elastic braces (suspenders) clipped to the waistband and going over the shoulders of the tank top; thin black dress socks pulled up to just under the knees, held up by old fashioned black sock garters around the shin bones; oversized brown felt house slippers. Shoulders hunched, knees together, bony hands crossed in front of the boxers, an awkward embarrassed posture. No scythe. Matte real textures, real bone, real cotton. No glowing eyes, no fantasy effects, no cartoon style, no text, no labels, no numbers.</pre></details></div>
+  </section>
+  <section class="scene" id="s4" data-i="3">
+    <div class="giant" aria-hidden="true">NONNA</div>
+    <header class="slate"><span class="chip glass"><b>04</b><em>Nano Banana Pro · 16:9</em></span><h2>The <i>grandma.</i></h2><p>Her sheet, the same in every shot.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/grandma.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the grandma sheet from part 1</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p4').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p4">Character reference sheet, 16:9, pure light grey seamless backdrop, flat soft studio light from a large softbox, 85mm lens, photographic, real person, no illustration. Four full body views of the same woman in a row, evenly spaced, all at the same scale: 1) front view facing the camera, 2) left profile with her facing frame left, 3) right profile with her facing frame right, 4) back view. Plus one tight close up of her face in the top right corner. The two profiles MUST face opposite directions. Exactly the same woman as the attached reference sheet: same face, same wrinkles, same short white permed curls, same thick black rectangular glasses, same small gold earrings, same light grey knitted cardigan, lilac blouse with a small round collar, dark brown pleated skirt, thick beige stockings and black velvet house slippers. The cardigan is buttoned. She carries NOTHING: no measuring tape around her neck, no pin cushion on her wrist, no thimble, empty hands, nothing around her neck. Real skin texture with pores, age spots on the hands, visible veins. Natural, unretouched, no makeup look. No studio equipment visible, no lights in frame, no text, no labels, no numbers.</pre></details></div>
+  </section>
+  <section class="scene" id="s5" data-i="4">
+    <div class="giant" aria-hidden="true">FIXED</div>
+    <header class="slate"><span class="chip glass"><b>05</b><em>Nano Banana Pro · 16:9</em></span><h2>The <i>new robe.</i></h2><p>Patches, daisies and a heart.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/fixed.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the torn robe sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p5').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p5">Character reference sheet, 16:9, pure light grey seamless backdrop, flat soft studio light from a large softbox, 85mm lens, photographic, no illustration. Four full body views in a row, evenly spaced, all at the same scale: 1) front view, 2) left profile facing frame left, 3) right profile facing frame right, 4) back view. Plus one tight close up of the chest patch in the top right corner. The two profiles MUST face opposite directions. Exactly the same repaired Grim Reaper robe as the attached reference sheet: same aged ivory cracked skull with the two upper front teeth missing, same bone hands, same black wool robe with colourful hand stitches in red, yellow and light blue thread, same blue gingham and pastel patches, same yellow flower patches, same strawberry patch on the back, same cream crocheted lace border on the hem, same red wool pompom on the tip of the hood, same pink and white crocheted cover on the scythe blade. Only two changes: 1) REMOVE the round portrait patch from the chest completely; in its place, in the centre of the chest, a large red felt heart patch sewn with white stitches, embroidered in white thread with the words I LOVE GRANDMA in clear capital letters. 2) On the right sleeve, instead of the heart, a patch of small embroidered daisies. The robe reaches the floor and covers the feet completely: no shoes, no stockings, no human legs visible. Everything handmade, slightly uneven, real fabric and real thread. No glowing eyes, no fantasy effects, no cartoon style, no other text, no labels, no numbers.</pre></details></div>
+  </section>
+  <section class="scene" id="s6" data-i="5">
+    <div class="giant" aria-hidden="true">DOOR</div>
+    <header class="slate"><span class="chip glass"><b>06</b><em>Nano Banana Pro · 9:16</em></span><h2>The <i>door.</i></h2><p>Where he knocks.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/door.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Nothing, just the prompt</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p6').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p6">Location plate, 9:16 vertical, photographic film still from a feature film, no people and no characters. The front of a small old fisherman&#x27;s house in a Mediterranean seaside village at night. A low house with whitewashed walls and a thick blue painted band along the bottom, a narrow wooden door painted bright sea blue with peeling paint, a small window next to it with a white lace curtain and warm yellow light glowing behind it. A bead and string fly curtain hanging in front of the open door frame, a worn doormat, two old wicker chairs against the wall beside the door, a pot of basil and a pot of aloe on the ground. A single bare bulb lamp above the door casting warm tungsten light down the wall and the door, the rest of the narrow street in deep blue night, a glimpse of dark sea and a few boat lights at the far end of the street. The ground in front of the door is clear and empty, with room for a tall figure to stand. 35mm lens, camera at eye level 1.6 m, about 4 m from the door, looking straight at it. Fine film grain, soft halation around the bulb, rich deep blacks, warm against cold colour contrast. No people, no animals, no text, no signs.</pre></details></div>
+  </section>
+  <section class="scene" id="s7" data-i="6">
+    <div class="giant" aria-hidden="true">ROOM</div>
+    <header class="slate"><span class="chip glass"><b>07</b><em>Nano Banana Pro · 9:16</em></span><h2>The <i>sewing room.</i></h2><p>Where she fixes him.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/room.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Nothing, just the prompt</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p7').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p7">Location plate, 9:16 vertical, photographic film still from a feature film, no people and no characters. The small living room and sewing corner of an old seaside village house at night. In the foreground left a worn green velvet armchair with a white crocheted doily on the headrest and a folded checked blanket on the seat, empty and ready for someone to sit, a small side table next to it with a cup and saucer. At frame right an old black cast iron sewing machine on its wooden table with a foot pedal, a reading lamp bent over it, spools of coloured thread, a tin box full of buttons, scissors and a pile of folded fabric scraps in many colours. In the background a tall dark wooden wardrobe with a full length mirror on its door, a framed picture of a fishing boat, a small crucifix, and a doorway to a tiny kitchen where an old white front loading washing machine is visible. Light blue painted walls with a little peeling, terracotta floor tiles. Warm tungsten light from the sewing lamp and a fabric shade ceiling lamp, soft falloff into brown shadows, a faint cold blue night light from the window. No wall clock. 35mm lens, camera at seated eye height 1.2 m, about 2.5 m from the armchair. Fine film grain, warm cinematic colour. No people, no animals, no text.</pre></details></div>
+  </section>
+  <section class="scene" id="s8" data-i="7">
+    <div class="giant" aria-hidden="true">KNOCK</div>
+    <header class="slate"><span class="chip glass"><b>08</b><em>Seedance 2.5 · Reference · 9:16 · 15 s</em></span><h2>The <i>knock.</i></h2><p>Six shots in one generation.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_knock.mp4" poster="assets/s_knock.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the torn robe sheet</li><li><span>2</span>Image 2: the door</li><li><span>3</span>Image 3: the grandma sheet</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p8').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p8">=== SETTINGS ===
+Model: Seedance 2.5. Never Seedance 2.0, never another model.
+Mode: Reference (omni reference, multiple images).
+Duration: 15 seconds.
+Aspect ratio: 9:16 vertical.
+Resolution: 720p.
+Takes: 1. Generate only ONE video.
+Attached images, in this exact order:
+@Image 1 = the Grim Reaper character sheet with the ruined, torn black robe.
+@Image 2 = the location plate: the sea blue wooden door of a small whitewashed house at night, bead curtains tied at both sides of the door, two wicker chairs, a bare bulb above the door.
+@Image 3 = the grandmother character sheet.
+Use this whole prompt as written. Do not rewrite, shorten, summarise or translate it.
+Do exactly ONE video generation call. Do NOT generate voiceover, TTS, audio files, images or storyboards. All sound is generated inside the video.
+NO MUSIC. Music is added later in the edit.
+
+=== DIALOGUE (MANDATORY) ===
+Nobody speaks. No words at all, in any language, from anyone.
+The only mouth sound in the whole clip is one short soft exhaled &quot;uff&quot; from the grandmother in SHOT 4, as her hands land on her head. Nothing else: no humming, no mumbling, no laugh, no tongue clicks.
+The Grim Reaper makes no vocal sound at any moment.
+
+=== REFERENCE MAP ===
+@Image 1 → IDENTITY of the Grim Reaper: the exact skull (aged ivory bone, fine cracks, brown staining in the sutures, the two upper front teeth missing, dark empty eye sockets), the deep pointed black hood, the bare bone hands, the scythe with the dark worn wooden handle and the rusty blade, and the RUINED ROBE: holes, ragged shredded hem, dust and dried mud, and the LEFT sleeve torn open from the wrist to the elbow, hanging in strips, with the bare forearm bones visible through the rip. Do NOT take the grey studio backdrop, the studio light or the sheet layout.
+@Image 2 → ENVIRONMENT: the whitewashed wall with the blue band along the bottom, the narrow sea blue wooden door, the beige bead curtains tied back at both sides of the door, the small window with warm light, the two wicker chairs, the pots of basil and aloe, the doormat, the cobbled street, the bare bulb above the door, the deep blue night. It is also the exact framing of SHOT 6.
+@Image 3 → IDENTITY of the grandmother: her face, thick black rectangular glasses, short white permed curls, small gold earrings, light grey knitted cardigan, lilac blouse with a small round collar, dark brown pleated skirt, beige stockings, black velvet slippers, thin small wiry build. Do NOT take the studio backdrop, the studio light or the sheet layout.
+
+=== CHARACTER LOCK ===
+THE GRIM REAPER (@Image 1): about 1.90 m tall, a real practical film costume, never CGI, never a cartoon. Real skull of aged ivory bone inside the deep black hood. The eye sockets are always dark and empty: no eyes, no glow. The skull has no expression; only the lower jaw moves, once, in SHOT 5. The ruined robe always reaches the ground: no feet, no shoes ever visible. No skin and no flesh anywhere. RIGHT hand holds the scythe upright until SHOT 6. LEFT arm has the torn sleeve; the LEFT hand knocks, points, is held and is pulled.
+THE GRANDMOTHER (@Image 3): about 1.55 m, thin, small, slightly hunched, so her eyes are at the height of his chest and she must tip her head back to see his skull. Deep wrinkles, age spots, real skin. Her hands are empty: no measuring tape, nothing. She is never afraid of him: she is a seamstress looking at the worst piece of clothing of her life.
+Nobody else is in the clip. No animals.
+
+=== LOOK LOCK ===
+A feature film night exterior on 35mm film: the warm tungsten bulb above the door and the warm light from inside the house against the deep blue night of the street. Fine film grain, soft halation around the bulb, rich blacks that keep the texture of the torn wool. It must look like a still from a real film.
+All lights are on for the whole clip and never change. When the door opens, the warm interior light that was already on spills out onto the doormat and his robe. When the door shuts, only a thin line of warm light under the door remains. Never a light switching on, never brighter, never dimmer.
+No foreground objects at the sides of any frame: no dark pillars, no columns, no wall edges framing the shots.
+No teal and orange, no HDR look, no glow on the skull, no fog, no smoke, no fantasy effects.
+
+=== SOUND LOCK ===
+Only the sound of a quiet street at night and the actions. The ambience is ONLY crickets and a very soft breeze, the same through the whole clip, low and clean.
+No water sounds of any kind: no waves, no sea, no bubbling, no gurgling, no dripping. No radio, no television, no hum, no buzz, no electrical noise, no rumble, no strange background textures.
+Action sounds, close and natural: three wooden knocks, the door hinge creak, the soft tear of rotten wool, her single soft &quot;uff&quot;, the scythe clang on the cobbles, the door thud.
+
+=== SHOT SETUP ===
+Six shots joined by plain hard cuts, 15.0 seconds in total.
+Everything plays at real, everyday speed. No slow motion, no speed ramps, no fast motion.
+Rig: a cinema camera on the shoulder of an operator standing in the street. The frame is never locked: continuous gentle drift of 0.5 to 1.5 degrees, reframes that arrive a beat late with a small overshoot. No tripod, no gimbal float.
+Lenses: 35mm for the wide and two shots, 50mm for the over the shoulder shots, 65mm for the close ups of the skull.
+Exactly ONE zoom in the clip, in SHOT 5.
+
+PART 1: SHOT BREAKDOWN (15.0s, six shots, hard cuts)
+
+SHOT 1 (0.0 to 1.8s): The knock
+Camera behind the Grim Reaper, over his left shoulder, 50mm, eye level 1.7 m, close to the door. The back of the black hood and his left shoulder fill the left third of the frame, soft and out of focus. Past him, sharp: the sea blue door, the bead curtains at the sides, the bulb above, exactly @Image 2.
+At frame 0 his left hand is already at the door. The hand is a loose fist of finger bones, the torn sleeve hanging from the forearm. He knocks on the wood with the knuckle bones exactly three times, at a normal everyday knocking speed, with real contact on the wood: knock, knock, a short pause, knock. Each knock is crisp and the bones bounce back a little off the wood. The hand never hovers, never claws in the air, never moves slowly. Exactly three knocks, never four.
+Camera: a slow drift to the right during the knocks, then a late reframe of about 3 degrees to the left with a small overshoot.
+Sound: three hollow wooden knocks, close and dry; crickets; soft breeze.
+Hard cut to SHOT 2 right after the third knock.
+
+SHOT 2 (1.8 to 4.4s): The door opens, she looks straight ahead, then up
+Reverse angle over his right shoulder, 50mm, eye level 1.6 m: his black hood and right shoulder, out of focus, fill the right third of the frame. Frame left and centre: the blue door, sharp.
+1.8 to 2.6s: at the first frame of the shot the door is CLOSED. Then it swings open inward to frame left at a normal everyday speed, with a short creak of the hinges, and we SEE it open: first a narrow gap with warm light, then the gap widens and the grandmother appears in it, standing on the threshold, her left hand on the inside door handle. The warm light from inside spills out onto the doormat and the front of his robe.
+2.6 to 3.3s: she looks straight ahead at her own eye height, which is the black torn wool of his chest at frame right. Her head is level. She blinks once, a little puzzled.
+3.3 to 4.4s: her eyes and head go up slowly, following the robe up to the hood at the top right of the frame, and she finds the skull. Then her eyes go down his robe to the hem and back up to the skull, unimpressed, lips pressed together. Her eyes always look AT HIM, at frame right: never at the camera, never above his hood, never at the sky.
+Camera: tilts slightly with her look, half a beat late. Continuous drift.
+Behind her, out of focus: a warm narrow hallway with light blue walls.
+Sound: the hinge creak, the door brushing open, crickets.
+Hard cut to SHOT 3.
+
+SHOT 3 (4.4 to 5.8s): The skull points at her
+Close up of the Grim Reaper, 65mm, camera just a little below his eye level, very close to him: the skull and the hood fill the upper half of the frame, his chest and the torn robe fill the lower half. The warm doorway light rims the right side of the hood and skull, the blue night lights the left side. Behind him, out of focus: the blue night and the soft round shape of the bulb.
+His left skeletal hand rises into frame from the lower right corner, the torn sleeve strips hanging from it, and the index finger bone extends and points down toward her, just off the lens at frame right. The other fingers curl in. The hand rises, the finger extends, the hand stops and holds. The skull stays rigid.
+Camera: a slow push in of about 6 percent. Continuous drift.
+Sound: crickets, the soft rustle of the torn sleeve.
+Hard cut to SHOT 4.
+
+SHOT 4 (5.8 to 9.4s): She looks at the sleeve and puts both hands on her head
+Medium two shot from the side, 35mm, camera about 3 m away in the street, perpendicular to the door, eye level 1.5 m. They stand FACING EACH OTHER in profile, about 80 cm apart, nobody faces the camera: the Grim Reaper at frame left, in profile facing frame right, the scythe upright in his right hand on the far side of his body, his left arm stretched horizontally toward her with the torn sleeve. The grandmother at frame right, in profile facing frame left, standing on the threshold in the open doorway, the open blue door leaf behind her, warm light behind her. His torn sleeve is in the middle of the frame, between them, well lit.
+5.8 to 6.8s: she ignores the pointing finger. With her left hand she takes his left wrist bones and lowers his arm to her chest height, turning it a little to see the sleeve.
+6.8 to 7.9s: with her right hand she lifts one of the long torn strips between her thumb and index finger, like a tailor checking a fabric. The strip falls apart in her fingers. Through the rip the bare ivory forearm bones are clearly visible.
+7.9 to 9.4s: she lets go of his wrist. She puts one hand flat on top of her head, then the other hand too: both hands on her white curls, &quot;oh my God, this cannot be&quot;. Her eyes close for a moment, real dismay. As the hands land she lets out one short soft &quot;uff&quot;. Then she opens her eyes and looks up at his skull with both hands still on her head: you need someone to look after you.
+He does not move. His arm stays where she left it, limp.
+Camera: one late reframe down to the sleeve and back up to include her face and hands. One focus pull from her face to the sleeve and back. Continuous drift.
+Sound: the soft tear of rotten wool, the single soft &quot;uff&quot;, crickets.
+Hard cut to SHOT 5.
+
+SHOT 5 (9.4 to 10.6s): The skull is speechless
+Close up of the skull, 65mm, same framing as SHOT 3, the limp torn sleeve half visible at the bottom edge.
+The skull tilts slowly about 10 degrees to frame left, like a confused dog, and the lower jaw drops open about 1 cm and stays open. Nothing else moves. The sockets stay dark and empty.
+Camera: exactly when the jaw drops, a quick zoom in by hand in two small steps, about 15 percent in total, with a small overshoot and settle. The only zoom of the clip.
+Sound: crickets only. A beat of near silence. No whoosh.
+Hard cut to SHOT 6.
+
+SHOT 6 (10.6 to 15.0s): She pulls him inside, the scythe falls, a rag stays caught in the door
+Wide frontal shot, 35mm, eye level 1.6 m, about 4 m from the door: exactly the framing of @Image 2, open and clean. The Grim Reaper stands in front of the door, the scythe upright in his right hand. She stands in the open doorway in the warm light.
+10.6 to 11.8s: she takes his torn left sleeve and his wrist with both hands and pulls him into the house, firmly and decisively but at a normal human speed, like a grandmother pulling a grandchild in from the rain. Not violent, not fast motion: his feet stay on the ground, he never flies. She steps back into the house pulling; he leans forward, bends his tall body under the low door frame and steps inside after her, stumbling a little on the doorstep.
+11.2 to 12.2s: as he bends to go in, the scythe slips out of his right hand. It falls forward and lands FLAT on the cobbles in front of the doormat with a metallic clang, bounces once and lies still, flat on the ground. It does not stay standing, it does not lean on the wall.
+12.2 to 13.0s: they are both inside. The last thing to go through the doorway is the ragged hem of his robe. Her hand swings the blue door shut from inside with a firm thud, and the door closes ON the hem: a long black torn strip of his robe stays TRAPPED between the door and the frame, about 30 cm of black rag hanging outside the closed door, clearly visible against the blue wood. The warm wedge of light is cut off; only the thin line under the door remains.
+13.0 to 15.0s: hold. The empty street, the closed blue door with the black rag caught in it, swaying softly in the breeze, the scythe lying flat on the cobbles in front of the door, the bulb above, the wicker chairs, the warm small window. The bead curtains swing once and settle. The final frame is this image, with the rag still gently moving. Never a black frame.
+Camera: a small flinch of about 2 degrees on the door thud, then the calm drift to the end.
+Sound: his robe brushing the doorstep, the clang of the scythe and its single bounce, the door thud, then only crickets and the soft breeze.
+End of clip.
+
+=== HARD RULES ===
+Total duration exactly 15.0 seconds. Six shots, plain hard cuts at 1.8s, 4.4s, 5.8s, 9.4s and 10.6s. No transitions, no fades, no slow motion, no fast motion.
+Nobody speaks. The only mouth sound is her single soft &quot;uff&quot; in SHOT 4.
+Ambient sound is only crickets and a soft breeze. No water, no waves, no bubbling, no radio, no television, no hum, no strange background noises.
+SHOT 1: three crisp knocks at normal speed with the knuckles touching the wood. The hand never hovers.
+SHOT 2: the door starts closed and we see it open. She looks straight ahead first, then up at him. Her eyes always look at him, never above his hood.
+SHOT 4: they face each other in profile, she in the doorway, his torn arm between them. She looks at the sleeve, never at the finger, then puts BOTH hands on her head.
+SHOT 6: she pulls him in at normal human speed, he walks and stumbles in, he never flies. Both are inside. The scythe lies flat on the cobbles. A black rag of his robe stays caught in the closed door until the last frame.
+The Grim Reaper is exactly @Image 1 in every shot, robe ruined, never clean. The grandmother is exactly @Image 3, hands empty. The place is exactly @Image 2.
+Eye sockets always dark and empty. Only the jaw moves, once, in SHOT 5. No skin, no flesh, no feet visible.
+Exactly one scythe. One push in (SHOT 3), one zoom (SHOT 5), one flinch (SHOT 6).
+No light ever changes. No black frames. No pillars or dark edges at the sides of the frame.
+Photoreal. NON-IP. 15s. NO CGI. Cinematic.</pre></details></div>
+  </section>
+  <section class="scene" id="s9" data-i="8">
+    <div class="giant" aria-hidden="true">SEW</div>
+    <header class="slate"><span class="chip glass"><b>09</b><em>Seedance 2.5 · Reference · 9:16 · 15 s</em></span><h2>The <i>fitting.</i></h2><p>Washer, tape measure, the heart.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_sew.mp4" poster="assets/s_sew.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the underwear sheet</li><li><span>2</span>Image 2: the skull sheet</li><li><span>3</span>Image 3: the sewing room</li><li><span>4</span>Image 4: the grandma sheet</li><li><span>5</span>Image 5: the new robe</li><li><span>6</span>Video 1: the knock clip</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p9').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p9">=== SETTINGS ===
+Model: Seedance 2.5. Never Seedance 2.0, never another model.
+Mode: Reference (omni reference, multiple images and one video).
+Duration: 15 seconds.
+Aspect ratio: 9:16 vertical.
+Resolution: 720p.
+Takes: 1. Generate only ONE video.
+Attached references, in this exact order:
+@Image 1 = the Grim Reaper character sheet in his underwear (tank top with a hole, red suspenders, light blue boxers with rubber ducks, black socks with garters, brown slippers).
+@Image 2 = the face sheet of the Grim Reaper&#x27;s skull (eight panels, with and without hood, close up of the teeth).
+@Image 3 = the location plate: the grandmother&#x27;s sewing room at night.
+@Image 4 = the grandmother character sheet.
+@Image 5 = the Grim Reaper wearing the finished repaired robe (only the robe is used, see below).
+@Video 1 = the previous approved clip of this story, for continuity of the characters, the look and the grade.
+Use this whole prompt as written. Do not rewrite, shorten, summarise or translate it.
+Do exactly ONE video generation call. Do NOT generate voiceover, TTS, audio files, images or storyboards. All sound is generated inside the video.
+NO MUSIC. Music is added later in the edit.
+
+=== DIALOGUE (MANDATORY) ===
+Nobody speaks. No words at all, in any language, from anyone. No humming, no mumbling, no laughs.
+The Grim Reaper makes no vocal sound at any moment.
+
+=== REFERENCE MAP ===
+@Image 1 → BODY AND CLOTHES of the Grim Reaper in this clip: a tall bare ivory skeleton, about 1.90 m, wearing an old white ribbed tank top with a hole in it, red suspenders, light blue boxer shorts printed with small yellow rubber ducks, black socks held up with sock garters, brown slippers. No robe, no hood in SHOTS 1 to 4.
+@Image 2 → THE FACE. This is the ONLY source for the skull. Copy it exactly: aged ivory bone, fine cracks, brown staining in the sutures and beside the nose hole, the two upper central front teeth MISSING leaving a wide dark gap, the long canines either side of the gap, the worn yellowed lower teeth, deep dark empty eye sockets. Use the bare skull panels (without hood), because in this clip he has no hood. Never add the missing teeth, never make the teeth even.
+@Image 3 → ENVIRONMENT: the grandmother&#x27;s sewing room exactly as in the plate: the green velvet armchair with the crocheted doily, the old black Singer sewing machine on its table with the warm lamp, the wardrobe with the mirror, the washing machine visible in the kitchen doorway, the walls, the floor, the warm lamp light, the dark blue night in the window.
+@Image 4 → IDENTITY of the grandmother: her face, thick black rectangular glasses, short white permed curls, small gold earrings, light grey knitted cardigan, lilac blouse, dark brown pleated skirt, beige stockings, black velvet slippers, thin small wiry build. In this clip she also has a yellow measuring tape around her neck and a pencil behind her ear.
+@Image 5 → ONLY THE FINISHED ROBE, which appears in SHOT 4 (the heart patch being sewn) and in SHOT 5 (held up by her): the black robe repaired with stitched patches in different fabrics, the big red heart patch on the chest with &quot;I LOVE GRANDMA&quot; embroidered in white, embroidered daisies on the sleeve, a red strawberry patch on the back, a cream lace hem, a red pompom on the tip of the hood. Do NOT take the skeleton pose, the scythe or the studio backdrop from it. He does not wear this robe in this clip.
+@Video 1 → CONTINUITY ONLY: the same grandmother, the same skull, the same 35mm film look, grain and warm grade. Do NOT copy its shots, its street, its door or its actions.
+
+=== CHARACTER LOCK ===
+THE GRIM REAPER: a bare skeleton of real aged ivory bone, a practical film prop, never CGI, never a cartoon, in the underwear of @Image 1, with the skull of @Image 2. No skin, no flesh anywhere. The eye sockets are always dark and empty: no eyes, no glow. The skull has no expression and the jaw does not move in this clip. He is shy and lost in this house: he holds his elbows in, knees together, like someone who was undressed against his will. He never speaks.
+THE GRANDMOTHER: about 1.55 m, thin, wiry, quick and practical, a seamstress at work: busy, focused, completely in charge, never afraid of him. She never speaks.
+Nobody else is in the clip. No animals.
+
+=== LOOK LOCK ===
+A feature film interior at night on 35mm film, the same look and grade as @Video 1: warm tungsten light from the lamp over the sewing machine and the ceiling lamp, deep blue night in the window. Fine film grain, soft halation around the lamps, rich blacks. All lights stay on and never change, never flicker. No teal and orange, no HDR look, no glow on the skull, no fantasy effects.
+No foreground objects at the sides of any frame: no dark pillars, no door frames or wall edges framing the shots.
+
+=== SOUND LOCK ===
+Only the real sounds of the room and the actions, close and clean: the teacup on the saucer, the blanket, the washing machine drum turning and sloshing (only in SHOT 2), the measuring tape, the sewing machine needle clattering fast (only in SHOT 4), her slippers on the floor. Under everything, only a quiet room tone and very faint crickets from outside the window.
+No radio, no television, no hum, no buzz, no bubbling outside SHOT 2, no strange background noises. No voices.
+
+=== SHOT SETUP ===
+Five shots joined by plain hard cuts, 15.0 seconds in total.
+Everything plays at real, everyday speed. No slow motion, no speed ramps, no fast motion.
+Rig: a cinema camera on the shoulder of an operator standing in the room. The frame is never locked: continuous gentle drift of 0.5 to 1.5 degrees, reframes that arrive a beat late with a small overshoot. No tripod, no gimbal float.
+Lenses: 35mm for the wide shots, 50mm for the medium shots, 65mm for the close ups.
+
+PART 1: SHOT BREAKDOWN (15.0s, five shots, hard cuts)
+
+SHOT 1 (0.0 to 3.6s): Lost in the armchair
+Wide shot of the sewing room framed like @Image 3, 35mm, eye level 1.3 m. The Grim Reaper sits in the green velvet armchair in his underwear (@Image 1). He is far too tall for it: his bony knees stick up high, his slippers flat on the floor, his elbows tucked in.
+0.0 to 1.6s: he is already moving at frame 0. He does not understand where he is: his skull turns slowly to frame left toward the sewing machine, holds a moment, then turns to frame right toward the wardrobe mirror, then back to the front.
+1.6 to 3.6s: the grandmother walks in from frame left at a normal pace, drops a crocheted blanket of coloured squares over his knees with one shake, and puts a cup of tea on a saucer into his two bone hands. He holds it stiffly in front of his chest. She is already walking out of frame right.
+Camera: one late reframe following her, small overshoot. Continuous drift.
+Sound: her slippers, the blanket, the cup landing on the saucer with a small clink, quiet room tone.
+Hard cut to SHOT 2.
+
+SHOT 2 (3.6 to 5.4s): The washing machine
+Close shot, 65mm, straight on the round glass door of the old washing machine in the kitchen doorway. Behind the glass his ruined black robe tumbles slowly round and round in water that is completely BLACK and grey with dirt, with dirty grey foam against the glass. Nothing else happens. Real speed of a washing machine drum.
+Camera: continuous gentle drift, no zoom.
+Sound: the drum turning, the water sloshing against the glass.
+Hard cut to SHOT 3.
+
+SHOT 3 (5.4 to 8.8s): She takes his measurements
+Medium wide shot, 35mm, eye level 1.4 m. The Grim Reaper stands in the middle of the room in his underwear, arms stretched out straight to the sides in a T, stiff and obedient, the blanket left on the armchair behind him. The grandmother stands on a small wooden footstool in front of him so she can reach his shoulders, the pencil behind her ear.
+She pulls the yellow measuring tape from her neck and measures across his shoulders from one shoulder bone to the other, pinching the tape with her fingers, then runs it down along his left arm bone to the wrist. His skull tilts down to watch her. She takes the pencil from behind her ear and marks a little note on the tape, then puts the pencil back behind her ear.
+Camera: continuous drift, one small late reframe down along his arm.
+Sound: the tape sliding, the footstool creaking once, her slippers.
+Hard cut to SHOT 4.
+
+SHOT 4 (8.8 to 11.8s): The Singer
+Close shot, 65mm, at the sewing machine under the warm lamp. The black robe (clean now) lies under the presser foot. Her wrinkled hands guide a big red heart patch with &quot;I LOVE GRANDMA&quot; embroidered in white letters, in English, clearly readable, while the needle runs fast along its edge, stitch after stitch, and the fabric moves forward under her fingers at real speed. Other colourful patches are already sewn on the black wool around it.
+Camera: continuous drift, one small focus settle on the letters.
+Sound: the sewing machine clattering fast and steady, the treadle.
+Hard cut to SHOT 5.
+
+SHOT 5 (11.8 to 15.0s): The robe is ready
+Medium shot, 50mm, eye level 1.2 m. The Grim Reaper is back in the armchair under the blanket, holding the teacup in both hands. The grandmother steps into frame left and holds the finished robe up in front of him with both arms, proudly, letting it unfold to its full length: the patches, the red heart &quot;I LOVE GRANDMA&quot;, the daisies on the sleeve, the lace hem, the red pompom on the hood, exactly the robe of @Image 5. She gives it one small shake to show it off.
+He freezes: the teacup stops halfway to his skull and stays there. His skull tilts very slightly to one side, looking at the robe. Nothing else moves. Hold this image to the end of the clip, she still holding up the robe, him still frozen with the cup. Hard out, no fade, never a black frame.
+Camera: continuous gentle drift, a small push in of about 4 percent.
+Sound: the fabric unfolding, quiet room tone, faint crickets outside.
+End of clip.
+
+=== HARD RULES ===
+Total duration exactly 15.0 seconds. Five shots, plain hard cuts at 3.6s, 5.4s, 8.8s and 11.8s. No transitions, no fades, no slow motion, no fast motion.
+Nobody speaks. No voices, no humming. No music.
+The skull is EXACTLY @Image 2 in every shot: the two upper central front teeth missing with the wide gap, the long canines, the cracks and the stains. Never a full set of teeth.
+In SHOTS 1 to 4 he wears ONLY the underwear of @Image 1: tank top with a hole, red suspenders, duck boxers, black socks with garters, brown slippers. No robe, no hood on him.
+The robe in SHOT 5 is exactly the repaired robe of @Image 5, held by her, not worn.
+&quot;I LOVE GRANDMA&quot; is always in English, spelled exactly like that.
+The grandmother is exactly @Image 4, with the measuring tape around her neck and the pencil behind her ear.
+The room is exactly @Image 3.
+Eye sockets always dark and empty. No skin, no flesh. The jaw does not move.
+No light ever changes. No black frames. No pillars or dark edges at the sides of the frame.
+Photoreal. NON-IP. 15s. NO CGI. Cinematic.</pre></details></div>
+  </section>
+  <section class="scene" id="s10" data-i="9">
+    <div class="giant" aria-hidden="true">FIX</div>
+    <header class="slate"><span class="chip glass"><b>010</b><em>Seedance 2.5 · Reference · 9:16 · 15 s</em></span><h2>The <i>reveal.</i></h2><p>Needle, Singer, the robe on a hanger.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_fix.mp4" poster="assets/s_fix.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the underwear sheet</li><li><span>2</span>Image 2: the skull sheet</li><li><span>3</span>Image 3: the sewing room</li><li><span>4</span>Image 4: the grandma sheet</li><li><span>5</span>Image 5: the new robe</li><li><span>6</span>Video 1: the fitting clip</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p10').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p10">=== SETTINGS ===
+Model: Seedance 2.5. Never Seedance 2.0, never another model.
+Mode: Reference (omni reference, multiple images and one video).
+Duration: 15 seconds.
+Aspect ratio: 9:16 vertical.
+Resolution: 720p.
+Takes: 1. Generate only ONE video.
+Attached references, in this exact order:
+@Image 1 = the Grim Reaper character sheet in his underwear (tank top with a hole, red suspenders, light blue boxers with rubber ducks, black socks with garters, brown slippers).
+@Image 2 = the face sheet of the Grim Reaper&#x27;s skull (eight panels, with and without hood, close up of the teeth).
+@Image 3 = the location plate: the grandmother&#x27;s sewing room at night.
+@Image 4 = the grandmother character sheet.
+@Image 5 = the Grim Reaper wearing the finished repaired robe (only the robe is used).
+@Video 1 = the previous clip in this same room, for continuity of the characters, the room, the blanket, the look and the grade.
+Use this whole prompt as written. Do not rewrite, shorten, summarise or translate it.
+Do exactly ONE video generation call. Do NOT generate voiceover, TTS, audio files, images or storyboards. All sound is generated inside the video.
+NO MUSIC. Music is added later in the edit.
+
+=== DIALOGUE (MANDATORY) ===
+Nobody speaks. No words at all, in any language, from anyone. No humming, no mumbling, no laughs.
+The Grim Reaper makes no vocal sound at any moment.
+
+=== REFERENCE MAP ===
+@Image 1 → BODY AND CLOTHES of the Grim Reaper: a tall bare ivory skeleton, about 1.90 m, in an old white ribbed tank top with a hole, red suspenders, light blue boxer shorts printed with small yellow rubber ducks, black socks with sock garters, brown slippers. He never wears a robe or a hood in this clip.
+@Image 2 → THE FACE. The ONLY source for the skull. Copy it exactly: aged ivory bone, fine cracks, brown staining in the sutures and beside the nose hole, the two upper central front teeth MISSING leaving a wide dark gap, the long canines either side of the gap, the worn yellowed lower teeth, deep dark empty eye sockets. Use the bare skull panels. Never add the missing teeth.
+@Image 3 → ENVIRONMENT: the sewing room exactly as in the plate and as in @Video 1: the green velvet armchair with the crocheted doily, the old black Singer sewing machine on its table with the warm lamp and the spools of thread, the dark wooden wardrobe, the washing machine in the kitchen doorway, the light blue walls, the ceiling lamp, the dark blue night in the windows.
+@Image 4 → IDENTITY of the grandmother: her face, thick black rectangular glasses, short white permed curls, small gold earrings, light grey knitted cardigan, lilac blouse, dark brown pleated skirt, beige stockings, black velvet slippers. A yellow measuring tape hangs around her neck.
+@Image 5 → ONLY THE FINISHED ROBE: the black robe repaired with stitched patches of different fabrics (blue gingham, pink, beige), the big red heart patch on the chest with &quot;I LOVE GRANDMA&quot; embroidered in white, yellow embroidered daisies on the sleeve, a cream lace hem, a red pompom on the tip of the hood. Do NOT take the skeleton, the pose, the scythe or the backdrop from it.
+@Video 1 → CONTINUITY ONLY: the same room, the same crocheted blanket of coloured squares, the same grandmother, the same skeleton, the same 35mm film look and warm grade. Do NOT copy its shots or its actions.
+
+=== CHARACTER LOCK ===
+THE GRIM REAPER: a bare skeleton of real aged ivory bone, a practical film prop, never CGI, never a cartoon, in the underwear of @Image 1, with the skull of @Image 2. No skin, no flesh. Eye sockets always dark and empty. The skull has no expression and the jaw does not move in this clip. He is shy and lost: elbows in, knees together. He never speaks.
+THE GRANDMOTHER: about 1.55 m, an old woman of about 85: she moves like one, with small slow steps, unhurried and careful, never quick, never rushing. At the sewing she is focused and precise. She never speaks.
+Nobody else is in the clip. No animals.
+
+=== LOOK LOCK ===
+A feature film interior at night on 35mm film, exactly the look and grade of @Video 1: warm tungsten light from the lamp over the sewing machine and the ceiling lamp, deep blue night in the windows. Fine film grain, soft halation around the lamps, rich blacks. All lights stay on and never change. No teal and orange, no HDR look, no glow on the skull, no fantasy effects.
+No foreground objects at the sides of any frame: no dark pillars, no door frames or wall edges framing the shots.
+
+=== SOUND LOCK ===
+Only the real sounds of the room and the actions, close and clean: her slippers, the blanket, the cup on the saucer, two soft pats, the thread snapping between her teeth, the Singer needle clattering (only in SHOT 3), the needle pulling thread through wool, the wooden hanger. Under everything, a quiet room tone and very faint crickets outside the window.
+No radio, no television, no hum, no buzz, no bubbling, no strange background noises. No voices.
+
+=== SHOT SETUP ===
+Five shots joined by plain hard cuts, 15.0 seconds in total.
+Everything plays at real, everyday speed. No slow motion, no speed ramps, NO FAST MOTION.
+Rig: a cinema camera on the shoulder of an operator standing in the room. Continuous gentle drift of 0.5 to 1.5 degrees, reframes that arrive a beat late with a small overshoot. No tripod, no gimbal float.
+Lenses: 35mm for the wide shots, 50mm for the medium shots, 65mm and 85mm for the close ups.
+
+PART 1: SHOT BREAKDOWN (15.0s, five shots, hard cuts)
+
+SHOT 1 (0.0 to 4.4s): Lost in the armchair, she tucks him in
+Medium wide shot, 35mm, eye level 1.3 m, the armchair at frame left and the sewing table behind. The Grim Reaper sits in the green velvet armchair in his underwear, far too tall for it, bony knees up high, elbows tucked in.
+0.0 to 1.4s: he is already moving at frame 0: his skull turns slowly to frame right toward the sewing machine, holds, then turns slowly back to the front. He does not understand where he is.
+1.4 to 4.4s: the grandmother is already in frame at the right edge at 1.4s, walking toward him with small slow steps, the folded crocheted blanket over one arm and a cup of tea on a saucer in the other hand. She stops next to him. She puts the cup and saucer into his two bone hands, carefully. Then she opens the blanket and lays it over his knees, smoothing it once with her palm. Then she pats his knee twice, gently. Each action takes its time, about one second each. She stays next to him at the end of the shot, looking at him.
+Camera: one small late reframe as she arrives. Continuous drift.
+Sound: her slippers, the cup on the saucer, the blanket, two soft pats.
+Hard cut to SHOT 2.
+
+SHOT 2 (4.4 to 6.8s): Threading the needle
+Close up of the grandmother, 85mm, at the sewing table under the warm lamp, the light falling on her face and hands, the room soft and dark behind her. Her glasses have slid down to the tip of her nose. She holds a needle up to the lamp in one hand and a thread in the other, squinting hard, the tip of her tongue out at the corner of her mouth in concentration. On the first try the thread misses the eye of the needle. On the second try it goes through. She pulls it through, brings the end of the thread to her mouth and bites it off with her teeth.
+Camera: continuous gentle drift, focus on her eyes and the needle.
+Sound: the tiny snap of the thread between her teeth, quiet room tone.
+Hard cut to SHOT 3.
+
+SHOT 3 (6.8 to 9.2s): The Singer sews a patch
+Close shot, 65mm, from the side of the Singer under the warm lamp. The black robe lies under the presser foot. A square blue gingham patch covers a big hole in the black wool. Her wrinkled hands push the fabric forward slowly and steadily while the needle runs fast along the edge of the patch, stitch after stitch, the fabric moving forward at real speed. Other colourful patches are already sewn on around it.
+Camera: continuous drift, one slow small slide along with the fabric.
+Sound: the sewing machine clattering steadily, the treadle.
+Hard cut to SHOT 4.
+
+SHOT 4 (9.2 to 11.6s): The pompom, and he watches
+Medium shot, 50mm. In the foreground at frame right, sharp, the grandmother sits on a wooden chair under the lamp with the hood of the black robe on her lap, sewing a red wool pompom onto the tip of the hood by hand: the needle goes in, she pulls the long thread up with her arm high, the needle goes in again. In the background at frame left, out of focus but readable, the Grim Reaper in the armchair under the blanket holds the teacup and his skull follows her hand going up and down with the thread, slowly, like a cat following a string.
+Camera: continuous drift.
+Sound: the thread pulled through the wool, quiet room tone, faint crickets.
+Hard cut to SHOT 5.
+
+SHOT 5 (11.6 to 15.0s): She shows him the robe
+Medium shot, 50mm, eye level 1.2 m. The Grim Reaper sits in the armchair under the blanket at frame left, holding the teacup in both hands at chest height.
+11.6 to 12.8s: the grandmother walks in from frame right with small slow steps, holding up a wooden coat hanger by its hook, high, with her arm stretched up. The finished robe of @Image 5 is already hanging on the hanger, still and calm, at full length: the red heart &quot;I LOVE GRANDMA&quot; on the chest, the colourful patches, the yellow daisies on the sleeve, the cream lace hem near the floor. The hood hangs down flat at the back of the hanger, empty, with the red pompom visible. The robe is empty and hangs flat: nobody is inside it, it never stands up by itself, it never flies.
+12.8 to 15.0s: she stops in front of him, a little to the side so the robe is fully visible to him and to the camera, and holds the hanger up proudly with one hand, smoothing the heart on the chest once with her other hand. He freezes: the teacup stops halfway to his skull and stays there. His skull tilts very slightly to one side, looking at the robe. Nothing else moves. Hold this image to the end of the clip. Hard out, no fade, never a black frame.
+Camera: continuous gentle drift, a small push in of about 4 percent.
+Sound: her slippers, the hanger, the fabric, quiet room tone.
+End of clip.
+
+=== HARD RULES ===
+Total duration exactly 15.0 seconds. Five shots, plain hard cuts at 4.4s, 6.8s, 9.2s and 11.6s. No transitions, no fades, no slow motion, NO FAST MOTION. The grandmother always moves slowly, like an 85 year old woman.
+Nobody speaks. No voices, no humming. No music.
+The skull is EXACTLY @Image 2 in every shot: the two upper central front teeth missing with the wide gap, the long canines, the cracks and the stains.
+He wears ONLY the underwear of @Image 1 in every shot. Never a robe, never a hood on him.
+In SHOT 5 the robe hangs still and empty on a wooden hanger. Nobody is inside it, it never stands up by itself, it never flies through the air, it is never pulled out from behind anything.
+&quot;I LOVE GRANDMA&quot; is always in English, spelled exactly like that.
+The grandmother is exactly @Image 4, with the yellow measuring tape around her neck.
+The room is exactly @Image 3 and @Video 1.
+Eye sockets always dark and empty. No skin, no flesh. The jaw does not move.
+No light ever changes. No black frames. No pillars or dark edges at the sides of the frame.
+Photoreal. NON-IP. 15s. NO CGI. Cinematic.</pre></details></div>
+  </section>
+  <section class="scene" id="s11" data-i="10">
+    <div class="giant" aria-hidden="true">BYE</div>
+    <header class="slate"><span class="chip glass"><b>011</b><em>Seedance 2.5 · Reference · 9:16 · 15 s</em></span><h2>The <i>goodbye.</i></h2><p>Mirror, a kiss, back to work.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_bye.mp4" poster="assets/s_bye.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Image 1: the new robe sheet</li><li><span>2</span>Image 2: the skull sheet</li><li><span>3</span>Image 3: the sewing room</li><li><span>4</span>Image 4: the grandma sheet</li><li><span>5</span>Image 5: the door</li><li><span>6</span>Video 1: the knock clip</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p11').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p11">=== SETTINGS ===
+Model: Seedance 2.5. Never Seedance 2.0, never another model.
+Mode: Reference (omni reference, multiple images and one video).
+Duration: 15 seconds.
+Aspect ratio: 9:16 vertical.
+Resolution: 720p.
+Takes: 1. Generate only ONE video.
+Attached references, in this exact order:
+@Image 1 = the Grim Reaper character sheet wearing the finished repaired robe.
+@Image 2 = the face sheet of the Grim Reaper&#x27;s skull (eight panels, with and without hood, close up of the teeth).
+@Image 3 = the location plate: the grandmother&#x27;s sewing room with the wardrobe mirror.
+@Image 4 = the grandmother character sheet.
+@Image 5 = the location plate: the sea blue door of her whitewashed house, bead curtains, wicker chairs, bulb above the door.
+@Video 1 = the first approved clip of this story at the same door, for continuity of the characters, the street, the look and the grade.
+Use this whole prompt as written. Do not rewrite, shorten, summarise or translate it.
+Do exactly ONE video generation call. Do NOT generate voiceover, TTS, audio files, images or storyboards. All sound is generated inside the video.
+NO MUSIC. Music is added later in the edit.
+
+=== DIALOGUE (MANDATORY) ===
+Nobody speaks. No words at all, in any language, from anyone. No humming, no mumbling, no laughs.
+The Grim Reaper makes no vocal sound at any moment.
+
+=== REFERENCE MAP ===
+@Image 1 → BODY AND CLOTHES of the Grim Reaper in the whole clip: the tall skeleton in the repaired black robe: stitched patches of different fabrics (blue gingham, pink, beige), the big red heart patch on the chest with &quot;I LOVE GRANDMA&quot; embroidered in white, yellow embroidered daisies on the sleeve, a red strawberry patch on the back, a cream lace hem, the deep hood with a red wool pompom on its tip, and the scythe with a pink crochet cover on the blade. The robe is clean and whole. Do NOT take the grey studio backdrop or the studio light.
+@Image 2 → THE FACE. The ONLY source for the skull. Copy it exactly: aged ivory bone, fine cracks, brown staining in the sutures and beside the nose hole, the two upper central front teeth MISSING leaving a wide dark gap, the long canines either side of the gap, the worn yellowed lower teeth, deep dark empty eye sockets. Use the panels with the hood. Never add the missing teeth.
+@Image 3 → ENVIRONMENT of SHOTS 1 to 3: the sewing room: the dark wooden wardrobe with the tall mirror on its door, the green velvet armchair, the Singer sewing machine, the light blue walls, the warm lamp light.
+@Image 4 → IDENTITY of the grandmother: her face, thick black rectangular glasses, short white permed curls, small gold earrings, light grey knitted cardigan, lilac blouse, dark brown pleated skirt, beige stockings, black velvet slippers. A yellow measuring tape around her neck.
+@Image 5 → ENVIRONMENT of SHOTS 4 and 5: the sea blue door, the whitewashed wall with the blue band, the bead curtains tied at both sides, the wicker chairs, the pots of basil and aloe, the cobbled street, the bulb above the door. In this clip it is DAWN, not night.
+@Video 1 → CONTINUITY ONLY: the same grandmother, the same skull, the same door and street, the same 35mm film look and grade. Do NOT copy its shots or its actions.
+
+=== CHARACTER LOCK ===
+THE GRIM REAPER: about 1.90 m, a real practical film costume, never CGI, never a cartoon. Inside the hood, the skull of @Image 2. No skin, no flesh. Eye sockets always dark and empty, no glow. The skull has no expression and the jaw does not move in this clip. The robe always reaches the ground: no feet visible. He is shy, a little proud, a little embarrassed. He never speaks.
+THE GRANDMOTHER: about 1.55 m, about 85 years old: small slow steps, unhurried and careful, never quick. Fussy and loving, completely in charge. She has to tip her head back to look at his skull. She never speaks.
+Nobody else is in the clip. No animals.
+
+=== LOOK LOCK ===
+A feature film on 35mm film, the same look and grade as @Video 1. SHOTS 1 to 3: interior, warm tungsten light from the lamps, the window dark blue turning pale. SHOTS 4 and 5: exterior at early dawn: soft pale blue light over the street, a faint pink line in the sky over the end of the street, the bulb above the door still on and warm. Fine film grain, soft halation, rich blacks. No light ever changes within a shot. No teal and orange, no HDR look, no glow on the skull, no fantasy effects.
+No foreground objects at the sides of any frame: no dark pillars, no door frames or wall edges framing the shots.
+
+=== SOUND LOCK ===
+Only the real sounds of the place and the actions, close and clean. Interior: quiet room tone, the fabric of the robe, her slippers, the footstool creaking, the handkerchief rubbing on bone. Exterior: a few early morning birds, a soft breeze, his soft steps on the cobbles, a small kiss sound.
+No water sounds, no waves, no bubbling, no radio, no television, no hum, no strange background noises. No voices.
+
+=== SHOT SETUP ===
+Five shots joined by plain hard cuts, 15.0 seconds in total.
+Everything plays at real, everyday speed. No slow motion, no speed ramps, NO FAST MOTION.
+Rig: a cinema camera on the shoulder of an operator. Continuous gentle drift of 0.5 to 1.5 degrees, reframes that arrive a beat late with a small overshoot. No tripod, no gimbal float.
+Lenses: 35mm for the wide shots, 50mm for the medium shots, 65mm for the close ups.
+
+PART 1: SHOT BREAKDOWN (15.0s, five shots, hard cuts)
+
+SHOT 1 (0.0 to 3.4s): The mirror
+Medium shot, 50mm, eye level 1.5 m, from behind and slightly to the side of them, so we see both of them from behind AND their reflection in the tall mirror on the wardrobe door. The Grim Reaper stands in front of the mirror in the repaired robe, hood up, the red pompom on the tip. The grandmother stands next to him on the small wooden footstool so she can reach his head.
+At frame 0 he is already looking at himself in the mirror: his skull turns slowly a little to the left, then a little to the right, looking at the robe. Meanwhile she straightens his hood with both hands, centres the red pompom on top with a little tug, then smooths both his shoulders down with her palms, slowly. In the mirror we see the red heart &quot;I LOVE GRANDMA&quot; on his chest.
+Camera: continuous drift.
+Sound: the fabric of the hood, the footstool creaking once, quiet room tone.
+Hard cut to SHOT 2.
+
+SHOT 2 (3.4 to 5.6s): The lint
+Close shot, 65mm, on his chest: the red heart patch &quot;I LOVE GRANDMA&quot; in English, clearly readable, in the centre of the frame, the patches around it. A small white piece of lint is stuck on the black wool next to the heart. Her wrinkled fingers come into frame, pinch the lint off slowly, flick it away, and then brush his chest twice with the back of her fingers.
+Camera: continuous drift, focus on the heart.
+Sound: the soft brush on the wool.
+Hard cut to SHOT 3.
+
+SHOT 3 (5.6 to 8.6s): The handkerchief
+Close up of his skull inside the hood, 65mm, from her eye height, looking up a little. At the start of the shot there is a small dark smudge of soot on the right cheekbone of the skull. Her hand comes in from frame right holding a white cotton handkerchief. She brings a corner of the handkerchief to her lips to wet it, then rubs the smudge on his cheekbone firmly, three times, the way a grandmother cleans a child&#x27;s face. With each rub his whole skull and hood are pushed a little to the side and come back. He lets her do it, stiff, enduring. After the third rub the smudge is gone and the bone is clean. Her hand leaves frame.
+Camera: continuous drift, a small reactive wobble with the rubs.
+Sound: the handkerchief rubbing on the bone, quiet room tone.
+Hard cut to SHOT 4.
+
+SHOT 4 (8.6 to 11.4s): The kiss at the door
+Medium two shot from the side, 35mm, camera in the street perpendicular to the door, eye level 1.5 m, at early dawn. The blue door is open. The grandmother stands on the threshold at frame right, in profile facing frame left. The Grim Reaper stands on the cobbles at frame left, in profile facing her, in the repaired robe, the scythe with the pink crochet cover in his right hand on the far side of his body. They face each other, about 50 cm apart.
+She reaches up with both hands, takes the two sides of his hood and pulls his head gently down toward her. He bends down. She gives him one kiss on the forehead of the skull, then lets go and pats his cheekbone twice. He straightens up slowly.
+Camera: continuous drift.
+Sound: a few early birds, a small kiss sound, two soft pats, the breeze.
+Hard cut to SHOT 5.
+
+SHOT 5 (11.4 to 15.0s): He walks away looking at his clothes
+Wide shot down the cobbled street at early dawn, 35mm, camera at 1.6 m standing at the side of the street a few metres from the door, looking along the street. At frame right, the blue door with the grandmother standing in it, arms crossed, watching him go, satisfied.
+The Grim Reaper is already a few steps from the door at frame 0 and walks away down the middle of the street, away from the camera, at a slow calm pace, the scythe with the pink crochet cover in his right hand, the lace hem swinging, the red pompom bobbing on his hood with each step. While walking he lifts his left arm and turns it to look at the yellow daisies on his sleeve, then lowers it, and his skull tilts down to look at the heart on his chest. He keeps walking the whole shot and is still walking when the clip ends, about 5 steps in total.
+The clip ends at exactly 15.0s with him walking away and the grandmother in the doorway. Hard out. No fade, no black frame.
+Camera: continuous gentle drift, no zoom.
+Sound: his soft steps on the cobbles, early birds, a soft breeze.
+End of clip.
+
+=== HARD RULES ===
+Total duration exactly 15.0 seconds. Five shots, plain hard cuts at 3.4s, 5.6s, 8.6s and 11.4s. No transitions, no fades, no slow motion, NO FAST MOTION. The grandmother always moves slowly, like an 85 year old woman.
+Nobody speaks. No voices, no humming. No music.
+The skull is EXACTLY @Image 2 in every shot: the two upper central front teeth missing with the wide gap, the long canines, the cracks and the stains.
+He wears the repaired robe of @Image 1 in every shot, hood up, with the red pompom, the heart, the patches, the daisies and the lace hem. The robe is never torn and never black and plain.
+&quot;I LOVE GRANDMA&quot; is always in English, spelled exactly like that.
+The scythe always has the pink crochet cover on its blade. Exactly one scythe.
+In SHOT 5 he walks away from the camera and never turns back toward it.
+The grandmother is exactly @Image 4. The sewing room is exactly @Image 3. The door and street are exactly @Image 5 and @Video 1, at dawn.
+Eye sockets always dark and empty. No skin, no flesh. The jaw does not move. No feet visible.
+No black frames. No pillars or dark edges at the sides of the frame.
+Photoreal. NON-IP. 15s. NO CGI. Cinematic.</pre></details></div>
+  </section>
+
+<section class="tips">
+  <div class="giant" data-par="-0.2" aria-hidden="true">NOTES</div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="chip glass rv"><b>NOTES</b><em>what made it look real</em></span>
+    <ol><li><span class="tn">01</span><p>Make the sheets first. The skull sheet goes in every clip, so the face never changes.</p></li><li><span class="tn">02</span><p>Attach the images in the order the prompt says.</p></li><li><span class="tn">03</span><p>If one shot fails, redo only that shot.</p></li><li><span class="tn">04</span><p>Give each action about a second. Rushed shots make her move in fast motion.</p></li><li><span class="tn">05</span><p>Mute the clips and put your own song on top.</p></li></ol>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="giant" aria-hidden="true">NONNA</div>
+  <div class="wrap">
+    <div class="big rv">Follow for <i>more prompts.</i></div>
+    <div class="row" style="justify-content:center;margin-top:28px"><a class="btn b-yel" href="https://www.instagram.com/marcelgrauu/">Follow @marcelgrauu</a></div>
+  </div>
+</section>
+<footer>Made with Nano Banana Pro and Seedance 2.5.</footer>
+
+<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>TORN</span></a><a class="key" href="#s2" data-k="1"><i></i><span>SKULL</span></a><a class="key" href="#s3" data-k="2"><i></i><span>BOXERS</span></a><a class="key" href="#s4" data-k="3"><i></i><span>NONNA</span></a><a class="key" href="#s5" data-k="4"><i></i><span>FIXED</span></a><a class="key" href="#s6" data-k="5"><i></i><span>DOOR</span></a><a class="key" href="#s7" data-k="6"><i></i><span>ROOM</span></a><a class="key" href="#s8" data-k="7"><i></i><span>KNOCK</span></a><a class="key" href="#s9" data-k="8"><i></i><span>SEW</span></a><a class="key" href="#s10" data-k="9"><i></i><span>FIX</span></a><a class="key" href="#s11" data-k="10"><i></i><span>BYE</span></a></div></nav>
+<div class="toast" id="toast">Prompt copied</div>
+
+<script>
+function copyText(text) {
+  const done = () => { const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1700); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.rv,.slate,.smedia > *,.sprompts').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+// running timecode on every viewfinder (24 fps, like a camera)
+const t0 = performance.now();
+const tcs = [...document.querySelectorAll('.tc')];
+(function tick() {
+  const f = Math.floor((performance.now() - t0) / 1000 * 24), p = n => String(n).padStart(2, '0');
+  const s = p(Math.floor(f / 24) % 60), m = p(Math.floor(f / 1440) % 60), fr = p(f % 24);
+  tcs.forEach(t => t.textContent = '00:' + m + ':' + s + ':' + fr);
+  requestAnimationFrame(tick);
+})();
+
+// giant words drift sideways, the keyframe timeline fills with the scroll
+const giants = [...document.querySelectorAll('.giant')];
+const scenes = [...document.querySelectorAll('.scene')];
+const keys = [...document.querySelectorAll('.key')];
+const bar = document.querySelector('.tl-bar'), fill = document.querySelector('.track .fill');
+function onScroll() {
+  const vh = innerHeight;
+  giants.forEach(g => {
+    const r = g.parentElement.getBoundingClientRect();
+    const k = (r.top + r.height / 2 - vh / 2) / vh;
+    const base = g.closest('.outro') ? 'translateX(-50%) ' : '';
+    g.style.transform = base + 'translateX(' + (k * 18) + 'vw)';
+  });
+  let cur = -1, frac = 0;
+  scenes.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < vh * .55) { cur = i; frac = Math.min(1, Math.max(0, (vh * .55 - r.top) / r.height)); } });
+  bar.classList.toggle('on', cur >= 0 && scenes[scenes.length - 1].getBoundingClientRect().bottom > vh * .3);
+  keys.forEach((k, i) => { k.classList.toggle('done', i <= cur); k.classList.toggle('now', i === cur); });
+  if (keys.length > 1 && cur >= 0) {
+    const a = keys[0].offsetLeft + 7, b = keys[keys.length - 1].offsetLeft + 7;
+    const c0 = keys[cur].offsetLeft + 7, c1 = keys[Math.min(cur + 1, keys.length - 1)].offsetLeft + 7;
+    fill.style.width = (c0 + (c1 - c0) * frac - a) + 'px';
+  }
+}
+addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); onScroll();
+
+document.querySelectorAll('.compare').forEach(cmp => {
+  const setP = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--p', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
+  cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); setP(e.clientX); });
+  cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) setP(e.clientX); });
+});
+</script>
+</body>
+</html>
