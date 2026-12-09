@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PS2 Cutscene Prompts | marcelgrau</title>
+<meta name="description" content="The prompts to turn yourself into a PS2 cutscene with the CapCut plugin in ChatGPT.">
+<meta property="og:title" content="Make your own PS2 cutscene"><meta property="og:image" content="assets/hero.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;600&family=Saira+Condensed:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#EAF0FF;--dim:#8A93B8;--glow:#5E8BFF;--bar:rgba(255,255,255,.08)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:Saira,"Arial Narrow",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.glow{text-shadow:0 0 6px rgba(94,139,255,.9),0 0 18px rgba(94,139,255,.55)}
+
+/* ---------- the void: dark haze + rising towers (the boot world) ---------- */
+#world{position:fixed;inset:0;perspective:700px;perspective-origin:50% 35%;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,#0b1236 0%,#03040c 55%,#000 100%)}
+#floor{position:absolute;left:-50%;right:-50%;bottom:-10%;height:80%;transform:rotateX(72deg);transform-origin:50% 100%;
+ background:radial-gradient(60% 50% at 50% 40%,rgba(60,90,255,.16),transparent 70%)}
+.tw{position:absolute;bottom:18%;width:var(--w);height:0;left:var(--x);transform-origin:50% 100%;
+ background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(150,175,255,.35) 30%,rgba(60,90,255,.08));
+ box-shadow:0 0 30px rgba(110,150,255,.55);opacity:.0;transform:translateZ(var(--z));transition:height 2.6s cubic-bezier(.2,.7,.1,1),opacity 1.6s ease}
+.tw::after{content:"";position:absolute;left:0;right:0;top:100%;height:60%;background:linear-gradient(180deg,rgba(110,150,255,.25),transparent);filter:blur(2px)}
+.up .tw{height:var(--h);opacity:var(--o)}
+#haze{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 30%,rgba(80,110,255,.14),transparent 70%);animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.4}}
+.dust{position:absolute;width:2px;height:2px;border-radius:2px;background:#9fb6ff;box-shadow:0 0 6px #6f8fff;animation:drift linear infinite}
+@keyframes drift{from{transform:translateY(20vh);opacity:0}20%{opacity:.8}to{transform:translateY(-80vh);opacity:0}}
+#scan{position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#flash{position:fixed;inset:0;background:#fff;z-index:60;opacity:0;pointer-events:none;transition:opacity .5s ease}
+
+/* ---------- screens ---------- */
+.scr{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.scr.on{opacity:1;pointer-events:auto}
+/* boot */
+#boot{align-items:center;justify-content:center;text-align:center;padding:24px}
+#boot .t1{font:300 13px Saira;letter-spacing:.45em;color:var(--dim);opacity:0;transition:opacity 1.2s ease 2.2s}
+#boot h1{font:300 clamp(34px,9vw,64px)/1.05 Saira;letter-spacing:.02em;margin:18px 0 8px;opacity:0;transition:opacity 1.4s ease 2.6s}
+#boot h1 b{font-weight:600}
+#boot .t2{font:400 15px Saira;color:var(--dim);opacity:0;transition:opacity 1.2s ease 3s}
+#boot .start{margin-top:54px;font:600 15px Saira;letter-spacing:.5em;opacity:0;transition:opacity 1s ease 3.6s}
+#boot.ready .t1,#boot.ready h1,#boot.ready .t2,#boot.ready .start{opacity:1}
+#boot.ready .start span{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.1}}
+/* main menu */
+#menu{align-items:center;justify-content:center;gap:6px}
+.mi{font:300 clamp(30px,8vw,46px) Saira;letter-spacing:.01em;padding:10px 26px;color:#9AA3C7;transition:color .25s,text-shadow .25s,transform .35s cubic-bezier(.32,.72,0,1)}
+.mi.sel{color:#fff;text-shadow:0 0 6px rgba(94,139,255,.95),0 0 22px rgba(94,139,255,.6);transform:scale(1.06)}
+.mi small{display:block;font:400 12px Saira;letter-spacing:.3em;color:var(--dim);text-shadow:none;margin-top:-2px}
+/* header + hint bar shared */
+.hd{display:flex;align-items:flex-end;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 20px 10px}
+.hd .ttl{font:300 30px Saira}.hd .sub{font:400 12px Saira;letter-spacing:.25em;color:var(--dim);text-align:right}
+.hint{margin-top:auto;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;padding:12px 16px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--bar);background:linear-gradient(0deg,rgba(0,0,0,.6),transparent);font:400 15px Saira}
+.hint button,.hint a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+/* face button glyphs */
+.fb{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:radial-gradient(circle at 35% 30%,#4a4a52,#141418 70%);box-shadow:inset 0 1px 1px rgba(255,255,255,.25),0 2px 4px rgba(0,0,0,.6)}
+.fb svg{width:13px;height:13px;fill:none;stroke-width:2.6}
+.x svg{stroke:#7BA4FF}.o svg{stroke:#FF5A63}.tr svg{stroke:#3FD49A}.sq svg{stroke:#FF8BD8}
+/* browser: memory card */
+#browser .cards{display:flex;gap:14px;padding:6px 20px 0}
+.mc{width:52px;height:64px;border-radius:6px;background:linear-gradient(160deg,#3a3d48,#15161c);border:1px solid rgba(255,255,255,.12);position:relative;opacity:.45}
+.mc.on{opacity:1;box-shadow:0 0 16px rgba(94,139,255,.6)}
+.mc::before{content:"";position:absolute;left:10px;right:10px;top:9px;height:22px;border-radius:3px;background:rgba(255,255,255,.08)}
+.mc::after{content:"8MB";position:absolute;bottom:6px;left:0;right:0;text-align:center;font:600 9px Saira;color:#aab}
+.saves{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:26px 12px;padding:26px 16px 10px;overflow:auto;align-content:start;max-width:760px;margin:0 auto;width:100%}
+@media(min-width:700px){.saves{grid-template-columns:repeat(4,1fr)}}
+.sv{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0;opacity:.55;transition:opacity .25s,transform .35s cubic-bezier(.32,.72,0,1)}
+.sv.sel{opacity:1;transform:translateY(-4px)}
+.cube{width:96px;height:96px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.sv:not(.sel) .cube{animation-play-state:paused}
+@keyframes spin{from{transform:rotateX(-14deg) rotateY(0)}to{transform:rotateX(-14deg) rotateY(360deg)}}
+.face{position:absolute;inset:0;border:1px solid rgba(255,255,255,.35);background-size:cover;background-position:center;backface-visibility:hidden}
+.f1{transform:translateZ(48px)}.f2{transform:rotateY(90deg) translateZ(48px)}.f3{transform:rotateY(180deg) translateZ(48px)}.f4{transform:rotateY(-90deg) translateZ(48px)}
+.sh{width:80px;height:12px;border-radius:50%;background:radial-gradient(rgba(94,139,255,.55),transparent 70%);margin-top:-4px}
+.sv .nm{font:600 14px Saira;letter-spacing:.12em}.sv.sel .nm{text-shadow:0 0 8px rgba(94,139,255,.9)}
+/* save detail */
+#detail .body{flex:1;overflow:auto;padding:4px 16px 16px;max-width:760px;margin:0 auto;width:100%}
+.dtop{display:flex;gap:18px;align-items:center;margin:8px 0 16px}
+.dtop .cube{width:84px;height:84px;flex:0 0 84px}.dtop .face{inset:0}
+.dtop .f1{transform:translateZ(42px)}.dtop .f2{transform:rotateY(90deg) translateZ(42px)}.dtop .f3{transform:rotateY(180deg) translateZ(42px)}.dtop .f4{transform:rotateY(-90deg) translateZ(42px)}
+.info{font:400 14px/1.6 Saira;color:var(--dim)}.info b{color:var(--ink);font-weight:600;font-size:20px;display:block;line-height:1.2}
+.opts{display:flex;gap:10px;margin:2px 0 14px}
+.opt{flex:1;padding:12px 10px;border:1px solid rgba(140,170,255,.35);border-radius:4px;font:600 15px Saira;letter-spacing:.1em;text-align:center;background:linear-gradient(180deg,rgba(80,110,255,.25),rgba(20,30,90,.25))}
+.opt.hi{color:#fff;box-shadow:0 0 14px rgba(94,139,255,.6);text-shadow:0 0 8px rgba(94,139,255,.9)}
+.opt.done{background:rgba(63,212,154,.25);border-color:#3FD49A}
+.refs{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;flex-wrap:wrap}
+.refs .lb{font:400 12px Saira;letter-spacing:.25em;color:var(--dim);width:100%}
+.refs figure{width:92px}.refs img{width:92px;height:69px;object-fit:cover;border:1px solid rgba(255,255,255,.25);display:block}
+.refs figcaption{font:400 11px Saira;color:#9fb6ff;margin-top:3px}
+.media img,.media video{width:100%;display:block;border:1px solid rgba(255,255,255,.2);background:#000}
+.media video{aspect-ratio:4/3;object-fit:cover}
+.pbox{margin-top:14px;border:1px solid rgba(140,170,255,.3);background:rgba(4,8,30,.75);padding:14px;font:400 14px/1.55 Saira;color:#C9D3FF;max-height:200px;overflow:auto;white-space:pre-wrap;user-select:text}
+/* tips: system configuration list */
+#tips .list{flex:1;padding:20px;max-width:640px;margin:0 auto;width:100%}
+.row{display:flex;gap:14px;align-items:flex-start;padding:16px 4px;border-bottom:1px solid var(--bar);font:400 17px/1.4 Saira}
+.row .n{font:600 14px Saira;color:#9fb6ff;min-width:22px;padding-top:2px}
+.ver{font:400 12px Saira;letter-spacing:.2em;color:var(--dim);margin-top:24px;text-align:center}
+/* plugin screen */
+#plugin{align-items:center;justify-content:center;text-align:center;padding:24px}
+#plugin .tv{width:min(560px,88vw);border:1px solid rgba(255,255,255,.2);box-shadow:0 0 40px rgba(94,139,255,.35)}
+#plugin .tv video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+#plugin p{font:400 16px Saira;color:var(--dim);margin:18px 0}
+.big{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border:1px solid rgba(140,170,255,.5);font:600 17px Saira;letter-spacing:.08em;text-decoration:none;color:#fff;background:linear-gradient(180deg,rgba(80,110,255,.35),rgba(20,30,90,.35));box-shadow:0 0 20px rgba(94,139,255,.5);text-shadow:0 0 8px rgba(94,139,255,.9)}
+@media (prefers-reduced-motion:reduce){.cube{animation:none}.tw{transition:none}}
+</style></head><body>
+<div id="world"><div id="haze"></div><div id="floor"></div></div>
+<div id="scan"></div><div id="flash"></div>
+
+<section class="scr on" id="boot" aria-label="Start">
+ <div class="t1">CAPCUT IN CHATGPT</div>
+ <h1>Make your own<br><b>PS2 cutscene</b></h1>
+ <div class="t2">4 prompts · one chat</div>
+ <button class="start glow" id="startBtn"><span>PRESS START</span></button>
+</section>
+
+<section class="scr" id="menu" aria-label="Main menu">
+ <button class="mi sel" data-go="browser">Browser<small>THE 4 PROMPTS</small></button>
+ <button class="mi" data-go="plugin">CapCut Plugin<small>GET IT IN CHATGPT</small></button>
+ <button class="mi" data-go="tips">System Configuration<small>3 TIPS</small></button>
+ <div class="hint" style="position:fixed;left:0;right:0;bottom:0">
+  <button data-act="enter"><span class="fb x"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></span>Enter</button>
+  <a href="https://marcelgrau.pages.dev" target="_blank" rel="noopener"><span class="fb sq"><svg viewBox="0 0 14 14"><rect x="2" y="2" width="10" height="10"/></svg></span>My System</a>
+ </div>
+</section>
+
+<section class="scr" id="browser" aria-label="Memory card">
+ <div class="hd"><div class="ttl glow">Browser</div><div class="sub">MEMORY CARD<br>SLOT 1</div></div>
+ <div class="saves" id="saves"></div>
+ <div class="hint">
+  <button data-act="enter"><span class="fb x"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></span>Enter</button>
+  <button data-back="menu"><span class="fb tr"><svg viewBox="0 0 14 14"><path d="M7 2l5.5 9.5h-11z"/></svg></span>Back</button>
+ </div>
+</section>
+
+<section class="scr" id="detail" aria-label="Prompt">
+ <div class="hd"><div class="ttl glow" id="dTitle">Save</div><div class="sub">MEMORY CARD<br>SLOT 1</div></div>
+ <div class="body" id="dBody"></div>
+ <div class="hint">
+  <button data-act="copy"><span class="fb x"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></span>Copy</button>
+  <button data-back="browser"><span class="fb tr"><svg viewBox="0 0 14 14"><path d="M7 2l5.5 9.5h-11z"/></svg></span>Back</button>
+ </div>
+</section>
+
+<section class="scr" id="tips" aria-label="Tips">
+ <div class="hd"><div class="ttl glow">System Configuration</div><div class="sub">TIPS</div></div>
+ <div class="list" id="tipList"></div>
+ <div class="hint"><button data-back="menu"><span class="fb tr"><svg viewBox="0 0 14 14"><path d="M7 2l5.5 9.5h-11z"/></svg></span>Back</button></div>
+</section>
+
+<section class="scr" id="plugin" aria-label="CapCut plugin">
+ <div class="tv"><video src="assets/hero.mp4" poster="assets/hero.jpg" muted loop playsinline></video></div>
+ <p>Made in ChatGPT with the CapCut plugin.</p>
+ <a class="big" href="https://www.capcut.com/resource/how-to-use-capcut-in-chatgpt?utm_medium=social&utm_source=instagram&utm_campaign=RYOmarcelgrauu20261209WEB" target="_blank" rel="noopener"><span class="fb x"><svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12"/></svg></span>Get the CapCut plugin</a>
+ <div class="hint" style="position:fixed;left:0;right:0;bottom:0"><button data-back="menu"><span class="fb tr"><svg viewBox="0 0 14 14"><path d="M7 2l5.5 9.5h-11z"/></svg></span>Back</button></div>
+</section>
+
+<script>
+const D=[{"short": "YOU", "title": "You, in PS2", "note": "Attach one photo of yourself.", "refs": [["Your photo", "assets/s0r0.jpg"]], "img": "assets/s0.jpg", "vid": "", "icon": "assets/i0.jpg", "prompt": "@CapCut Generate this character in a PS2 video game 3D style. Use image 1 for his face and hair, keep him clearly recognizable. New outfit: black leather jacket over a plain white t-shirt, thin silver chain, dark straight jeans, black boots. The face must look like an early 2000s console cutscene character, not a real person: smooth glossy plastic-like skin with no pores, freckles or fine wrinkles, simplified sharp facial features, clean painted eyes with a soft highlight, hair made of solid clumped low-poly curls with a slight shine. Character sheet on a plain white background, 3 panels side by side: left, a large face close-up from the chest up, looking at the camera; middle, full body standing facing forward from head to boots; right, full body from the back from head to boots. Low-poly models, soft flat lighting, slightly blurry clothing textures, not photorealistic. No text, no logos.", "col": "#3B6BFF", "size": "210 KB"}, {"short": "CO-STAR", "title": "Your co-star", "note": "No photo needed. Change the details.", "refs": [], "img": "assets/s1.jpg", "vid": "", "icon": "assets/i1.jpg", "prompt": "@CapCut Create an original young woman in a PS2 video game 3D style: around 22, short platinum blonde bob, big expressive eyes, cropped red bomber jacket over a black top, silver hoop earrings, dark cargo pants, white sneakers. The face must look like an early 2000s console cutscene character, not a real person: smooth glossy plastic-like skin with no pores or fine details, simplified soft facial features, clean painted eyes with a soft highlight, hair made of solid low-poly strands with a slight shine. Character sheet on a plain white background, 3 panels side by side: left, a large face close-up from the chest up, looking at the camera; middle, full body standing facing forward from head to shoes; right, full body from the back from head to shoes. Low-poly models, soft flat lighting, slightly blurry clothing textures, not photorealistic. No text, no logos.", "col": "#E0323C", "size": "207 KB"}, {"short": "PLACE", "title": "The place", "note": "An empty location, no people.", "refs": [], "img": "assets/s2.jpg", "vid": "", "icon": "assets/i2.jpg", "prompt": "@CapCut Create an empty location in a PS2 video game 3D style: a rooftop pool of a luxury hotel in a big city at midday, turquoise pool water, two white sun loungers side by side with a small table between them holding two cold drinks, cream stone floor, palm trees in large pots, glass railing, tall skyscrapers and a bright blue sky in the background, soft warm sunlight. Location sheet on a plain white background, 2x2 layout: wide shot of the whole rooftop, the sun loungers seen from the front, the sun loungers seen from the side, a close view of the small table. Early 2000s console cutscene graphics, low-poly models, bright soft lighting, slightly blurry textures, not photorealistic. No people, no text, no readable signs.", "col": "#1FB37A", "size": "193 KB"}, {"short": "CUTSCENE", "title": "The cutscene", "note": "Attach the 3 sheets in this order. Seedance 2.5, 4:3, 15 s.", "refs": [["@Image1", "assets/s3r0.jpg"], ["@Image2", "assets/s3r1.jpg"], ["@Image3", "assets/s3r2.jpg"]], "img": "assets/s3.jpg", "vid": "assets/s3.mp4", "icon": "assets/i3.jpg", "prompt": "@CapCut Generate a 15 second video with Seedance 2.5. A PS2 video game cutscene from the early 2000s, with several cinematic camera shots and hard cuts between them. @Image1 is the man: keep his face, curly dark hair and outfit exactly (black leather jacket, white t-shirt, silver chain, dark jeans, black boots), no sunglasses. @Image2 is the woman: keep her face, platinum blonde bob, silver hoop earrings and outfit exactly (cropped red bomber jacket, black top, dark cargo pants, white sneakers). @Image3 is the location: the rooftop pool of a luxury hotel at midday, white sun loungers, small table with two cold drinks, palm trees, glass railing, skyscrapers and bright blue sky.\n\nStyle for every shot: early 2000s console cutscene graphics, low-poly models, smooth glossy skin, slightly blurry textures, bright warm sunlight, stiff and slightly robotic game character animation, simple lip sync, small idle movements like an old game engine. Not photorealistic.\n\nShot 1, wide establishing shot, slow push in: the man lies relaxed on a sun lounger by the pool, one arm behind his head. The woman stands next to him, tense, staring at her own hands.\nShot 2, medium close-up of the woman, slightly low angle, skyscrapers behind her. She looks up, worried, and says: \"So... we're not real?\"\nShot 3, close-up of the man lying back in the sun, totally calm. He says: \"Nope.\" Then he takes the drink from the table and sips it.\nShot 4, over the shoulder from behind the man toward the woman. She steps closer and throws her arms out, panicking: \"Then who made us?!\"\nShot 5, medium shot of the man, slow dolly in. He shrugs: \"Some guy. In ChatGPT, with CapCut.\"\nShot 6, close-up of the woman, quieter, almost whispering: \"How long did it take?\"\nShot 7, close-up of the man. He slowly turns his head to look straight into the camera with a half smile: \"Less than this conversation.\" Hold on his face.\n\nVoices: the woman, young American voice, anxious and fast. The man, calm, low, relaxed American voice, a little amused. Light ambient sound of a city rooftop and pool water. No music, no subtitles, no text on screen.", "col": "#E85BC1", "size": "331 KB"}], TIPS=["Always attach the sheets. That's what keeps the faces the same.", "Write every shot: what happens, where the camera is, who talks.", "Then ask CapCut to edit it: cuts, captions, music and sound effects."];
+const $=s=>document.querySelector(s);
+/* the void */
+const world=$('#world');
+[[4,40,58,-260,.55],[12,24,38,-80,.7],[21,56,26,-380,.4],[30,18,46,-40,.8],[64,22,40,-60,.75],[73,48,64,-300,.5],[84,30,30,-120,.65],[92,20,52,-30,.8],[45,14,20,-500,.35],[55,26,34,-420,.4]]
+.forEach(([x,w,h,z,o],i)=>{const t=document.createElement('i');t.className='tw';t.style.cssText=`--x:${x}%;--w:${w}px;--h:${h}vh;--z:${z}px;--o:${o};transition-delay:${.2+i*.18}s`;world.appendChild(t)});
+for(let i=0;i<26;i++){const d=document.createElement('i');d.className='dust';d.style.cssText=`left:${Math.random()*100}%;bottom:${Math.random()*30}%;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;world.appendChild(d)}
+let tick=null;
+function blip(f=880,d=.06,v=.05){try{tick=tick||new (window.AudioContext||window.webkitAudioContext)();const o=tick.createOscillator(),g=tick.createGain();o.type='sine';o.frequency.value=f;g.gain.value=v;g.gain.exponentialRampToValueAtTime(.0001,tick.currentTime+d);o.connect(g).connect(tick.destination);o.start();o.stop(tick.currentTime+d)}catch(e){}}
+/* boot */
+requestAnimationFrame(()=>{world.classList.add('up');setTimeout(()=>$('#boot').classList.add('ready'),50)});
+let cur='boot';
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));cur=id;
+ const v=$('#plugin video');id==='plugin'?v.play().catch(()=>{}):v.pause();
+ if(id!=='detail')document.querySelectorAll('#dBody video').forEach(v=>v.pause())}
+$('#startBtn').addEventListener('click',()=>{blip(660,.25,.06);const f=$('#flash');f.style.opacity=.85;setTimeout(()=>{f.style.opacity=0;show('menu')},180)});
+/* menu */
+const mis=[...document.querySelectorAll('.mi')];let mSel=0;
+function mset(i){mSel=(i+mis.length)%mis.length;mis.forEach((m,k)=>m.classList.toggle('sel',k===mSel))}
+mis.forEach((m,k)=>{m.addEventListener('mouseenter',()=>mset(k));m.addEventListener('click',()=>{mset(k);blip(990);show(m.dataset.go)})});
+/* browser */
+const cube=(src,cls='')=>`<div class="cube ${cls}">${[1,2,3,4].map(n=>`<div class="face f${n}" style="background-image:url(${src})"></div>`).join('')}</div>`;
+$('#saves').innerHTML=D.map((s,i)=>`<button class="sv${i?'':' sel'}" data-i="${i}">${cube(s.icon)}<div class="sh"></div><div class="nm">${String(i+1).padStart(2,'0')} ${s.short}</div></button>`).join('');
+const svs=[...document.querySelectorAll('.sv')];let sSel=0;
+function sset(i){sSel=(i+svs.length)%svs.length;svs.forEach((s,k)=>s.classList.toggle('sel',k===sSel))}
+svs.forEach((s,k)=>{s.addEventListener('mouseenter',()=>sset(k));s.addEventListener('click',()=>{sset(k);blip(990);openSave(k)})});
+/* detail */
+function openSave(i){const s=D[i];$('#dTitle').textContent=s.title;
+ const refs=s.refs.length?`<div class="refs"><div class="lb">ATTACH</div>${s.refs.map(r=>`<figure><img src="${r[1]}" alt=""><figcaption>${r[0]}</figcaption></figure>`).join('')}</div>`:'';
+ const media=s.vid?`<video src="${s.vid}" poster="${s.img}" muted loop playsinline autoplay></video>`:`<img src="${s.img}" alt="${s.title}">`;
+ $('#dBody').innerHTML=`<div class="dtop">${cube(s.icon)}<div class="info"><b>${s.title}</b>${s.note}<br>${s.size}</div></div>
+ <div class="opts"><button class="opt hi" id="cp">Copy</button><button class="opt" data-back="browser">Back</button></div>
+ ${refs}<div class="media">${media}</div><div class="pbox" id="pt"></div>`;
+ $('#pt').textContent=s.prompt;$('#cp').addEventListener('click',copy);
+ $('#dBody').querySelector('[data-back]').addEventListener('click',()=>{blip(520);show('browser')});
+ $('#dBody').scrollTop=0;show('detail')}
+function copy(){const t=D[sSel].prompt,b=$('#cp');const ok=()=>{blip(1320,.12);b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1600)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,()=>fb(t,ok));else fb(t,ok)}
+function fb(t,ok){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+/* tips */
+$('#tipList').innerHTML=TIPS.map((t,i)=>`<div class="row"><span class="n">${i+1}</span><span>${t}</span></div>`).join('')+`<div class="ver">VERSION 1.00 · MARCELGRAU</div>`;
+/* hint bars */
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{blip(520);show(b.dataset.back)}));
+document.querySelectorAll('[data-act="enter"]').forEach(b=>b.addEventListener('click',()=>{blip(990);cur==='menu'?show(mis[mSel].dataset.go):openSave(sSel)}));
+document.querySelectorAll('[data-act="copy"]').forEach(b=>b.addEventListener('click',copy));
+/* keyboard, like the pad */
+addEventListener('keydown',e=>{const k=e.key;
+ if(cur==='boot'&&(k==='Enter'||k===' '))return $('#startBtn').click();
+ if(cur==='menu'){if(k==='ArrowDown')mset(mSel+1);if(k==='ArrowUp')mset(mSel-1);if(k==='Enter')mis[mSel].click()}
+ else if(cur==='browser'){if(k==='ArrowRight')sset(sSel+1);if(k==='ArrowLeft')sset(sSel-1);if(k==='Enter')openSave(sSel);if(k==='Escape'||k==='Backspace')show('menu')}
+ else if(k==='Escape'||k==='Backspace')show(cur==='detail'?'browser':'menu');
+ else if(cur==='detail'&&k==='Enter')copy()});
+</script>
+</body></html>
