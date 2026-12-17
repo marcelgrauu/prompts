@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F1EA">
+<title>The BRU prompt | marcelgrau</title>
+<meta name="description" content="The one prompt behind the anime dog vs bogeyman video: 45 seconds, one generation, Kling 4.5 on Higgsfield.">
+<meta property="og:title" content="The BRU prompt">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EA;--ink:#0B0B0C;--grey:#E1E1DE;--mute:#6E6E73;--blue:#C98A00;--hair:rgba(0,0,0,.09);
+--sans:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--serif:"Apple Garamond","EB Garamond",Garamond,Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.11;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+animation:grain .9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px rgba(0,0,0,.07)}
+i.serif,h1 i,h2 i,.big i{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--blue);letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 18px;border-radius:999px;white-space:nowrap}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:17px;text-decoration:none}.logo i{font-size:19px}
+.pill{background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;padding:96px 0 40px;overflow:hidden}
+.giant{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--grey);
+font-size:clamp(150px,30vw,420px);pointer-events:none;z-index:0;will-change:transform}
+.hero .giant{top:70px}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(46px,8.4vw,112px);line-height:.92;letter-spacing:-.055em;font-weight:900;margin:34px 0 18px}
+h1 i{font-size:1.08em}
+.lede{font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--mute);max-width:560px;margin:0 0 26px;font-weight:500}
+.lede b{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.b-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(201,138,0,.28)}
+.b-ink{background:var(--ink);color:#fff}
+.b-glass{background:rgba(255,255,255,.6);border:1px solid #fff;color:var(--ink)}
+.soon{opacity:.45;pointer-events:none}.soon em{font-style:normal;font-weight:500;font-size:12px;opacity:.8}
+
+/* viewfinder */
+.vf{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#d8d8d4;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.vf video,.vf img{display:block;width:100%;height:auto}
+.vf .c{position:absolute;width:22px;height:22px;border:2px solid #fff;opacity:.9;z-index:3;pointer-events:none}
+.vf .tl{top:14px;left:14px;border-right:0;border-bottom:0}.vf .tr{top:14px;right:14px;border-left:0;border-bottom:0}
+.vf .bl{bottom:14px;left:14px;border-right:0;border-top:0}.vf .br{bottom:14px;right:14px;border-left:0;border-top:0}
+.rec,.tc,.vf-tag{position:absolute;z-index:3;font:600 11px/1 var(--mono);color:#fff;letter-spacing:.08em;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.rec{top:21px;left:46px;display:flex;align-items:center;gap:6px}.rec b{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff;animation:blink 1.2s steps(2) infinite}
+.tc{top:21px;right:46px}.vf-tag{bottom:21px;left:46px;opacity:.85}
+@keyframes blink{50%{opacity:.2}}
+.hero .vf{margin-top:8px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.chip b{color:var(--blue);font-weight:900}.chip em{font-style:normal;color:var(--mute);font-weight:600}
+
+/* files */
+.files{position:relative;padding:70px 0 20px}
+.files h2,.slate h2,.tips h2,.outro .big{font-size:clamp(38px,6vw,76px);line-height:.95;letter-spacing:-.05em;font-weight:900;margin:16px 0 14px}
+.files .sub{color:var(--mute);font-size:17px;line-height:1.55;max-width:520px;margin:0 0 30px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.card .k{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.card h3{margin:0;font-size:30px;letter-spacing:-.04em;font-weight:900;line-height:1}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;flex:1;font-weight:500}
+.card .btn{align-self:flex-start;padding:12px 16px;font-size:14px}
+
+/* scenes */
+.scene,.tips,.files{overflow-x:clip}
+.scene{position:relative;max-width:1120px;margin:0 auto;padding:110px 20px 40px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px 48px;align-items:start}
+.scene .giant{top:40px;left:-2vw}
+.slate{position:relative;z-index:1;grid-column:1;grid-row:1}
+.slate p{color:var(--mute);font-size:17px;line-height:1.6;margin:0;font-weight:500;max-width:480px}
+.smedia{position:relative;z-index:1;grid-column:2;grid-row:1 / span 2;display:grid;gap:14px}
+.sprompts{position:relative;z-index:1;grid-column:1;grid-row:2}
+.sheet{margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(0,0,0,.3)}
+.sheet img{width:100%;display:block}
+.refs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.refs li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.refs li span{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex-shrink:0}
+.pr{border-radius:20px;margin-bottom:10px;overflow:hidden}
+.pr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.pr summary::-webkit-details-marker{display:none}
+.pl::before{content:"+";display:inline-block;width:18px;color:var(--blue);font-weight:900;transition:transform .3s}
+.pr[open] .pl::before{transform:rotate(45deg)}
+.copy{border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 13px var(--sans);padding:9px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
+.copy svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2}
+.pr pre{margin:0;padding:4px 18px 18px;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);color:#2a2a2e;max-height:400px;overflow:auto}
+
+/* compare */
+.compare{position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none;--p:50%}
+.compare img{display:block;width:100%;pointer-events:none}
+.compare .b{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
+.compare .knob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(201,138,0,.4)}
+.compare .knob svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
+
+/* tips */
+.tips{position:relative;padding:110px 0 40px}
+.tips ol{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tips li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.tn{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:44px;line-height:1}
+.tips li p{margin:0;font-size:clamp(19px,2.4vw,26px);line-height:1.3;letter-spacing:-.025em;font-weight:700}
+
+/* outro */
+.outro{position:relative;padding:120px 0 150px;text-align:center;overflow:hidden}
+.outro .giant{left:50%;top:60px;transform:translateX(-50%)}
+.outro .wrap{position:relative;z-index:1}
+.outro p{color:var(--mute);font-size:17px;font-weight:500;margin:0 auto 26px;max-width:420px;line-height:1.5}
+.outro .row{justify-content:center}
+footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font-weight:500}
+
+/* keyframe timeline */
+.tl-bar{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:60;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.tl-bar.on{transform:translate(-50%,0)}
+.track{position:relative;display:flex;align-items:center;gap:clamp(22px,6vw,46px)}
+.track::before,.track .fill{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:rgba(0,0,0,.12);border-radius:2px}
+.track .fill{right:auto;width:0;background:var(--blue);transition:width .2s linear}
+.key{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.key i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#fff;border:2px solid rgba(0,0,0,.25);transition:all .3s}
+.key span{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.key.done i{background:var(--blue);border-color:var(--blue)}
+.key.now i{box-shadow:0 0 0 5px rgba(201,138,0,.18)}.key.now span{color:var(--blue)}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;transition:all .35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:900px){
+.hero{padding-top:84px}
+.hero-grid{grid-template-columns:1fr;gap:6px}
+.cards{grid-template-columns:1fr}.card{min-height:0}
+.scene{grid-template-columns:1fr;padding:84px 20px 20px;gap:22px}
+.slate,.smedia,.sprompts{grid-column:1;grid-row:auto}
+.tips li{grid-template-columns:54px 1fr;gap:12px}.tn{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
+</style>
+<style>
+.b-yel{background:#C98A00;color:#fff;box-shadow:0 10px 30px rgba(201,138,0,.3)}
+.hero .vf{max-width:640px;margin-left:auto;margin-right:auto}
+.vf video{aspect-ratio:16/9;object-fit:cover;width:100%;display:block}
+.k8{color:#fff;background:#C98A00;padding:0 .12em;border-radius:.12em}
+</style>
+</head>
+<body>
+<nav class="nav glass"><a class="logo" href="#top">marcel<i>grau</i></a><span class="pill">The BRU prompt</span></nav>
+
+<header class="hero" id="top">
+  <div class="giant" data-par="-0.25" aria-hidden="true">BRU</div>
+  <div class="wrap">
+    <figure class="vf"><video src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></figure>
+    <div class="hero-grid">
+      <div><h1 class="rv">One prompt. <i>45 seconds.</i></h1></div>
+      <div class="rv">
+        <p class="lede">The whole anime film comes from <b>one generation in <span class="k8">Kling 4.5</span></b>. Copy the prompt, follow 4 steps.</p>
+        <div class="row"><a class="btn b-yel" href="#s2">Get the prompt</a></div>
+      </div>
+    </div>
+    <div class="meta rv"><span class="chip glass"><b>1</b><em>prompt</em></span><span class="chip glass"><b>45 s</b><em>one take</em></span><span class="chip glass"><b>0</b><em>references</em></span></div>
+  </div>
+</header>
+
+  <section class="scene" id="s1" data-i="0">
+    <div class="giant" aria-hidden="true">SETUP</div>
+    <header class="slate"><span class="chip glass"><b>01</b><em>Higgsfield · Kling 4.5</em></span><h2>Set it <i>up.</i></h2><p>Create video, then pick the model.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/s1.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Model: Kling 4.5 Preview</li><li><span>2</span>Generation mode: Precision</li><li><span>3</span>45 s · 16:9</li><li><span>4</span>No reference images</li></ol></div>
+  </section>
+  <section class="scene" id="s2" data-i="1">
+    <div class="giant" aria-hidden="true">PROMPT</div>
+    <header class="slate"><span class="chip glass"><b>02</b><em>One prompt · 45 s</em></span><h2>Paste the <i>prompt.</i></h2><p>The whole film in one generation.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/s_kill.mp4" poster="assets/s_kill.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Clear the prompt box first</li><li><span>2</span>Paste it as it is</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">SCENE CONTEXT
+45-second hand-drawn 2D anime battle in a child&#x27;s bedroom of an old stone village house on a rainy night: a towering bogeyman of black smoke with a living burlap sack rises from under the bed and reaches for a sleeping boy&#x27;s face, and the small old dog snoring at the foot of the bed wakes with spirit powers: orbs of golden fire burst into life around him, his eyes blaze and claws of light grow from his paws. Small and fearless, he fights the giant monster in a fierce acrobatic duel, kills it, and tears open its sack to free what it stole, while the boy sleeps through all of it. Characters: BRU, THE SACK MAN and the BOY. Tone: creeping dread, then an explosion of power, then a fierce back-and-forth battle, then a decisive kill, then wonder, then warm and funny.
+CHARACTERS
+BRU: an old scruffy family mutt, small to medium size, wiry grey and tan coat, white muzzle from age, one folded ear, droopy kind eyes, a plain worn red collar. He stays exactly his own size the whole time. When the BOY is in danger his spirit powers awaken: seven orbs of golden fire, each the size of a fist, burst into life and orbit around him like a halo; his eyes blaze white-gold; his fur bristles with a thin golden glow along its edges; long curved claws of white light slide out of his paws. He moves like a trained fighter, leaping, spinning, running up walls and across the ceiling beams. POWER: his claws cut through shadow like blades and turn it into falling grey ash, and he can fire the fire orbs like comets or pull them into a shield; but he is small and old: each hard hit knocks some of the orbs out and he has to call them back.
+THE SACK MAN: a very tall thin figure bent under the ceiling, five times bigger than BRU, made of living black smoke and torn dark cloth, branch-like fingers 1 m long, no face except two small pale eyes, a big patched burlap sack over his shoulder that breathes in and out. He fights back hard: his smoke splits into dozens of grasping black hands and whipping tendrils, and the mouth of the sack tears open into a dark swirling vortex that sucks in light. Inside the sack, dozens of tiny warm lights are trapped, glowing through the weave like coals.
+BOY: about 6, messy dark brown hair, light blue striped pyjamas, asleep on his side hugging a pillow, mouth slightly open.
+LOCATION MAP
+One small bedroom in an old Mediterranean stone house at night: plastered walls, dark wooden ceiling beams, terracotta floor tiles, a wooden bed with a carved headboard and a patterned quilt in the centre, green wooden shutters with rain running down the glass, a nightstand with an unplugged moon nightlight, a toy shelf. RULE: the BOY never wakes up: the whole battle explodes around his bed and over it, but every blow is aimed away from him, and the light of the fight makes him smile in his sleep.
+FIRST FRAME
+COMPOSITION: the message is that something is already under the bed. Camera on the terracotta tiles at the foot of the bed, low, 100° FOV, tilted 8°. The dark gap under the bed is the big mass on the left, black smoke spilling out across the tiles; the sleeping BOY sits on the upper right third in a blue stripe of moonlight through the shutters; on a diagonal between them, BRU snores curled on the quilt. Lit pocket: the moonlight stripe on the BOY&#x27;s face. Contrast pair: small and warm vs huge and dark.
+CAMERA AND FRAMING
+Wide and medium-wide frames hold the giant monster, the small dog and the sleeping BOY together so the difference in size is always visible; BRU is shot from very low angles that make him look brave and heroic. The camera is a handheld witness: low and trembling with the dread, then it races, whips and orbits with the fight, shakes on every impact and pans with every thrown body. The fight is a real exchange: each fighter attacks and counters in turn, and the two bodies always keep a gap of air between them so their silhouettes never merge: gold against black. One slow-motion moment, then back to full speed. Impact frames are the one moment the camera holds still.
+SHOTS
+0:00–0:03 Camera on the tiles at the foot of the bed, held low. Black smoke pours from under the bed; BRU snores on the quilt; the BOY breathes slowly in the moonlight.
+0:03–0:06 Camera low across the room, wide, trembling. The SACK MAN rises out of the gap joint by joint until his head bends against the ceiling beams, the sack breathing on his shoulder. Without stopping he leans over the bed and his branch fingers stretch toward the BOY.
+0:06–0:10 Extreme close-up at pillow height, slow push-in. The branch fingers creep toward the BOY&#x27;s sleeping cheek, never stopping; the moonlight on his skin darkens where the fingers come near, his eyelashes tremble, a lock of hair lifts toward the fingertips. One centimetre left. Total silence.
+0:10–0:12 Camera close on BRU&#x27;s old face on his paws: one eye snaps open and blazes white-gold.
+0:12–0:15 Camera very low, looking up at the carved headboard. BRU leaps onto the headboard between the BOY and the monster, fur bristling, teeth bared in a snarl; one by one seven orbs of golden fire burst into life and orbit around him, a ring of golden light blasts across the room and rattles the shutters. The SACK MAN&#x27;s pale eyes turn to him.
+0:15–0:17 Extreme close-up on BRU&#x27;s front paw on the wood: long curved claws of white light slide out one by one with a ringing sound, sparks dripping from their tips.
+0:17–0:20 Camera wide, then hard cut to close. BRU launches off the headboard and slashes the reaching arm off at the wrist a finger-width from the BOY&#x27;s cheek; the severed hand bursts into ash in mid-air. Impact frame: gold screen with black silhouettes and one white spark.
+0:20–0:23 Camera circles wide around the bed at floor level. The SACK MAN counters instantly: his smoke splits into dozens of black hands that lunge at BRU from every side; BRU spins between them like a blur, his claws cutting a circle of gold, hands bursting into ash, but more keep coming.
+0:23–0:26 Camera low and wide. The mouth of the sack rips open into a dark swirling vortex that drags three of BRU&#x27;s fire orbs into the dark; a whip of tendrils catches him in mid-air and smashes him into the wall, plaster cracking, his last orbs flickering. He drops to the tiles.
+0:26–0:28 Camera close, low angle on small BRU on the floor against the cracked wall. He gets up on shaking legs, plants his paws and barks once without a sound: all seven orbs tear back out of the vortex and slam into a burning halo around him. Slow motion on the shockwave of light, the quilt rippling over the sleeping BOY, who smiles.
+0:28–0:32 Camera whips and follows him in one continuous move. BRU charges, runs up a lashing tendril and along the SACK MAN&#x27;s arm like a ramp, the seven orbs streaming behind him like a comet tail, leaps above the pale eyes, and with one huge diagonal slash of his glowing claws cuts the SACK MAN in two from the head to the floor. Three silent impact frames: gold, white negative, black with one orange spark. The two halves burst into a storm of grey ash, and the burlap sack drops to the tiles with a heavy thud.
+0:32–0:35 Camera low on the floor, close. The sack still breathes and crawls toward the bed; BRU pins it with one paw, sinks his glowing claws and teeth into the burlap and rips it open in one long stroke.
+0:35–0:40 Camera orbits wide. Dozens of tiny warm lights burst out of the torn sack like fireflies, swirl around BRU and the bed, slip through the shutters and fly out over the rainy rooftops, one to each dark window of the village, and the windows light up one by one. One last light lands in the BOY&#x27;s moon nightlight and it glows. BRU&#x27;s orbs go out one by one, his claws slide back, he limps onto the quilt and flops down at the foot of the bed.
+0:40–0:45 Hard cut to morning, warm sun through the shutters. Camera at quilt level. BRU snores, a scrap of burlap hanging from his mouth. The BOY wakes, stretches, laughs and pats his head. BRU opens one eye toward the camera and it glints gold for one frame. Hard cut to black.
+PHYSICS
+BRU is small but explosive: light and fast in the air, heavy on landing, his claws scraping gold sparks off the tiles and leaving glowing scratches in the wood. The fire orbs follow him with a slight delay like a comet tail and trail sparks. Smoke cut by his claws breaks into grey ash that falls like snow. The SACK MAN is fast and whip-like when he attacks, slow and creaking when he rises; his black hands stretch and snap like rubber; the sack&#x27;s vortex pulls flames, sparks and loose objects toward it. The quilt rises and falls with the BOY&#x27;s breathing in every wide shot. Rain runs down the shutter glass all night.
+LIGHTING
+Lock: deep blue night, one cold stripe of moonlight through the shutters as the key on the BOY; the SACK MAN is pure black with two pale points, swallowing light around him; BRU&#x27;s seven fire orbs and his claws are the only warm light in the battle, painting moving gold and long shadows on the plaster walls, beams and terracotta floor; the halo shockwave and the final slash flood the whole room white-gold for one beat each. The morning is warm amber sunlight in stripes through the shutters.
+AUDIO
+Rain on the shutters, a slow ticking clock, the old dog snoring, the BOY&#x27;s sleeping breath. Total silence at 0:06–0:10. Then a low snarl, a roar of fire as the orbs ignite, a ringing sound as the claws slide out, claws slicing, cracking plaster, hissing smoke, whipping tendrils, the vortex howling, one huge muffled boom on the halo, one long ringing slash and a rush of falling ash on the kill, burlap tearing once, a soft chime as the lights fly out, then morning birds and one small laugh. A low epic drum and choir swell rises from 0:12, peaks on the kill and cuts to silence at 0:32. No dialogue.
+STYLE
+Modern high-budget TV anime action, feature-film level effects animation: very thin precise line art, detailed eyes and fur, soft gradient shading over cel shadows, strong rim light, painted backgrounds with warm Mediterranean textures, glowing hand-drawn fire orbs, smoke, ash and sparks, particles and depth of field. BRU stays a drawn scruffy old dog with golden light only on his eyes, claws, fur edges and orbs; the SACK MAN is hand-drawn smoke, ink-black hands and torn cloth. Speed is drawn: long smear frames, streaks, multiple after-images, speed lines, debris kicked up. Animated on twos at 12 drawings per second, on ones on the fastest action, snappy timing. Every action is fast and decisive.
+QUALITY
+4K, crisp thin lines, stable faces, shapes and outfits from the first frame to the last, well-drawn paws and hands, consistent colours and screen direction, every move readable.
+POSITIVE CONSTRAINTS
+The first two seconds are a complete hook: the smoke is already pouring in the very first frame. BRU stays exactly his own small size in every shot, always the same scruffy old dog with the folded ear and red collar. The SACK MAN keeps moving in every shot and fights back in every exchange until he is cut in two. Every frame is asymmetric: figures on the thirds, the action line on a diagonal. The two fighters always keep a gap of air between them, gold against black. Each character keeps exactly the described look in every shot. The BOY stays asleep and unharmed until morning. Violence happens only to the smoke of the SACK MAN, which turns to ash. Shots are joined by hard cuts unless a move is described as continuous, and the film ends on its last frame with a hard cut to black.</pre></details></div>
+  </section>
+  <section class="scene" id="s3" data-i="2">
+    <div class="giant" aria-hidden="true">DRAFT</div>
+    <header class="slate"><span class="chip glass"><b>03</b><em>480p · low cost</em></span><h2>Draft <i>first.</i></h2><p>Cheap preview. Check the story.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/s2.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Generate at 480p</li><li><span>2</span>Not happy? Generate again</li></ol></div>
+  </section>
+  <section class="scene" id="s4" data-i="3">
+    <div class="giant" aria-hidden="true">1080P</div>
+    <header class="slate"><span class="chip glass"><b>04</b><em>Same video · HD</em></span><h2>Then <i>upgrade.</i></h2><p>Upgrade to 1080p keeps the exact same video.</p></header>
+    <div class="smedia"><figure class="vf"><img src="assets/s3.jpg" alt="" loading="lazy" style="width:100%;display:block;border-radius:inherit"></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Open the draft you like</li><li><span>2</span>Upgrade to 1080p</li></ol></div>
+  </section>
+
+<section class="tips">
+  <div class="giant" data-par="-0.2" aria-hidden="true">NOTES</div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="chip glass rv"><b>NOTES</b><em>make it yours</em></span>
+    <ol><li><span class="tn">01</span><p>Swap the dog for your own pet. Keep the 12 blocks.</p></li><li><span class="tn">02</span><p>Precision mode follows every shot you write.</p></li><li><span class="tn">03</span><p>Keep the hero and the monster apart in every fight line.</p></li><li><span class="tn">04</span><p>One action per shot. Less is cleaner.</p></li></ol>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="giant" aria-hidden="true">GOOD BOY</div>
+  <div class="wrap">
+    <div class="big rv">Follow for <i>more prompts.</i></div>
+    <div class="row" style="justify-content:center;margin-top:28px"><a class="btn b-yel" href="https://www.instagram.com/marcelgrauu/">Follow @marcelgrauu</a></div>
+  </div>
+</section>
+<footer>Made with Kling 4.5 on Higgsfield.</footer>
+
+<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>SETUP</span></a><a class="key" href="#s2" data-k="1"><i></i><span>PROMPT</span></a><a class="key" href="#s3" data-k="2"><i></i><span>DRAFT</span></a><a class="key" href="#s4" data-k="3"><i></i><span>1080P</span></a></div></nav>
+<div class="toast" id="toast">Prompt copied</div>
+
+<script>
+function copyText(text) {
+  const done = () => { const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1700); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.rv,.slate,.smedia > *,.sprompts').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+// running timecode on every viewfinder (24 fps, like a camera)
+const t0 = performance.now();
+const tcs = [...document.querySelectorAll('.tc')];
+(function tick() {
+  const f = Math.floor((performance.now() - t0) / 1000 * 24), p = n => String(n).padStart(2, '0');
+  const s = p(Math.floor(f / 24) % 60), m = p(Math.floor(f / 1440) % 60), fr = p(f % 24);
+  tcs.forEach(t => t.textContent = '00:' + m + ':' + s + ':' + fr);
+  requestAnimationFrame(tick);
+})();
+
+// giant words drift sideways, the keyframe timeline fills with the scroll
+const giants = [...document.querySelectorAll('.giant')];
+const scenes = [...document.querySelectorAll('.scene')];
+const keys = [...document.querySelectorAll('.key')];
+const bar = document.querySelector('.tl-bar'), fill = document.querySelector('.track .fill');
+function onScroll() {
+  const vh = innerHeight;
+  giants.forEach(g => {
+    const r = g.parentElement.getBoundingClientRect();
+    const k = (r.top + r.height / 2 - vh / 2) / vh;
+    const base = g.closest('.outro') ? 'translateX(-50%) ' : '';
+    g.style.transform = base + 'translateX(' + (k * 18) + 'vw)';
+  });
+  let cur = -1, frac = 0;
+  scenes.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < vh * .55) { cur = i; frac = Math.min(1, Math.max(0, (vh * .55 - r.top) / r.height)); } });
+  bar.classList.toggle('on', cur >= 0 && scenes[scenes.length - 1].getBoundingClientRect().bottom > vh * .3);
+  keys.forEach((k, i) => { k.classList.toggle('done', i <= cur); k.classList.toggle('now', i === cur); });
+  if (keys.length > 1 && cur >= 0) {
+    const a = keys[0].offsetLeft + 7, b = keys[keys.length - 1].offsetLeft + 7;
+    const c0 = keys[cur].offsetLeft + 7, c1 = keys[Math.min(cur + 1, keys.length - 1)].offsetLeft + 7;
+    fill.style.width = (c0 + (c1 - c0) * frac - a) + 'px';
+  }
+}
+addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); onScroll();
+
+document.querySelectorAll('.compare').forEach(cmp => {
+  const setP = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--p', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
+  cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); setP(e.clientX); });
+  cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) setP(e.clientX); });
+});
+</script>
+</body>
+</html>
