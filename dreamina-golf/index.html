@@ -1,13 +1,8 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070608">
-<title>SWIFT campaign · Dreamina AI prompt | marcelgrau</title>
-<meta name="description" content="The prompts behind the SWIFT golf ball campaign. Swap my ball for your product and make your own in Dreamina.">
-<meta property="og:title" content="SWIFT campaign · Dreamina AI">
-<meta property="og:image" content="assets/poster.jpg">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070608">
+<title>How I made the SWIFT hook | marcelgrau</title>
+<meta name="description" content="The references, the video prompt and the campaign images."><meta property="og:image" content="assets/hook.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=Inter+Tight:wght@200;400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
@@ -206,150 +201,259 @@ footer{border-top:1px solid var(--hair);padding:30px 0 50px;display:flex;justify
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 </style>
 <style>
-.exgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.exgrid .shell{padding:6px;border-radius:30px}
-.exgrid .compare{border-radius:24px}
-.promptcard pre{max-height:none;font-size:14px;white-space:pre-wrap}
-.stepgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:start}
-.refs{margin:0 0 16px}
-.refrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.refrow figure{margin:0;width:140px}
-.refrow img{width:140px;height:100px;object-fit:cover;border-radius:14px;display:block;border:1px solid rgba(255,255,255,.12)}
-.refrow figcaption{font-size:13px;opacity:.7;margin-top:6px;line-height:1.3}
-.result{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#111}
-.result img,.result video{width:100%;display:block}
-.rtag{position:absolute;top:12px;left:12px;background:#FFE500;color:#070608;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
-.step .promptcard pre{max-height:none;overflow:visible;margin:0 0 18px}
-.step .promptcard>div{grid-template-columns:1fr!important}
-.step .promptcard .cta{justify-self:start}
-@media(max-width:900px){.stepgrid{grid-template-columns:1fr}.refrow{gap:10px}.refrow figure,.refrow img{width:88px}.refrow img{height:64px}.refrow figcaption{font-size:12px}}
-@media(max-width:900px){.exgrid{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
+pre{color-scheme:dark;scrollbar-width:thin} .sec{scroll-margin-top:70px}
+.ref{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:0 0 44px}
+.ref figure,.clip{margin:0;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#111}
+.ref img,.clip video{width:100%;display:block}
+.tagy{display:inline-block;background:#FFE500;color:#070608;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.rt h3{font-size:26px;margin:14px 0 6px;letter-spacing:-.02em} .rt p{opacity:.7;margin:0 0 14px;line-height:1.45}
+pre{white-space:pre-wrap;overflow:auto;font-size:14px;line-height:1.55;margin:0 0 16px;padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+.rt pre{max-height:190px} #hook{max-height:460px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.two>*{min-width:0} .rt{min-width:0}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 0} .thumbs figure{margin:0}
+.thumbs img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;border-radius:12px;display:block} .thumbs figcaption{font-size:12px;opacity:.7;margin-top:5px}
+.set{opacity:.75;margin:0 0 14px}
+.camp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px} .camp img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;display:block}
+@media(max-width:900px){.ref,.two{grid-template-columns:1fr;gap:16px}.camp{grid-template-columns:repeat(2,1fr);gap:8px}.camp img:last-child{display:none}}
+</style></head><body>
 <div class="mesh"></div><div class="grain"></div>
-<nav class="nav">
-  <span class="logo">marcel<i>grau</i></span>
-  <a class="lk" href="#step1">Prompts</a>
-  
-  <span class="kw">You commented DREAMINA</span>
-</nav>
+<nav class="nav"><span class="logo">marcel<i>grau</i></span><a class="lk" href="#refs">References</a><a class="lk" href="#video">Prompt</a><span class="kw">You commented DREAMINA</span></nav>
 <main class="wrap">
-  <section class="hero">
-    <div class="reveal">
-      <span class="eyebrow"><b></b>SWIFT campaign · Dreamina AI</span>
-      <h1>A brand campaign, <i>no crew.</i></h1>
-      <p class="lede">The prompts behind the SWIFT golf ball campaign. Swap my ball for your product and make your own in Dreamina.</p>
-      <button class="cta" onclick="copyText(document.getElementById('prompt').innerText)">Copy the prompt <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
+  <section class="hero"><div class="reveal">
+      <span class="eyebrow"><b></b>SWIFT golf campaign</span>
+      <h1>How I made <i>the hook.</i></h1>
+      <p class="lede">First the references, then one video prompt. Copy both and use your own product.</p>
+      <button class="cta" onclick="cp('hook')">Copy the video prompt <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
       <a class="ghost" href="https://dreamina.capcut.com/ai-tool/home?utm_medium=social&amp;utm_source=instagram&amp;utm_campaign=7347806656926303234" target="_blank" rel="noopener">Open Dreamina <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </div>
-    <div class="stage reveal" style="--d:150ms">
-      <div class="device"><video src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></div>
-    </div>
+    <div class="stage reveal"><div class="device"><video src="assets/hook.mp4" poster="assets/hook.jpg" autoplay muted loop playsinline></video></div></div>
   </section>
+  <section class="sec" id="refs">
+    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>Step 01</span><h2>The <i>references.</i></h2></div><p>Generate them in GPT Image 2.6.</p></div>
+      <article class="ref reveal"><figure><img src="assets/ref0.jpg" alt="The location" loading="lazy"></figure>
+        <div class="rt"><span class="tagy">@image1</span><h3>The location</h3><p>Always empty. The person comes later, in the video.</p>
+        <pre id="r0">4:3 horizontal frame, cinematic wide shot from a low camera height of about 1.2 metres. An elevated championship first tee on a vast Mediterranean golf course, the tee box in the foreground with perfectly cut grass, two small white tee markers and an empty wooden tee with nobody on it, the left half of the tee left clear for a golfer to stand. Beyond it the land drops away into a huge sweeping fairway that curves for hundreds of metres between tall umbrella pines and old stone walls, bunkers of pale sand, a distant green with a tiny white flag, rolling hills and a far line of blue sea on the horizon. Clear sunny late morning, sun high on frame left and slightly behind, crisp warm sunlight and long soft shadows from the pines across the fairway, a clear deep blue sky with a few light clouds, clean air, no mist, no haze, no fog. Shot like a premium golf commercial on a 35mm anamorphic lens, shallow depth in the foreground grass, gentle natural contrast, subtle fine film grain, muted natural greens and warm stone, nothing oversaturated, no orange cast. Photorealistic, not a render. No people, no carts, no text, no letters, no logos, no watermark.</pre><button class="cta" onclick="cp('r0')">Copy <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button></div></article>
+      <article class="ref reveal"><figure><img src="assets/ref1.jpg" alt="The character" loading="lazy"></figure>
+        <div class="rt"><span class="tagy">@image2 + @image3</span><h3>The character</h3><p>Attach a photo of yourself. For @image3, use a clean sheet of your face.</p>
+        <pre id="r1">Studio photographs of the exact same real man as in the reference image: identical face, same curly dark brown hair, same eyes, nose, mouth and jaw, same skin texture with pores, small marks and light stubble, same slim build. Only his clothes change, to a quiet premium golf outfit in muted natural colours: a plain sand beige baseball cap with a curved brim and nothing printed on it, his curls coming out at the sides and the back; a fitted off white fine knit short sleeve polo with a soft collar, the top button open, a thin silver chain at the neck; a light sage green quarter zip knit pullover tied loosely over his shoulders; tailored stone beige trousers with a clean crease; a plain tan leather belt; white leather golf shoes with a tan heel detail. On his left hand only, a tan brown leather golf glove with fine stitching. One horizontal 16:9 sheet on a plain white studio background, soft even daylight, thin white gutters, no labels. Left two thirds: full body front view, full body right side profile and full body back view, same scale, side by side, standing relaxed with arms down. Right third: one large close up of his face and shoulders wearing the cap, looking straight at the camera, filling the full height of the sheet. True to life neutral colours, real skin, realistic fabric with soft creases, not AI smooth. The same real person in every panel. No text, no letters, no logos, no watermark.</pre><button class="cta" onclick="cp('r1')">Copy <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button></div></article>
+      <article class="ref reveal"><figure><img src="assets/ref2.jpg" alt="The product" loading="lazy"></figure>
+        <div class="rt"><span class="tagy">@image4</span><h3>The product</h3><p>One small logo, no text. Swap the ball for your product.</p>
+        <pre id="r2">Studio product photographs of one premium matte white golf ball, shown on one horizontal 16:9 sheet split into three equal panels with thin white gutters, no labels, on a plain light warm grey seamless background, soft even daylight from a large window on the left, gentle natural shadows. Printed on the ball: one small logo only, a clean flat solid black swallow silhouette in flight, like a crisp vector print, smooth sharp edges, no feather detail, no texture, wings swept back in a sleek V, long thin forked tail, small rounded head facing right. Panel 1: the ball front on with the swallow centred and facing the camera. Panel 2: the ball sitting on a plain wooden tee, the swallow facing the camera. Panel 3: a large macro close up of the printed swallow between the dimples. The swallow is visible in all three panels and is exactly the same shape, size and black in each. Real product photo, true to life neutral colours, real dimple detail and soft highlights, not a render, not AI smooth. Absolutely no text, no letters, no words, no numbers, no trademark marks anywhere on the ball or tee, only the swallow, no watermark.</pre><button class="cta" onclick="cp('r2')">Copy <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button></div></article>
+  </section>
+  <section class="sec" id="video">
+    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>Step 02</span><h2>The hook <i>video.</i></h2></div><p>Attach the images in this order and paste the prompt.</p></div>
+    <div class="two">
+      <div class="reveal"><div class="clip"><video src="assets/hook.mp4" poster="assets/hook.jpg" controls playsinline preload="none"></video></div><div class="thumbs"><figure><img src="assets/ref0.jpg" alt="@image1" loading="lazy"><figcaption>@image1</figcaption></figure><figure><img src="assets/ref1.jpg" alt="@image2" loading="lazy"><figcaption>@image2</figcaption></figure><figure><img src="assets/face.jpg" alt="@image3" loading="lazy"><figcaption>@image3</figcaption></figure><figure><img src="assets/ref2.jpg" alt="@image4" loading="lazy"><figcaption>@image4</figcaption></figure></div></div>
+      <div class="reveal"><p class="set">Seedance 2.5 · Reference · 9 s · 4:3 · 720p</p><pre id="hook">=== SETTINGS ===
+Model: Seedance 2.5. Mode: Reference. Duration: 9 seconds. Aspect ratio: 4:3. Resolution: 720p.
+Takes: 1, generate only ONE video.
+Attached images, in this order: @image1 = the location plate, the first tee of the course, empty. @image2 = the man's outfit sheet, full body front, side and back in this video's golf outfit. @image3 = the man's face sheet, four views of his head. @image4 = the golf ball sheet.
+Use this whole prompt as written, do not rewrite, shorten or translate it.
+Do exactly ONE video generation. Do NOT generate voiceover, TTS, audio files, images or anything else. The speech is generated inside the video. Do not plan, split or rewrite the task.
+NO MUSIC. The audio is only the natural sound of the place and the voice. Music is added later in the edit.
 
-  <section class="sec" id="how">
-    <div class="setup reveal"><div>
-      <div><span class="eyebrow"><b></b>How it works</span><h2>Product in, <i>campaign out.</i></h2></div>
-      <ol><li>Attach a clean photo of your product.</li><li>Paste a prompt and change the ball for your product.</li><li>Pick the model of each step and generate.</li></ol>
-    </div></div>
-  </section>
-  <section class="sec step" id="step1">
-    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>Step 01</span><h2>The hero shot</h2></div><p>GPT Image 2.6, vertical 3:4.</p></div>
-    <div class="stepgrid">
-      <div class="reveal">
-        <div class="refs"><span class="eyebrow"><b></b>References attached</span><div class="refrow"><figure><img src="assets/s0r0.jpg" alt="Your product" loading="lazy"><figcaption>Your product</figcaption></figure></div></div>
-        <div class="result"><span class="rtag">Result</span><img src="assets/s0.jpg" alt="The hero shot" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="setup reveal promptcard" style="--d:90ms"><div>
-        <pre id="prompt">Premium golf campaign hero shot. A single matte white golf ball with one small black swallow printed on it sits on a wooden tee, shot very low and very close, the ball large in frame. Behind it a sunny Mediterranean golf course: a long fairway, umbrella pines and the sea, all in creamy bokeh. Late morning backlight from behind on the right makes a thin bright rim around the ball and lights the grass blades. Soft warm grade, muted greens, gentle contrast, subtle film grain, real photograph, not a render. No text, no logos except the swallow, no watermark.</pre>
-        <button class="cta" onclick="copyText(document.getElementById('prompt').innerText)">Copy this prompt <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
-      </div></div>
-    </div>
-  </section>
-  <section class="sec step" id="step2">
-    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>Step 02</span><h2>The portrait</h2></div><p>GPT Image 2.6. Same product photo attached.</p></div>
-    <div class="stepgrid">
-      <div class="reveal">
-        <div class="refs"><span class="eyebrow"><b></b>References attached</span><div class="refrow"><figure><img src="assets/s1r0.jpg" alt="Your product" loading="lazy"><figcaption>Your product</figcaption></figure></div></div>
-        <div class="result"><span class="rtag">Result</span><img src="assets/s1.jpg" alt="The portrait" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="setup reveal promptcard" style="--d:90ms"><div>
-        <pre id="pm1">Premium golf fashion campaign photograph: an adult woman with dark hair in a low bun, a white cap, a cream knit vest and a pleated stone skirt holds a matte white golf ball with one small black swallow printed on it next to her cheek, playful look into the lens. She stands on a sunny Mediterranean golf course, umbrella pines, pale stone walls and the sea soft behind. Bright mid morning sun, natural skin texture, soft warm grade, muted greens and creams, subtle film grain, real editorial photograph. No text, no logos except the swallow, no watermark.</pre>
-        <button class="cta" onclick="copyText(document.getElementById('pm1').innerText)">Copy this prompt <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
-      </div></div>
-    </div>
-  </section>
-  <section class="sec step" id="step3">
-    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>Step 03</span><h2>The action shot</h2></div><p>GPT Image 2.6. One dramatic photo changes the whole campaign.</p></div>
-    <div class="stepgrid">
-      <div class="reveal">
-        <div class="refs"><span class="eyebrow"><b></b>References attached</span><div class="refrow"><figure><img src="assets/s2r0.jpg" alt="Your product" loading="lazy"><figcaption>Your product</figcaption></figure></div></div>
-        <div class="result"><span class="rtag">Result</span><img src="assets/s2.jpg" alt="The action shot" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="setup reveal promptcard" style="--d:90ms"><div>
-        <pre id="pm2">Dramatic golf campaign photograph: a matte white golf ball with one small black swallow printed on it bursting out of a pale sand bunker, a frozen spray of golden sand around it, low angle, the sun low behind making the sand glow. Umbrella pines and a blue sky behind. Real high speed sports photograph, muted natural colours, soft warm grade, subtle film grain. No text, no logos except the swallow, no watermark.</pre>
-        <button class="cta" onclick="copyText(document.getElementById('pm2').innerText)">Copy this prompt <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
-      </div></div>
-    </div>
-  </section>
-  <section class="sec step" id="step4">
-    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>Step 04</span><h2>New light, same product</h2></div><p>Nano Banana 3. Attach the photo you want to change.</p></div>
-    <div class="stepgrid">
-      <div class="reveal">
-        <div class="refs"><span class="eyebrow"><b></b>References attached</span><div class="refrow"><figure><img src="assets/s3r0.jpg" alt="The hero shot" loading="lazy"><figcaption>The hero shot</figcaption></figure></div></div>
-        <div class="result"><span class="rtag">Result</span><img src="assets/s3.jpg" alt="New light, same product" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="setup reveal promptcard" style="--d:90ms"><div>
-        <pre id="pm3">Edit this image: change only the light to a warm golden hour sunset, the sun low behind on the right, long soft shadows across the grass, a warm amber rim light around the golf ball, the sky turning soft peach. Keep everything else exactly the same: framing, the golf ball and its small black swallow, the tee, the grass, the pines and the composition. Real photograph, subtle film grain.</pre>
-        <button class="cta" onclick="copyText(document.getElementById('pm3').innerText)">Copy this prompt <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
-      </div></div>
-    </div>
-  </section>
-  <section class="sec step" id="step5">
-    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>Step 05</span><h2>The crazy shot</h2></div><p>PixVerse V7, 4:3, 5 seconds.</p></div>
-    <div class="stepgrid">
-      <div class="reveal">
-        <div class="refs"><span class="eyebrow"><b></b>References attached</span><div class="refrow"><figure><img src="assets/s4r0.jpg" alt="@image1" loading="lazy"><figcaption>@image1</figcaption></figure><figure><img src="assets/s4r1.jpg" alt="@image2" loading="lazy"><figcaption>@image2</figcaption></figure></div></div>
-        <div class="result"><span class="rtag">Result</span><video src="assets/s4.mp4" poster="assets/s4.jpg" autoplay muted loop playsinline></video></div>
-      </div>
-      <div class="setup reveal promptcard" style="--d:90ms"><div>
-        <pre id="pm4">Cinematic high speed tracking shot over a sunny Mediterranean golf course like @image1: umbrella pines, pale stone walls, the sea far away. The camera flies right beside the golf ball of @image2, a matte white ball with one small black swallow, spinning very fast just above the fairway, grass streaking past in motion blur. Suddenly everything slows down: the swallow on the ball turns to face the camera, then the white shell bursts into soft white and black feathers and a real black swallow opens its wings out of it. Speed returns and the swallow swoops up over the pines toward the sea, a few feathers drifting past the lens. Real footage, mid morning sun, muted natural colours, soft warm grade, no text, no people, no glow, no cartoon look.</pre>
-        <button class="cta" onclick="copyText(document.getElementById('pm4').innerText)">Copy this prompt <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button>
-      </div></div>
-    </div>
-  </section>
+=== DIALOGUE (MANDATORY) ===
+One speaker only: the man from @image2 and @image3. He talks CONTINUOUSLY from 0.5 s to 5.7 s, the three lines joined into one flowing stream with no silence between them, while he keeps walking and moving. There is never a pause longer than a quick breath.
+LINE 1 (0.5 to 2.2 s): &quot;Everyone wants a real commercial for their brand,&quot;
+LINE 2 (2.2 to 3.5 s): &quot;but almost nobody can afford one.&quot;
+LINE 3 (3.5 to 5.7 s): &quot;So I made this one on my own, inside Dreamina.&quot;
+All 3 lines are spoken in full, exactly as written, in this order. A version that skips, cuts, repeats, changes any word or leaves a silent gap between lines is wrong. He says nothing else.
 
-  
+=== REFERENCE MAP ===
+@image1 (the first tee of a sunny Mediterranean golf course, empty, a long fairway between umbrella pines and pale stone walls, the sea far away) → ENVIRONMENT. Take from it: the tee box, the grass, the pines, the stone walls, the fairway, the sea, the mid morning sun and its direction. The camera position and the grade are described below, not copied from it. Nobody else is in the place.
+@image2 (outfit sheet: the man full body from the front, the side and the back, on a plain background) → WARDROBE AND BUILD. Take from it: every piece of the outfit and his build. Do NOT take from it: the plain background, the studio light, the neutral standing pose, the panel layout.
+@image3 (face sheet: four views of the man's head, bare head, on a plain background) → IDENTITY, face and hair only. Take from it: his exact face, eyes, eyebrows, nose, freckles, skin tone and curly dark hair. Do NOT take from it: the white t shirt, the bare head without cap, the plain background, the studio light, the poses. In the video he wears the cap and the outfit of @image2.
+@image4 (the golf ball: matte white with one small flat black swallow, no text) → PROP. This ball sits on a short wooden tee on the tee box from the first frame. The swallow is the only mark on it.
 
-  <section class="sec">
-    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>Tips</span><h2>Get a <i>better</i> one.</h2></div></div>
-    <div class="setup reveal"><div><ol><li>Describe your product the same way in every prompt.</li><li>Keep the same light and grade line: that's what makes it a campaign.</li><li>To change one thing, say &quot;change only&quot; and list what stays.</li></ol></div></div>
-  </section>
+=== CHARACTER LOCK ===
+THE MAN (@image3 for the face, @image2 for the outfit): adult man, the exact face, hairline, eyebrows, freckles, facial hair and skin tone of @image3, identical in every frame and from every angle shown in @image3. Curly dark hair coming out under the cap at the sides and the back.
+Outfit, identical in every frame, exactly as in @image2: a beige cotton cap, a cream knit short sleeve polo, a sage green sweater tied loosely over his shoulders, stone beige trousers, a tan leather belt, a tan leather golf glove on his LEFT hand only, white golf shoes. Nothing added, removed or recoloured. No logos, no text on any piece.
+Prop: one driver, carried normally in his RIGHT hand at his side while he walks, held near the grip, the club head down near the grass. Nothing else in his hands.
+Real skin: visible pores, a slight shine on the nose and forehead from the sun, a few small marks, faint lines at the eyes when he smiles, never airbrushed, never waxy, never smoothed.
+Behaviour: relaxed, quick and natural, a creator talking to a friend who is filming him, never presenting, never selling. He is always doing something while he talks: walking, setting the club, taking his stance. He enters from frame LEFT and never leaves the frame.
 
-  <section class="outro reveal">
-    <span class="eyebrow"><b></b>New prompts every week</span>
-    <h2>Made one?<br>Tag <i>@marcelgrauu</i></h2>
-    <p>I share a new effect almost every day. Follow so you don't miss the next one.</p>
-    <a class="cta" href="https://instagram.com/marcelgrauu" target="_blank" rel="noopener">Follow @marcelgrauu <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+=== VOICE LOCK ===
+Voice: adult male, warm mid range with a slight rasp on the low notes; natural conversational creator pace, the line runs as one flowing phrase, clearly articulated, faint European inflection; dry, never announcer like. Under excitement the pitch lifts a little; on the point that matters he drops the volume and dips the chin, never slows down, never pauses to isolate a word.
+Pace in this clip: brisk, about 4.5 words per second, the three lines run straight into each other with no gaps.
+Captured by the filming phone at about 1 to 2 metres, outdoors: a little thin, a soft touch of breeze on the mic, never close miked, never studio clean. As he moves away to the ball his voice gets slightly smaller.
+
+=== LOOK LOCK ===
+Real footage from a good phone on a bright golf course: clean daylight, natural contrast, muted greens and warm stone, soft warm grade, nothing oversaturated, no orange cast.
+Light: the sun, mid morning, high on frame left and slightly behind the camera. On continuously for the whole take, first frame to last, never changing. It lights the left side of his face and the cap brim a touch hot, lays a crisp shadow of the cap brim across his forehead and eyes, makes the cream polo and the white shoes slightly blown on their brightest folds, puts a small bright specular on the club head and the shaft, and lays short hard shadows of him and the club on the grass. The right side of his face stays in soft open shade, lifted by the bright grass, never black.
+Behind everything: clean air, clear blue sky with a few light clouds, the far sea and hills a little paler from distance. No mist, no haze, no fog, no god rays.
+Catchlights: a small bright point of sun and the wide blue sky in his eyes, re angling with every head turn.
+Grain: no film grain; this is a phone, only faint sensor noise in the shade side of his face and the dark pines, smoothed a little by noise reduction.
+No teal and orange grade, no cinematic LUT, no crushed blacks, no HDR real estate look, no beauty smoothing, no bloom.
+He wears no sunglasses; no reflection of the filming phone appears anywhere, not in the club head either.
+
+=== SHOT SETUP ===
+Single continuous shot, 9.0 seconds, no cuts.
+Rig: rear phone camera, 24 to 28mm equivalent, held by a friend standing on the tee box near the ball, at face height, about 1.6 metres off the ground, relaxed and amused. The friend never speaks, never appears, never casts a visible shadow on him.
+Starting direction: at frame 0 the phone is aimed toward frame LEFT, away from the ball, at the spot where he walks in. Then the friend turns with him and follows him to the ball.
+Handheld baseline: continuous micro shake of 1 to 2 degrees, the horizon drifting 1 to 3 degrees, framing corrections 0.2 to 0.4 s late with a 3 to 5 percent overshoot, a soft breathing bob. The frame is never still at any point in the 9 seconds.
+Image character: daylight phone HDR, sharp in the centre, slightly softer in the corners.
+Optical texture, continuous, not counted as events: focus on him, the pines and the sea gently soft behind; sun catchlights in his eyes sliding as he turns; a small travelling specular on the club head and shaft as he moves the club; faint chromatic fringing on the bright cap edge against the sky in the corners; slight wide angle stretch when his near shoulder passes close to the lens.
+
+PART 1: SHOT BREAKDOWN (9.0 s, one continuous take)
+
+MOMENT 1 (0.0 to 0.5 s): he walks in from the left
+EFFECT: handheld baseline
+ONE CONTINUOUS TAKE FROM THE FIRST FRAME TO THE LAST. He is never still: no frozen poses and no pauses, and every action flows straight into the next.
+The camera is already at face height and aimed toward frame LEFT of the tee of @image1, the pines and the stone wall on that side. He is already walking: from the first frame his face and shoulders come into the frame from the LEFT edge, at about 1.5 metres from the lens, walking toward the ball, the driver in his right hand at his side, club head down, his gloved left hand swinging naturally. He is already looking toward the lens.
+Natural ambient sound: his footsteps on short grass, a soft breeze, birds far in the pines.
+Flows into Moment 2: he starts talking on his next step.
+
+MOMENT 2 (0.5 to 3.5 s): lines 1 and 2 while walking to the ball
+EFFECT: the follow pan
+Without stopping walking, he talks straight into the lens like he is telling a friend something obvious and a bit funny, eyes on the lens, eyebrows moving with the words, the faint start of a smile.
+LINE 1: &quot;Everyone wants a real commercial for their brand,&quot; stress on REAL with a small lift of his brows.
+LINE 2, joined to line 1 with no gap: &quot;but almost nobody can afford one.&quot; A small honest shrug on &quot;afford one&quot;, his gloved left hand turning palm up for a moment on his own left side, never pointing.
+His right hand keeps carrying the driver, club head down, never gesturing.
+Camera: the friend turns with him, panning RIGHT about 40 degrees over these 3 seconds, a beat late, so he stays in a medium shot from the waist up, his face drifting between the centre and the left third, the ball of @image4 on its tee coming into the frame on the right as he reaches it. One late correction with a small overshoot after the shrug.
+Natural ambient sound: footsteps, breeze, birds, the rustle of the polo.
+Flows into Moment 3: he arrives at the ball still talking.
+
+MOMENT 3 (3.5 to 5.7 s): line 3 while he takes his stance
+EFFECT: stepped zoom out with overshoot
+Without stopping talking, he steps up to the ball, places the driver head on the grass behind the ball, joins both hands on the grip, gloved left hand on top, and takes his stance over the ball: feet apart, knees softly bent, bent forward at the hips. He does it quickly and naturally while glancing up into the lens. Every part of this has a visible beginning, middle and end.
+LINE 3, joined to line 2 with no gap: &quot;So I made this one on my own, inside Dreamina.&quot; Small confident smile on &quot;on my own&quot;. On &quot;inside Dreamina&quot; he is already fully set over the ball, eyes on the lens, voice a touch lower and drier, chin dipping slightly.
+Camera: the friend steps half a step back and zooms out by hand in 2 jerky steps over about 0.8 s to show his whole body, head to shoes, with the ball and the fairway behind: a quick first step, a tiny pause, a second bigger step that overshoots about 5 percent and settles back slightly crooked. Focus goes a little soft after the second step and snaps back on him within 0.3 s.
+Natural ambient sound: the club head touching the grass, his feet settling, breeze.
+Flows into Moment 4: the instant &quot;Dreamina&quot; ends he looks down at the ball.
+
+MOMENT 4 (5.7 to 7.2 s): the swing. THIS IS THE PEAK
+EFFECT: fast swing and strike + the camera's late jolt after the ball
+Immediately, with no waggle and no pause, he looks down and swings: a quick full backswing, the sweater on his shoulders moving with the turn, the downswing, a crisp clean strike at about 6.8 s. The white ball with the black swallow of @image4 launches off the tee, low then rising, straight down the fairway toward the sea. A few blades of grass and a bit of the wooden tee flick up at impact. He holds a balanced high finish, club over his left shoulder, head turning to follow the ball.
+Camera: the friend reacts about 0.2 s late, tilting up about 10 degrees and panning slightly right after the ball, a rough start with one visible jolt.
+Real time, never slow motion.
+Natural ambient sound: the swish of the swing, one sharp clean crack, the ball whistling away.
+
+MOMENT 5 (7.2 to 9.0 s): the ball flies, hard out
+EFFECT: exposure breathing as the frame takes more sky
+As the frame tilts up toward the bright sky, the image darkens for about 0.4 s as the phone meters for the sky, then settles back over 0.5 s. This reads as the camera metering, never as the light changing. The sun never enters the frame, no flare.
+The ball is a small white dot climbing high over the fairway toward the sea; he stays in his finish at the bottom left, watching it, a small satisfied smile.
+The clip ends at exactly 9.0 s with the ball still in the air and the camera still drifting after it, mid motion. Hard out. No beat after, no settle, no hold, no fade, no black.
+Natural ambient sound: breeze, birds, a short breath out from him, no word.
+
+PART 2: EFFECTS LIST
+Everything below is handheld or in lens behaviour. No added effects exist in this clip.
+CAMERA
+1. Handheld micro shake, drift and late correction: continuous, 0.0 to 9.0 s. A person holding a phone at face height, never a gimbal, never a tripod.
+2. Follow pan to the right with him: 1x (0.5 to 3.5 s), about 40 degrees, a beat late, one overshoot.
+3. Stepped zoom out with overshoot: 1x (about 4.3 to 5.1 s), 2 jerky hand steps, the second overshoots about 5 percent. A hand on the phone, never a smooth optical zoom.
+4. Late tilt and pan after the ball: 1x (about 7.0 to 8.0 s), about 10 degrees up, one jolt.
+OPTICAL / IN LENS
+5. Autofocus hunt: 1x, silent, after the second zoom step (about 5.1 to 5.4 s). No other focus changes.
+6. Exposure breathing: 1x (about 7.4 to 8.3 s), metering for the sky. No other exposure changes.
+PRACTICAL / PHYSICAL
+7. Grass and a bit of the wooden tee flicking up at the strike: 1x (about 6.8 s).
+8. The sweater on his shoulders and the polo moving with his steps and the swing: continuous.
+AUDIO CAPTURE
+9. Phone mic outdoors at 1 to 2 metres, breeze on the mic: continuous.
+10. One clean strike crack and the ball whistling away: 1x.
+PERFORMANCE
+11. Three lines in one continuous stream, no gaps.
+12. One open left hand gesture and one shrug on &quot;afford one&quot;, never pointing.
+NOT USED ANYWHERE
+cuts, transitions, whip pans, slow motion, speed ramps, freeze frames, smooth digital zoom, punch ins, gimbal or drone moves, stabilisation, colour grading changes, beauty filters, added light, any change of the sun, lens flare, film grain, on screen text, captions, subtitles, logos, music, whooshes or designed sound on camera moves, a visible phone, a second person, the friend's voice, a club on his shoulder, the white t shirt of @image3, a bare head without the cap, silent gaps in the speech, any word not written in the dialogue.
+
+PART 3: EFFECT DENSITY BY TIME
+0.0 to 3.5 s = LOW (walk in, talking, follow pan: the performance carries it)
+3.5 to 5.7 s = MEDIUM (stance, stepped zoom out, focus snap: 3 events in 2.2 s)
+5.7 to 7.2 s = HIGH (fast swing, strike, grass flick, late jolt: 4 events in 1.5 s. The peak, and the only one.)
+7.2 to 9.0 s = LOW (exposure breathing, the ball flying, hard out)
+The peak sits on the strike because the whole line builds to &quot;inside Dreamina&quot; and the hit comes the instant it ends.
+
+PART 4: MOTION FLOW
+Opening: the camera is already on the side he walks in from, so he enters into a living frame and starts talking on the move.
+Build: no tricks while he talks; his face, one gesture and the shrug carry lines 1 and 2, the friend follows him to the ball, then the zoom out reveals his whole stance on line 3.
+Resolution: the last word lands with him already set, the swing comes instantly, and the clip cuts out with the ball still flying so the next shot can pick it up.
+
+=== HARD RULES ===
+Total duration is exactly 9.0 seconds.
+
+One single continuous take from the first frame to the last. No cuts, no transitions, no time skips, no slow motion. Everything plays in real time. The only cut is the out point.
+
+At frame 0 the camera is at face height and aimed toward frame LEFT of the tee of @image1, and he is already walking into the frame from the LEFT edge.
+
+The camera follows him to the ball by turning right with him, a beat late.
+
+His face, hair, freckles and skin tone are identical to @image3 in every frame and from every angle.
+
+The outfit is exactly the one in @image2 in every frame: beige cap, cream knit polo, sage sweater tied over the shoulders, stone trousers, tan belt, tan leather glove on the LEFT hand only, white golf shoes. Nothing added, removed or recoloured. No logos, no text. He always wears the cap; the white t shirt of @image3 never appears.
+
+He carries the driver normally in his right hand, club head down, until he sets it behind the ball. The club is never on his shoulder.
+
+He talks continuously from 0.5 s to 5.7 s. No silence longer than a quick breath between the lines.
+
+By the end of &quot;inside Dreamina&quot; he is already fully set at address over the ball.
+
+The swing starts the instant &quot;Dreamina&quot; ends: no waggle, no pause, no extra look.
+
+Only his gloved left hand gestures while he talks, on his own left side, palm open. At no point does he point at anything, point at the lens, or gesture toward his own body, chest or torso.
+
+Skin is never smooth: pores, a light shine on the nose and forehead, small marks, fine lines at the eyes, even in the brightest sunlit areas.
+
+The camera is never still at any point in the 9 seconds.
+
+There is exactly one zoom, stepped by a hand in 2 jerky steps with an overshoot. No smooth zoom.
+
+No gimbal, no drone, no tripod perfection, no stabilised glide.
+
+Every movement has a visible beginning, middle and end inside the shot. Nothing is already done, nothing appears mid motion, nobody teleports.
+
+The ball is matte white with one small black swallow, exactly as @image4. No text, no numbers, no other mark. It leaves the tee and flies down the fairway; it never disappears, never multiplies, never changes size.
+
+★ NO LIGHT IN THIS SCENE EVER CHANGES. ★ The sun stays mid morning, high on frame left, from the first frame to the last. The only brightness change is the phone metering once for the sky after the strike, read as the camera, never as the sun.
+
+The only in lens behaviours permitted are: 1 autofocus hunt and 1 exposure breathing. Nothing else.
+
+The filming phone is the only device and it is never seen. The friend holding it never speaks and never appears, and no reflection of the phone or of hands appears anywhere.
+
+No other person, cart or animal appears anywhere in the frame.
+
+He looks into the lens while he speaks; during the swing his eyes are on the ball, then on the ball flying.
+
+He never performs: natural blinks at irregular moments, real breaths, never completely still.
+
+Dialogue is spoken exactly once, exactly as written, in this order, as one continuous stream:
+&quot;Everyone wants a real commercial for their brand,&quot;
+&quot;but almost nobody can afford one.&quot;
+&quot;So I made this one on my own, inside Dreamina.&quot;
+No added words, no repeats, no extra line, no gaps.
+
+The clip ends at exactly 9.0 s with the ball in the air, mid motion. No beat after.
+
+4:3 frame. No text, no captions, no subtitles, no logos or watermark anywhere. No music.
+
+=== AUDIO ===
+Everything is phone mic sound as captured outdoors, raw and unprocessed: a little thin, a soft touch of breeze on the mic, the open air around it. No denoising, no polish. No music, no sound effects, no narrator. Nothing is heard that the phone filming this scene would not have recorded.
+
+There are no sound effects on any camera movement. The pan, the zoom steps, the tilt and the exposure change make no sound at all. No whoosh, no swish on camera moves, no shutter, no click, no designed sound anywhere.
+
+He is at about 1.5 metres from the phone while he walks and talks, then about 2.5 metres at the ball; his voice gets slightly smaller as he moves away, never louder.
+
+Sound palette: soft breeze, birds far in the pines, his footsteps on short grass, the rustle of his clothes, the club head touching the grass, the swish of the swing, one sharp clean crack of the strike, the ball whistling away, and, faint and easy to miss, his short breath out at the end.
+
+=== VOICE ===
+The man: the locked voice above. Line 1 is the easy setup, stress on &quot;real&quot; carried by the brows. Line 2 follows with no gap, the honest little truth, the shrug on &quot;afford one&quot; carrying it. Line 3 follows with no gap, the quiet flex said while he takes his stance, a small smile on &quot;on my own&quot;, and &quot;inside Dreamina&quot; a touch lower and drier, never announced, the swing coming the instant it ends.
+Same phone mic rawness, at the same modest level, with the breeze on it.</pre><button class="cta" onclick="cp('hook')">Copy the video prompt <span class="ic"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></span></button></div>
+    </div>
   </section>
-  <footer><span class="logo">marcel<i>grau</i></span><span>Prompt free to use. Results depend on the model and your photo.</span></footer>
+  <section class="sec" id="campaign">
+    <div class="sec-head reveal"><div><span class="eyebrow"><b></b>The result</span><h2>The campaign <i>images.</i></h2></div></div>
+    <div class="camp reveal"><img src="assets/c0.jpg" alt="SWIFT campaign image 1" loading="lazy"><img src="assets/c1.jpg" alt="SWIFT campaign image 2" loading="lazy"><img src="assets/c2.jpg" alt="SWIFT campaign image 3" loading="lazy"><img src="assets/c3.jpg" alt="SWIFT campaign image 4" loading="lazy"><img src="assets/c4.jpg" alt="SWIFT campaign image 5" loading="lazy"><img src="assets/c5.jpg" alt="SWIFT campaign image 6" loading="lazy"><img src="assets/c6.jpg" alt="SWIFT campaign image 7" loading="lazy"><img src="assets/c7.jpg" alt="SWIFT campaign image 8" loading="lazy"><img src="assets/c8.jpg" alt="SWIFT campaign image 9" loading="lazy"></div>
+  </section>
+  <section class="outro reveal"><h2>Make <i>yours.</i></h2><a class="cta" href="https://dreamina.capcut.com/ai-tool/home?utm_medium=social&amp;utm_source=instagram&amp;utm_campaign=7347806656926303234" target="_blank" rel="noopener">Open Dreamina <span class="ic"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></section>
+  <footer><span class="logo">marcel<i>grau</i></span><span>Prompts free to use.</span></footer>
 </main>
 <div class="toast" id="toast">Copied</div>
 <script>
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-function copyText(text) {
-  const done = () => { const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1700); };
-  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-}
-document.querySelectorAll('.compare.ex').forEach(cmp => {
-  const setP = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--p', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
-  cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); setP(e.clientX); });
-  cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) setP(e.clientX); });
-});
-</script>
-</body>
-</html>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+function cp(id){const text=document.getElementById(id).textContent;
+  const done=()=>{const t=document.getElementById('toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1700)};
+  const fb=()=>{const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(text).then(done,fb):fb()}
+</script></body></html>
