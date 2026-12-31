@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F0">
+<title>3D bird by Claude in Blender | marcelgrau</title>
+<meta name="description" content="The 6 prompts to build a 3D character with Claude Code and Blender.">
+<meta property="og:title" content="3D bird, built by Claude in Blender">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F2F0;--ink:#0B0B0C;--grey:#E1E1DE;--mute:#6E6E73;--blue:#0000FF;--hair:rgba(0,0,0,.09);
+--sans:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--serif:"Apple Garamond","EB Garamond",Garamond,Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.11;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+animation:grain .9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px rgba(0,0,0,.07)}
+i.serif,h1 i,h2 i,.big i{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--blue);letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 18px;border-radius:999px;white-space:nowrap}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:17px;text-decoration:none}.logo i{font-size:19px}
+.pill{background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;padding:96px 0 40px;overflow:hidden}
+.giant{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--grey);
+font-size:clamp(150px,30vw,420px);pointer-events:none;z-index:0;will-change:transform}
+.hero .giant{top:70px}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(46px,8.4vw,112px);line-height:.92;letter-spacing:-.055em;font-weight:900;margin:34px 0 18px}
+h1 i{font-size:1.08em}
+.lede{font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--mute);max-width:560px;margin:0 0 26px;font-weight:500}
+.lede b{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.b-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(0,0,255,.28)}
+.b-ink{background:var(--ink);color:#fff}
+.b-glass{background:rgba(255,255,255,.6);border:1px solid #fff;color:var(--ink)}
+.soon{opacity:.45;pointer-events:none}.soon em{font-style:normal;font-weight:500;font-size:12px;opacity:.8}
+
+/* viewfinder */
+.vf{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#d8d8d4;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.vf video,.vf img{display:block;width:100%;height:auto}
+.vf .c{position:absolute;width:22px;height:22px;border:2px solid #fff;opacity:.9;z-index:3;pointer-events:none}
+.vf .tl{top:14px;left:14px;border-right:0;border-bottom:0}.vf .tr{top:14px;right:14px;border-left:0;border-bottom:0}
+.vf .bl{bottom:14px;left:14px;border-right:0;border-top:0}.vf .br{bottom:14px;right:14px;border-left:0;border-top:0}
+.rec,.tc,.vf-tag{position:absolute;z-index:3;font:600 11px/1 var(--mono);color:#fff;letter-spacing:.08em;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.rec{top:21px;left:46px;display:flex;align-items:center;gap:6px}.rec b{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff;animation:blink 1.2s steps(2) infinite}
+.tc{top:21px;right:46px}.vf-tag{bottom:21px;left:46px;opacity:.85}
+@keyframes blink{50%{opacity:.2}}
+.hero .vf{margin-top:8px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.chip b{color:var(--blue);font-weight:900}.chip em{font-style:normal;color:var(--mute);font-weight:600}
+
+/* files */
+.files{position:relative;padding:70px 0 20px}
+.files h2,.slate h2,.tips h2,.outro .big{font-size:clamp(38px,6vw,76px);line-height:.95;letter-spacing:-.05em;font-weight:900;margin:16px 0 14px}
+.files .sub{color:var(--mute);font-size:17px;line-height:1.55;max-width:520px;margin:0 0 30px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.card .k{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.card h3{margin:0;font-size:30px;letter-spacing:-.04em;font-weight:900;line-height:1}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;flex:1;font-weight:500}
+.card .btn{align-self:flex-start;padding:12px 16px;font-size:14px}
+
+/* scenes */
+.scene,.tips,.files{overflow-x:clip}
+.scene{position:relative;max-width:1120px;margin:0 auto;padding:110px 20px 40px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px 48px;align-items:start}
+.scene .giant{top:40px;left:-2vw}
+.slate{position:relative;z-index:1;grid-column:1;grid-row:1}
+.slate p{color:var(--mute);font-size:17px;line-height:1.6;margin:0;font-weight:500;max-width:480px}
+.smedia{position:relative;z-index:1;grid-column:2;grid-row:1 / span 2;display:grid;gap:14px}
+.sprompts{position:relative;z-index:1;grid-column:1;grid-row:2}
+.sheet{margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(0,0,0,.3)}
+.sheet img{width:100%;display:block}
+.refs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.refs li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.refs li span{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex-shrink:0}
+.pr{border-radius:20px;margin-bottom:10px;overflow:hidden}
+.pr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.pr summary::-webkit-details-marker{display:none}
+.pl::before{content:"+";display:inline-block;width:18px;color:var(--blue);font-weight:900;transition:transform .3s}
+.pr[open] .pl::before{transform:rotate(45deg)}
+.copy{border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 13px var(--sans);padding:9px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
+.copy svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2}
+.pr pre{margin:0;padding:4px 18px 18px;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);color:#2a2a2e;max-height:400px;overflow:auto}
+
+/* compare */
+.compare{position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none;--p:50%}
+.compare img{display:block;width:100%;pointer-events:none}
+.compare .b{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
+.compare .knob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(0,0,255,.4)}
+.compare .knob svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
+
+/* tips */
+.tips{position:relative;padding:110px 0 40px}
+.tips ol{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tips li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.tn{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:44px;line-height:1}
+.tips li p{margin:0;font-size:clamp(19px,2.4vw,26px);line-height:1.3;letter-spacing:-.025em;font-weight:700}
+
+/* outro */
+.outro{position:relative;padding:120px 0 150px;text-align:center;overflow:hidden}
+.outro .giant{left:50%;top:60px;transform:translateX(-50%)}
+.outro .wrap{position:relative;z-index:1}
+.outro p{color:var(--mute);font-size:17px;font-weight:500;margin:0 auto 26px;max-width:420px;line-height:1.5}
+.outro .row{justify-content:center}
+footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font-weight:500}
+
+/* keyframe timeline */
+.tl-bar{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:60;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.tl-bar.on{transform:translate(-50%,0)}
+.track{position:relative;display:flex;align-items:center;gap:clamp(22px,6vw,46px)}
+.track::before,.track .fill{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:rgba(0,0,0,.12);border-radius:2px}
+.track .fill{right:auto;width:0;background:var(--blue);transition:width .2s linear}
+.key{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.key i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#fff;border:2px solid rgba(0,0,0,.25);transition:all .3s}
+.key span{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.key.done i{background:var(--blue);border-color:var(--blue)}
+.key.now i{box-shadow:0 0 0 5px rgba(0,0,255,.18)}.key.now span{color:var(--blue)}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;transition:all .35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:900px){
+.hero{padding-top:84px}
+.hero-grid{grid-template-columns:1fr;gap:6px}
+.cards{grid-template-columns:1fr}.card{min-height:0}
+.scene{grid-template-columns:1fr;padding:84px 20px 20px;gap:22px}
+.slate,.smedia,.sprompts{grid-column:1;grid-row:auto}
+.tips li{grid-template-columns:54px 1fr;gap:12px}.tn{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
+</style>
+<style>
+.b-yel{background:#FFE500;color:#0B0B0C;box-shadow:0 10px 30px rgba(255,229,0,.35)}
+.hero .vf{max-width:340px;margin-left:auto;margin-right:auto}
+.vid{max-width:340px;margin-left:auto;margin-right:auto}
+.vf video{aspect-ratio:9/16;object-fit:cover}
+.hero .vf,.vid{max-width:280px}
+.tips a{text-decoration:underline}
+.k8{color:#0B0B0C;background:#FFE500;padding:0 .12em;border-radius:.12em}
+</style>
+</head>
+<body>
+<nav class="nav glass"><a class="logo" href="#top">marcel<i>grau</i></a><span class="pill">You commented OPIUM</span></nav>
+
+<header class="hero" id="top">
+  <div class="giant" data-par="-0.25" aria-hidden="true">OPIUM</div>
+  <div class="wrap">
+    <figure class="vf"><video src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></figure>
+    <div class="hero-grid">
+      <div><h1 class="rv">Claude built <i>this bird.</i></h1></div>
+      <div class="rv">
+        <p class="lede">Six prompts, in order. <b>Claude writes the code and <span class="k8">runs Blender</span> for you.</b></p>
+        <div class="row"><a class="btn b-yel" href="#s1">Get the 6 prompts</a></div>
+      </div>
+    </div>
+    <div class="meta rv"><span class="chip glass"><b>6</b><em>prompts</em></span><span class="chip glass"><b>0</b><em>AI video</em></span><span class="chip glass"><b>Free</b><em>Blender</em></span></div>
+  </div>
+</header>
+
+  <section class="scene" id="s1" data-i="0">
+    <div class="giant" aria-hidden="true">BODY</div>
+    <header class="slate"><span class="chip glass"><b>01</b><em>Step 1</em></span><h2>Sculpt it <i>with code.</i></h2><p>Describe your character, attach 2 or 3 references.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/body.mp4" poster="assets/body.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Open Claude Code in an empty folder</li><li><span>2</span>Change the text in [brackets]</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">You are building a 3D character in Blender 4.5, only with Python scripts that you write and run yourself from the terminal (blender -b -P scene.py). I will not touch Blender. Use no downloaded models and no AI images or video.
+
+CHARACTER: [a tall human body with the head of a bird: long thin curved beak, small round skull, big dark eyes low on the sides, long neck that flows into the shoulders, arms hanging down].
+Reference images: [attach 2 or 3].
+
+Start with the body only, no hair yet:
+1. Describe the anatomy as smooth distance fields (SDF) in numpy and blend the parts so there are no seams.
+2. Turn it into a mesh with marching cubes, then remesh it to clean quads that follow the body.
+3. Build the head and beak as swept rings, so the lines run from the skull into the beak.
+4. Make the eyes separate objects with eyelids that can blink. Add a simple skeleton: spine, neck, head, arms, legs.
+5. Add real skin relief to the geometry: wrinkles around the eye, pores, ridges on the beak.
+
+Render small stills from the front, the side and close up on the eye. Put each one next to my reference, list what is different, fix it and repeat until they match.</pre></details></div>
+  </section>
+  <section class="scene" id="s2" data-i="1">
+    <div class="giant" aria-hidden="true">MESH</div>
+    <header class="slate"><span class="chip glass"><b>02</b><em>Step 2</em></span><h2>Lines that <i>hug the skin.</i></h2><p>The clay and wireframe look.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/mesh.mp4" poster="assets/mesh.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Same chat, paste the next prompt</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p2').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p2">Now make the wireframe look: the same character in light grey clay with thin dark mesh lines on top.
+
+Do not use the wireframe modifier. Take every quad edge, split it into 4 short pieces, project each piece onto the skin and turn it into a very thin tube (about 1 mm on a life size body). Lift the lines slightly above the skin so none of them sinks and looks broken.
+
+Keep the squares even and readable: denser on the face, wider on the body, half as many lines on the beak. Do the same with the ground and the mountains.
+
+Render the face at full size, zoom in and check for broken lines, holes around the eye and lines crossing the eyeball. Fix them before going on.</pre></details></div>
+  </section>
+  <section class="scene" id="s3" data-i="2">
+    <div class="giant" aria-hidden="true">HAIR</div>
+    <header class="slate"><span class="chip glass"><b>03</b><em>Step 3</em></span><h2>420,000 hairs, <i>in locks.</i></h2><p>The dark gaps between locks make it real.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/hair.mp4" poster="assets/hair.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Test with few hairs, finish with all</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p3').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p3">Now cover the character with hair, using Blender hair curves and Cycles.
+
+1. Grow about 5,000 guide hairs from the skin. Comb them down along the body, never straight out.
+2. Group the hair in about 30,000 locks. Each lock is thick at the root, curls a little and ends in a thin tip. Leave dark gaps between locks: that shadow is what makes it look real.
+3. Fill the locks with about 400,000 hairs. Very short on the skull and around the eye, long on the neck and shoulders.
+4. Add about 3,600 feathers on the shoulders and back, each one with a stem and 90 barbs.
+5. Keep the skin dark under the long hair and lighter where the hair is short.
+
+COLOUR: [warm cream, almost white at the tips]. Measure the average colour of the render against my reference and correct the hair colour until they are within 5%.
+
+Test with 20,000 hairs while you iterate. Use the full count only for the final check.</pre></details></div>
+  </section>
+  <section class="scene" id="s4" data-i="3">
+    <div class="giant" aria-hidden="true">WIND</div>
+    <header class="slate"><span class="chip glass"><b>04</b><em>Step 4</em></span><h2>Simulate a few, <i>move them all.</i></h2><p>Only the guide hairs are simulated.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/wind.mp4" poster="assets/wind.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Attach your reference video</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p4').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p4">Now make it move. Simulate only the guide hairs in numpy and let all the other hairs follow them.
+
+1. Each guide is a chain of points with gravity, stiffness (hard at the root, soft at the tip) and low damping, so it keeps swinging. Never let it go through the body.
+2. The wind is not one constant force: use a base wind, slow gusts and waves that travel across the body, so the movement passes from one shoulder to the other.
+3. When the character jumps or turns the head, the hair must arrive late and overshoot.
+
+Animate the character: slow breathing, one blink, a head turn, a head shake, and small heavy jumps towards the camera.
+
+Before rendering anything, compare how much the hair moves per frame with my reference video and adjust the wind until they are close.</pre></details></div>
+  </section>
+  <section class="scene" id="s5" data-i="4">
+    <div class="giant" aria-hidden="true">WORLD</div>
+    <header class="slate"><span class="chip glass"><b>05</b><em>Step 5</em></span><h2>Snow, mist, <i>seven shots.</i></h2><p>Swap the place and the shots for yours.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/world.mp4" poster="assets/world.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Change the shot list</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p5').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p5">Build the world and the cameras: a flat field of snow, rocky mountains far away, thin mist and a soft overcast sky with no hard shadows. The snow needs real geometry near the camera: small crumbs, footprints, uneven ground.
+
+Vertical 1080x1920, 30 fps, 15 seconds, 7 shots:
+1. Face, front. Half real, half mesh, a line wipes across. One blink.
+2. Clay body, the hair grows until it is complete.
+3. Very low wide shot. The mesh ground turns into snow while the bird jumps towards us.
+4. Profile. An x-ray band crosses and shows the bones.
+5. Dark shot, only glowing strands, the head shakes.
+6. Extreme close up of the eye, from mesh to real.
+7. Ultra wide, the bird tiny in the landscape, mist passing.
+
+Handheld camera, always moving a little. Render each shot in separate passes with the same camera (mesh, clay, x-ray, final), so the wipes can be done in the edit.</pre></details></div>
+  </section>
+  <section class="scene" id="s6" data-i="5">
+    <div class="giant" aria-hidden="true">RENDER</div>
+    <header class="slate"><span class="chip glass"><b>06</b><em>Step 6</em></span><h2>Leave it on <i>overnight.</i></h2><p>Mine took a whole night on a laptop.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/render.mp4" poster="assets/render.jpg" muted loop playsinline autoplay></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Add your music file</li><li><span>2</span>Plug in the computer</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p6').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p6">Final render and edit.
+
+1. First render every pass at 10% size to check that nothing is missing or broken.
+2. Then a low quality preview of the whole video with the music. Check that every cut lands on the beat.
+3. Final render in Cycles on the GPU, 32 samples plus denoise, 1080x1920. Skip the frames that already exist, so it can stop and continue. Render one job at a time and check free disk and memory before each one.
+4. When it ends, look for unreadable or missing frames and render them again.
+5. Put the passes together in Python and ffmpeg: soft vertical wipes, a small clean caption in each shot and my music file [music.wav].
+
+Watch the final video next to the reference, shot by shot, and tell me what is still worse in ours. Fix that first.</pre></details></div>
+  </section>
+
+<section class="tips">
+  <div class="giant" data-par="-0.2" aria-hidden="true">NOTES</div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="chip glass rv"><b>SETUP</b><em>before the first prompt</em></span>
+    <ol><li><span class="tn">01</span><p>Install <a href="https://www.blender.org/download/">Blender</a> (free) and <a href="https://claude.com/claude-code">Claude Code</a>.</p></li><li><span class="tn">02</span><p>A computer with an NVIDIA card makes the render much faster.</p></li><li><span class="tn">03</span><p>Never accept the first version. Say: compare it with my reference and fix the worst thing.</p></li></ol>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="giant" aria-hidden="true">2027</div>
+  <div class="wrap">
+    <div class="big rv">Now build <i>yours.</i></div>
+  </div>
+</section>
+<footer>Made with Claude Code and Blender.</footer>
+
+<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>BODY</span></a><a class="key" href="#s2" data-k="1"><i></i><span>MESH</span></a><a class="key" href="#s3" data-k="2"><i></i><span>HAIR</span></a><a class="key" href="#s4" data-k="3"><i></i><span>WIND</span></a><a class="key" href="#s5" data-k="4"><i></i><span>WORLD</span></a><a class="key" href="#s6" data-k="5"><i></i><span>RENDER</span></a></div></nav>
+<div class="toast" id="toast">Prompt copied</div>
+
+<script>
+function copyText(text) {
+  const done = () => { const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1700); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.rv,.slate,.smedia > *,.sprompts').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+// running timecode on every viewfinder (24 fps, like a camera)
+const t0 = performance.now();
+const tcs = [...document.querySelectorAll('.tc')];
+(function tick() {
+  const f = Math.floor((performance.now() - t0) / 1000 * 24), p = n => String(n).padStart(2, '0');
+  const s = p(Math.floor(f / 24) % 60), m = p(Math.floor(f / 1440) % 60), fr = p(f % 24);
+  tcs.forEach(t => t.textContent = '00:' + m + ':' + s + ':' + fr);
+  requestAnimationFrame(tick);
+})();
+
+// giant words drift sideways, the keyframe timeline fills with the scroll
+const giants = [...document.querySelectorAll('.giant')];
+const scenes = [...document.querySelectorAll('.scene')];
+const keys = [...document.querySelectorAll('.key')];
+const bar = document.querySelector('.tl-bar'), fill = document.querySelector('.track .fill');
+function onScroll() {
+  const vh = innerHeight;
+  giants.forEach(g => {
+    const r = g.parentElement.getBoundingClientRect();
+    const k = (r.top + r.height / 2 - vh / 2) / vh;
+    const base = g.closest('.outro') ? 'translateX(-50%) ' : '';
+    g.style.transform = base + 'translateX(' + (k * 18) + 'vw)';
+  });
+  let cur = -1, frac = 0;
+  scenes.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < vh * .55) { cur = i; frac = Math.min(1, Math.max(0, (vh * .55 - r.top) / r.height)); } });
+  bar.classList.toggle('on', cur >= 0 && scenes[scenes.length - 1].getBoundingClientRect().bottom > vh * .3);
+  keys.forEach((k, i) => { k.classList.toggle('done', i <= cur); k.classList.toggle('now', i === cur); });
+  if (keys.length > 1 && cur >= 0) {
+    const a = keys[0].offsetLeft + 7, b = keys[keys.length - 1].offsetLeft + 7;
+    const c0 = keys[cur].offsetLeft + 7, c1 = keys[Math.min(cur + 1, keys.length - 1)].offsetLeft + 7;
+    fill.style.width = (c0 + (c1 - c0) * frac - a) + 'px';
+  }
+}
+addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); onScroll();
+
+document.querySelectorAll('.compare').forEach(cmp => {
+  const setP = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--p', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
+  cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); setP(e.clientX); });
+  cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) setP(e.clientX); });
+});
+</script>
+</body>
+</html>
