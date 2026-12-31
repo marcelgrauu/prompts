@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F0">
+<title>A race built by Claude | marcelgrau</title>
+<meta name="description" content="Play the race and copy the 12 prompts that made it look real.">
+<meta property="og:title" content="A race built by Claude, 12 words later">
+<meta property="og:image" content="assets/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700;900&family=EB+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F2F0;--ink:#0B0B0C;--grey:#E1E1DE;--mute:#6E6E73;--blue:#0000FF;--hair:rgba(0,0,0,.09);
+--sans:"Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;--serif:"Apple Garamond","EB Garamond",Garamond,Georgia,serif;
+--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.11;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+animation:grain .9s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.glass{background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 30px rgba(0,0,0,.07)}
+i.serif,h1 i,h2 i,.big i{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--blue);letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:8px;align-items:center;padding:6px 6px 6px 18px;border-radius:999px;white-space:nowrap}
+.logo{font-weight:900;letter-spacing:-.04em;font-size:17px;text-decoration:none}.logo i{font-size:19px}
+.pill{background:var(--blue);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:999px}
+
+/* hero */
+.hero{position:relative;padding:96px 0 40px;overflow:hidden}
+.giant{position:absolute;left:0;top:0;white-space:nowrap;font-weight:900;letter-spacing:-.06em;line-height:.8;color:var(--grey);
+font-size:clamp(150px,30vw,420px);pointer-events:none;z-index:0;will-change:transform}
+.hero .giant{top:70px}
+.hero .wrap{position:relative;z-index:1}
+h1{font-size:clamp(46px,8.4vw,112px);line-height:.92;letter-spacing:-.055em;font-weight:900;margin:34px 0 18px}
+h1 i{font-size:1.08em}
+.lede{font-size:clamp(17px,2vw,21px);line-height:1.5;color:var(--mute);max-width:560px;margin:0 0 26px;font-weight:500}
+.lede b{color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}
+.btn:active{transform:scale(.96)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.b-blue{background:var(--blue);color:#fff;box-shadow:0 10px 30px rgba(0,0,255,.28)}
+.b-ink{background:var(--ink);color:#fff}
+.b-glass{background:rgba(255,255,255,.6);border:1px solid #fff;color:var(--ink)}
+.soon{opacity:.45;pointer-events:none}.soon em{font-style:normal;font-weight:500;font-size:12px;opacity:.8}
+
+/* viewfinder */
+.vf{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#d8d8d4;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.vf video,.vf img{display:block;width:100%;height:auto}
+.vf .c{position:absolute;width:22px;height:22px;border:2px solid #fff;opacity:.9;z-index:3;pointer-events:none}
+.vf .tl{top:14px;left:14px;border-right:0;border-bottom:0}.vf .tr{top:14px;right:14px;border-left:0;border-bottom:0}
+.vf .bl{bottom:14px;left:14px;border-right:0;border-top:0}.vf .br{bottom:14px;right:14px;border-left:0;border-top:0}
+.rec,.tc,.vf-tag{position:absolute;z-index:3;font:600 11px/1 var(--mono);color:#fff;letter-spacing:.08em;text-shadow:0 1px 4px rgba(0,0,0,.4);pointer-events:none}
+.rec{top:21px;left:46px;display:flex;align-items:center;gap:6px}.rec b{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #fff;animation:blink 1.2s steps(2) infinite}
+.tc{top:21px;right:46px}.vf-tag{bottom:21px;left:46px;opacity:.85}
+@keyframes blink{50%{opacity:.2}}
+.hero .vf{margin-top:8px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:end}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.chip b{color:var(--blue);font-weight:900}.chip em{font-style:normal;color:var(--mute);font-weight:600}
+
+/* files */
+.files{position:relative;padding:70px 0 20px}
+.files h2,.slate h2,.tips h2,.outro .big{font-size:clamp(38px,6vw,76px);line-height:.95;letter-spacing:-.05em;font-weight:900;margin:16px 0 14px}
+.files .sub{color:var(--mute);font-size:17px;line-height:1.55;max-width:520px;margin:0 0 30px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:250px}
+.card .k{font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--blue)}
+.card h3{margin:0;font-size:30px;letter-spacing:-.04em;font-weight:900;line-height:1}
+.card p{margin:0;color:var(--mute);font-size:15px;line-height:1.5;flex:1;font-weight:500}
+.card .btn{align-self:flex-start;padding:12px 16px;font-size:14px}
+
+/* scenes */
+.scene,.tips,.files{overflow-x:clip}
+.scene{position:relative;max-width:1120px;margin:0 auto;padding:110px 20px 40px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px 48px;align-items:start}
+.scene .giant{top:40px;left:-2vw}
+.slate{position:relative;z-index:1;grid-column:1;grid-row:1}
+.slate p{color:var(--mute);font-size:17px;line-height:1.6;margin:0;font-weight:500;max-width:480px}
+.smedia{position:relative;z-index:1;grid-column:2;grid-row:1 / span 2;display:grid;gap:14px}
+.sprompts{position:relative;z-index:1;grid-column:1;grid-row:2}
+.sheet{margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(0,0,0,.3)}
+.sheet img{width:100%;display:block}
+.refs{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.refs li{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.refs li span{width:28px;height:28px;border-radius:9px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 12px var(--mono);flex-shrink:0}
+.pr{border-radius:20px;margin-bottom:10px;overflow:hidden}
+.pr summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 12px 12px 18px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+.pr summary::-webkit-details-marker{display:none}
+.pl::before{content:"+";display:inline-block;width:18px;color:var(--blue);font-weight:900;transition:transform .3s}
+.pr[open] .pl::before{transform:rotate(45deg)}
+.copy{border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 13px var(--sans);padding:9px 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0}
+.copy svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2}
+.pr pre{margin:0;padding:4px 18px 18px;white-space:pre-wrap;word-break:break-word;font:13px/1.6 var(--mono);color:#2a2a2e;max-height:400px;overflow:auto}
+
+/* compare */
+.compare{position:relative;touch-action:pan-y;cursor:ew-resize;user-select:none;--p:50%}
+.compare img{display:block;width:100%;pointer-events:none}
+.compare .b{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;transform:translateX(-1px);z-index:2}
+.compare .knob{position:absolute;top:50%;left:var(--p);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;z-index:2;box-shadow:0 6px 20px rgba(0,0,255,.4)}
+.compare .knob svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2}
+
+/* tips */
+.tips{position:relative;padding:110px 0 40px}
+.tips ol{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid var(--ink)}
+.tips li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.tn{font-family:var(--serif);font-style:italic;color:var(--blue);font-size:44px;line-height:1}
+.tips li p{margin:0;font-size:clamp(19px,2.4vw,26px);line-height:1.3;letter-spacing:-.025em;font-weight:700}
+
+/* outro */
+.outro{position:relative;padding:120px 0 150px;text-align:center;overflow:hidden}
+.outro .giant{left:50%;top:60px;transform:translateX(-50%)}
+.outro .wrap{position:relative;z-index:1}
+.outro p{color:var(--mute);font-size:17px;font-weight:500;margin:0 auto 26px;max-width:420px;line-height:1.5}
+.outro .row{justify-content:center}
+footer{padding:0 0 120px;text-align:center;color:var(--mute);font-size:13px;font-weight:500}
+
+/* keyframe timeline */
+.tl-bar{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);z-index:60;border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:0;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.tl-bar.on{transform:translate(-50%,0)}
+.track{position:relative;display:flex;align-items:center;gap:clamp(22px,6vw,46px)}
+.track::before,.track .fill{content:"";position:absolute;left:7px;right:7px;top:7px;height:2px;background:rgba(0,0,0,.12);border-radius:2px}
+.track .fill{right:auto;width:0;background:var(--blue);transition:width .2s linear}
+.key{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.key i{width:14px;height:14px;transform:rotate(45deg);border-radius:3px;background:#fff;border:2px solid rgba(0,0,0,.25);transition:all .3s}
+.key span{font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.key.done i{background:var(--blue);border-color:var(--blue)}
+.key.now i{box-shadow:0 0 0 5px rgba(0,0,255,.18)}.key.now span{color:var(--blue)}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;transition:all .35s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:900px){
+.hero{padding-top:84px}
+.hero-grid{grid-template-columns:1fr;gap:6px}
+.cards{grid-template-columns:1fr}.card{min-height:0}
+.scene{grid-template-columns:1fr;padding:84px 20px 20px;gap:22px}
+.slate,.smedia,.sprompts{grid-column:1;grid-row:auto}
+.tips li{grid-template-columns:54px 1fr;gap:12px}.tn{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}.rv{opacity:1;transform:none;filter:none}}
+</style>
+<style>
+.b-yel{background:#FFE500;color:#0B0B0C;box-shadow:0 10px 30px rgba(255,229,0,.35)}
+.hero .vf{max-width:340px;margin-left:auto;margin-right:auto}
+.vid{max-width:340px;margin-left:auto;margin-right:auto}
+.vf video{aspect-ratio:9/16;object-fit:cover}
+.hero .vf,.vid{max-width:280px}
+.tips a{text-decoration:underline}
+.k8{color:#0B0B0C;background:#FFE500;padding:0 .12em;border-radius:.12em}
+</style>
+</head>
+<body>
+<nav class="nav glass"><a class="logo" href="#top">marcel<i>grau</i></a><span class="pill">You commented JUNGLE</span></nav>
+
+<header class="hero" id="top">
+  <div class="giant" data-par="-0.25" aria-hidden="true">JUNGLE</div>
+  <div class="wrap">
+    <figure class="vf"><video src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video></figure>
+    <div class="hero-grid">
+      <div><h1 class="rv">Claude built <i>this race.</i></h1></div>
+      <div class="rv">
+        <p class="lede">Drive it and flip each word while you play. <b>Then copy the prompts and <span class="k8">build yours.</span></b></p>
+        <div class="row"><a class="btn b-yel" href="play/">Play the game</a><a class="btn" href="#s1">Get the prompts</a></div>
+      </div>
+    </div>
+    <div class="meta rv"><span class="chip glass"><b>12</b><em>words</em></span><span class="chip glass"><b>0</b><em>3D models downloaded</em></span><span class="chip glass"><b>1</b><em>game</em></span></div>
+  </div>
+</header>
+
+  <section class="scene" id="s1" data-i="0">
+    <div class="giant" aria-hidden="true">START</div>
+    <header class="slate"><span class="chip glass"><b>00</b><em>Prompt 0</em></span><h2>First, the <i>ugly</i> race.</h2><p>Everything else goes on top.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/base.mp4" poster="assets/base.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><ol class="refs"><li><span>1</span>Open Claude Code in an empty folder</li><li><span>2</span>Change the text in [brackets]</li></ol><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p1').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p1">Build a 3D racing game that runs in the browser, with three.js. One HTML file, no downloaded models or images: everything is made with code.
+
+WORLD: [a muddy track that goes through a jungle, across a river, inside a cave and out next to a volcano].
+CAR: [a boxy yellow 4x4 with a roof rack and a spare wheel].
+
+Start in a simple toy style: flat colours, low poly trees, no shadows.
+1. Draw the road as a curve and build each world around its own stretch of road.
+2. Add five rivals that overtake and get overtaken.
+3. Suspension: each wheel follows the ground and the body reacts with a damped spring. Short, dry hits, never a floaty bounce.
+4. Camera low behind the car, a little late in the corners.
+5. Arrow keys to steer, space for turbo. On a phone, touch left or right.
+
+Prepare 12 switches, all off, one for each look I will ask for next. Take screenshots, look at them and fix what is wrong before you show me.</pre></details></div>
+  </section>
+  <section class="scene" id="s2" data-i="1">
+    <div class="giant" aria-hidden="true">NOISE</div>
+    <header class="slate"><span class="chip glass"><b>01</b><em>Word 1</em></span><h2>Procedural <i>noise.</i></h2><p>Flat green becomes mud and moss.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/noise.mp4" poster="assets/noise.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p2').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p2">Turn on PROCEDURAL NOISE.
+Replace every flat colour with materials made from noise in the shader: mix several sizes, from big patches to tiny grain. The road is mud with stones, tyre tracks and wet areas. The banks are moss and dead leaves. The rocks have layers and cracks.
+Project the textures from three sides so nothing stretches, and hide the repetition. Compare it with real photos of [a jungle track] and list what is different before you fix it.</pre></details></div>
+  </section>
+  <section class="scene" id="s3" data-i="2">
+    <div class="giant" aria-hidden="true">NORMAL</div>
+    <header class="slate"><span class="chip glass"><b>02</b><em>Word 2</em></span><h2>Normal <i>mapping.</i></h2><p>Carves the bark and the rocks.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/normal.mp4" poster="assets/normal.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p3').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p3">Turn on NORMAL MAPPING.
+Take the height of each noise texture and turn it into a normal map, so bark, stones and mud catch the light without more geometry. Strong on the bark and the rocks, soft on the mud. Check it with low side light. If it looks like plastic, the relief is too strong or the surface is too shiny.</pre></details></div>
+  </section>
+  <section class="scene" id="s4" data-i="3">
+    <div class="giant" aria-hidden="true">LEAVES</div>
+    <header class="slate"><span class="chip glass"><b>03</b><em>Word 3</em></span><h2>Subsurface <i>scattering.</i></h2><p>Sun through every leaf.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/sss.mp4" poster="assets/sss.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p4').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p4">Turn on SUBSURFACE SCATTERING for the leaves.
+When the sun is behind a leaf, let the light pass through: brighter and more yellow, with the veins darker. Put the sun low, in front of the camera. Leaves in the shade must stay dark. No white highlights on them.</pre></details></div>
+  </section>
+  <section class="scene" id="s5" data-i="4">
+    <div class="giant" aria-hidden="true">WET</div>
+    <header class="slate"><span class="chip glass"><b>04</b><em>Word 4</em></span><h2>Roughness <i>map.</i></h2><p>The wet parts shine.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/rough.mp4" poster="assets/rough.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p5').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p5">Turn on the ROUGHNESS MAP.
+Dry ground is rough and matte. Wet mud, puddles and the river bank are smooth and shine. Use the height: water collects in the low parts. The car gets a dirty line of mud near the wheels, less shiny than the paint.</pre></details></div>
+  </section>
+  <section class="scene" id="s6" data-i="5">
+    <div class="giant" aria-hidden="true">MIRROR</div>
+    <header class="slate"><span class="chip glass"><b>05</b><em>Word 5</em></span><h2>Planar <i>reflection.</i></h2><p>The water becomes a mirror.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/reflect.mp4" poster="assets/reflect.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p6').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p6">Turn on PLANAR REFLECTION for the water.
+Draw the scene again from a mirrored camera under the water and use it on the surface. Bend it with small moving waves, make it stronger at low angles and show the river bed when you look down. The car must leave a wake.</pre></details></div>
+  </section>
+  <section class="scene" id="s7" data-i="6">
+    <div class="giant" aria-hidden="true">SPLASH</div>
+    <header class="slate"><span class="chip glass"><b>06</b><em>Word 6</em></span><h2><i>Particles.</i></h2><p>Water off every wheel.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/particles.mp4" poster="assets/particles.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p7').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p7">Turn on PARTICLES.
+Each wheel throws water in the river and dust on dry ground. Not round balls: thin sheets that break into drops, stretched in the direction they move, with fine mist behind. They start at the tyre, follow gravity and fade. Light them with the sun.</pre></details></div>
+  </section>
+  <section class="scene" id="s8" data-i="7">
+    <div class="giant" aria-hidden="true">DARK</div>
+    <header class="slate"><span class="chip glass"><b>07</b><em>Word 7</em></span><h2>Ambient <i>occlusion.</i></h2><p>Darkness in every corner.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/ao.mp4" poster="assets/ao.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p8').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p8">Turn on AMBIENT OCCLUSION.
+Darken the places where light can hardly get in: under the car, between rocks, where the cave wall meets the floor. Keep it soft and wide. If you see a black outline around things, it is too strong.</pre></details></div>
+  </section>
+  <section class="scene" id="s9" data-i="8">
+    <div class="giant" aria-hidden="true">BEAM</div>
+    <header class="slate"><span class="chip glass"><b>08</b><em>Word 8</em></span><h2>Volumetric <i>light.</i></h2><p>The headlights get a beam.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/volumetric.mp4" poster="assets/volumetric.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p9').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p9">Turn on VOLUMETRIC LIGHT.
+Fill the cave with thin mist and let the two headlights cut a visible beam through it, brighter near the car and fading with distance. March along each ray in the shader and add noise so you see no steps. In the jungle, the same for sun rays between the trees.</pre></details></div>
+  </section>
+  <section class="scene" id="s10" data-i="9">
+    <div class="giant" aria-hidden="true">GLOW</div>
+    <header class="slate"><span class="chip glass"><b>09</b><em>Word 9</em></span><h2>Emissive <i>bloom.</i></h2><p>The crystals switch on.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/bloom.mp4" poster="assets/bloom.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p10').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p10">Turn on EMISSIVE BLOOM.
+The crystals and mushrooms in the cave give their own light. Only the brightest pixels glow, with a small halo. The light on the walls changes slowly, never flashing: it is a cave, not a disco. Keep the inside of the crystals visible.</pre></details></div>
+  </section>
+  <section class="scene" id="s11" data-i="10">
+    <div class="giant" aria-hidden="true">SHADOW</div>
+    <header class="slate"><span class="chip glass"><b>10</b><em>Word 10</em></span><h2>Soft <i>shadows.</i></h2><p>The car stops floating.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/shadows.mp4" poster="assets/shadows.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p11').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p11">Turn on SOFT SHADOWS.
+One shadow map from the sun that follows the car, with a soft edge. Every car needs a dark contact shadow right under it, or it will look like it floats. Check there are no stripes and no gap between the tyre and its shadow.</pre></details></div>
+  </section>
+  <section class="scene" id="s12" data-i="11">
+    <div class="giant" aria-hidden="true">SPEED</div>
+    <header class="slate"><span class="chip glass"><b>11</b><em>Word 11</em></span><h2>Motion <i>blur.</i></h2><p>Now it feels fast.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/motion.mp4" poster="assets/motion.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p12').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p12">Turn on MOTION BLUR.
+Use the real speed of each pixel between two frames. The road and the plants near the camera blur a lot, the horizon almost nothing and my car stays sharp. More blur with the turbo.</pre></details></div>
+  </section>
+  <section class="scene" id="s13" data-i="12">
+    <div class="giant" aria-hidden="true">FILM</div>
+    <header class="slate"><span class="chip glass"><b>12</b><em>Word 12</em></span><h2>Color <i>grade.</i></h2><p>The game becomes a film.</p></header>
+    <div class="smedia"><figure class="vf vid"><video src="assets/grade.mp4" poster="assets/grade.jpg" muted loop playsinline preload="none" class="lz"></video></figure></div>
+    <div class="sprompts"><details class="pr glass" open><summary><span class="pl">The prompt</span><button class="copy" onclick="event.preventDefault();copyText(document.getElementById('p13').innerText)">Copy <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></summary><pre id="p13">Turn on the COLOR GRADE.
+Finish it like a film: a smooth curve for the bright parts, slightly green shadows in the jungle, blue in the cave and orange at the volcano. Add a soft vignette and very fine grain. Then put this frame next to a still from [a film you like], tell me the three biggest differences and fix them.</pre></details></div>
+  </section>
+
+<section class="tips">
+  <div class="giant" data-par="-0.2" aria-hidden="true">NOTES</div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <span class="chip glass rv"><b>SETUP</b><em>before the first prompt</em></span>
+    <ol><li><span class="tn">01</span><p>Install <a href="https://claude.com/claude-code">Claude Code</a>. Paste the prompts in order, in the same chat.</p></li><li><span class="tn">02</span><p>The game runs best on a computer. The first load takes a few seconds.</p></li><li><span class="tn">03</span><p>Never accept the first version. Say: compare it with a real photo and fix the worst thing.</p></li></ol></ol>
+  </div>
+</section>
+
+<section class="outro">
+  <div class="giant" aria-hidden="true">2027</div>
+  <div class="wrap">
+    <div class="big rv">Now build <i>yours.</i></div>
+  </div>
+</section>
+<footer>Made with Claude Code and three.js.</footer>
+
+<nav class="tl-bar glass" aria-label="Steps"><div class="track"><span class="fill"></span><a class="key" href="#s1" data-k="0"><i></i><span>START</span></a><a class="key" href="#s2" data-k="1"><i></i><span>NOISE</span></a><a class="key" href="#s3" data-k="2"><i></i><span>NORMAL</span></a><a class="key" href="#s4" data-k="3"><i></i><span>LEAVES</span></a><a class="key" href="#s5" data-k="4"><i></i><span>WET</span></a><a class="key" href="#s6" data-k="5"><i></i><span>MIRROR</span></a><a class="key" href="#s7" data-k="6"><i></i><span>SPLASH</span></a><a class="key" href="#s8" data-k="7"><i></i><span>DARK</span></a><a class="key" href="#s9" data-k="8"><i></i><span>BEAM</span></a><a class="key" href="#s10" data-k="9"><i></i><span>GLOW</span></a><a class="key" href="#s11" data-k="10"><i></i><span>SHADOW</span></a><a class="key" href="#s12" data-k="11"><i></i><span>SPEED</span></a><a class="key" href="#s13" data-k="12"><i></i><span>FILM</span></a></div></nav>
+<div class="toast" id="toast">Prompt copied</div>
+
+<script>
+function copyText(text) {
+  const done = () => { const t = document.getElementById('toast'); t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1700); };
+  const fallback = () => { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(ta); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+document.querySelectorAll('.rv,.slate,.smedia > *,.sprompts').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+// running timecode on every viewfinder (24 fps, like a camera)
+const t0 = performance.now();
+const tcs = [...document.querySelectorAll('.tc')];
+(function tick() {
+  const f = Math.floor((performance.now() - t0) / 1000 * 24), p = n => String(n).padStart(2, '0');
+  const s = p(Math.floor(f / 24) % 60), m = p(Math.floor(f / 1440) % 60), fr = p(f % 24);
+  tcs.forEach(t => t.textContent = '00:' + m + ':' + s + ':' + fr);
+  requestAnimationFrame(tick);
+})();
+
+// giant words drift sideways, the keyframe timeline fills with the scroll
+const giants = [...document.querySelectorAll('.giant')];
+const scenes = [...document.querySelectorAll('.scene')];
+const keys = [...document.querySelectorAll('.key')];
+const bar = document.querySelector('.tl-bar'), fill = document.querySelector('.track .fill');
+function onScroll() {
+  const vh = innerHeight;
+  giants.forEach(g => {
+    const r = g.parentElement.getBoundingClientRect();
+    const k = (r.top + r.height / 2 - vh / 2) / vh;
+    const base = g.closest('.outro') ? 'translateX(-50%) ' : '';
+    g.style.transform = base + 'translateX(' + (k * 18) + 'vw)';
+  });
+  let cur = -1, frac = 0;
+  scenes.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top < vh * .55) { cur = i; frac = Math.min(1, Math.max(0, (vh * .55 - r.top) / r.height)); } });
+  bar.classList.toggle('on', cur >= 0 && scenes[scenes.length - 1].getBoundingClientRect().bottom > vh * .3);
+  keys.forEach((k, i) => { k.classList.toggle('done', i <= cur); k.classList.toggle('now', i === cur); });
+  if (keys.length > 1 && cur >= 0) {
+    const a = keys[0].offsetLeft + 7, b = keys[keys.length - 1].offsetLeft + 7;
+    const c0 = keys[cur].offsetLeft + 7, c1 = keys[Math.min(cur + 1, keys.length - 1)].offsetLeft + 7;
+    fill.style.width = (c0 + (c1 - c0) * frac - a) + 'px';
+  }
+}
+addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); onScroll();
+
+document.querySelectorAll('.compare').forEach(cmp => {
+  const setP = x => { const r = cmp.getBoundingClientRect(); cmp.style.setProperty('--p', Math.max(0, Math.min(100, (x - r.left) / r.width * 100)) + '%'); };
+  cmp.addEventListener('pointerdown', e => { cmp.setPointerCapture(e.pointerId); setP(e.clientX); });
+  cmp.addEventListener('pointermove', e => { if (cmp.hasPointerCapture(e.pointerId)) setP(e.clientX); });
+});
+</script>
+<script>const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{rootMargin:'200px'});document.querySelectorAll('video.lz').forEach(v=>vo.observe(v));</script>
+</body>
+</html>
